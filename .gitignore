@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+.pocketbase/
+
+# Local runtime state & OS files
+data/runtime-store.json
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Nested local GitHub Desktop placeholder folder
+Website New Oxygen/

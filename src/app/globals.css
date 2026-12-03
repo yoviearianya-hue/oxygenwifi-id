@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --oxy-orange: #FF5500;
+  --oxy-orange-hover: #E04800;
+  --oxy-orange-light: #FFF3EC;
+  --oxy-ink: #1A1D20;
+  --oxy-muted: #5A6472;
+  --oxy-surface: #FFFFFF;
+  --oxy-surface-alt: #F5F7FA;
+  --oxy-dark: #0F172A;
+  --oxy-dark-2: #161F33;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--oxy-ink);
+    background-color: var(--oxy-surface);
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.oxy-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .oxy-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@keyframes oxyKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oxyFiberFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-ken-burns {
+  animation: oxyKenBurns 22s ease-in-out infinite;
+}
+
+.animate-fiber-flow {
+  background-size: 200% 200%;
+  animation: oxyFiberFlow 10s ease infinite;
+}
+
+.prose-oxy ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prose-oxy li {
+  color: #475569;
+  line-height: 1.65;
+}

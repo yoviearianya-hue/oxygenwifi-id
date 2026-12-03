@@ -1,0 +1,13 @@
+services:
+  oxygen-staging:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oxygen-portal-staging
+    env_file:
+      - .env.staging
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
