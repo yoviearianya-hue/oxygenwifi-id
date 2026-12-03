@@ -19,7 +19,7 @@ export async function GET() {
         anchor: `${baseUrl}/server/cms`,
         'service-desc': [
           {
-            href: `${baseUrl}/server/openapi.json`,
+            href: `${baseUrl}/openapi.json`,
             type: 'application/openapi+json',
           },
         ],
@@ -54,6 +54,21 @@ export async function GET() {
           {
             href: `${baseUrl}/api/health`,
             type: 'application/json',
+          },
+        ],
+      },
+      {
+        anchor: `${baseUrl}/server/acp`,
+        'service-desc': [
+          {
+            href: `${baseUrl}/.well-known/acp.json`,
+            type: 'application/json',
+          },
+        ],
+        'service-doc': [
+          {
+            href: `${baseUrl}/openapi.json`,
+            type: 'application/openapi+json',
           },
         ],
       },

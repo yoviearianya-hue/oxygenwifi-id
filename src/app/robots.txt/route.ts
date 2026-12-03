@@ -11,13 +11,15 @@ export async function GET() {
     'Content-Signal: search=yes, ai-input=yes, ai-train=no',
     'Allow: /',
     'Allow: /llms.txt',
-    'Allow: /.well-known/mcp/server-card.json',
+    'Allow: /openapi.json',
+    'Allow: /.well-known/',
     'Disallow: /admin',
     'Disallow: /_/',
     'Disallow: /api/',
     'Disallow: /server/',
     '',
     `Sitemap: ${baseUrl}/sitemap.xml`,
+    `Agentmap: ${baseUrl}/.well-known/ai-catalog.json`,
     '',
   ].join('\n');
 

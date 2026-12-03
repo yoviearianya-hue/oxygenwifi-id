@@ -10,7 +10,7 @@ function mdHeaders() {
     'Cache-Control': 'public, max-age=60, s-maxage=120',
     Vary: 'Accept',
     'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
-    Link: '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </server/openapi.json>; rel="service-desc"; type="application/openapi+json", </llms.txt>; rel="service-doc"; type="text/plain", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
+    Link: '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </openapi.json>; rel="service-desc"; type="application/openapi+json", </llms.txt>; rel="service-doc"; type="text/plain", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
   };
 }
 
@@ -178,7 +178,7 @@ export async function GET(request: Request) {
     `- [FAQ](${baseUrl}/bantuan/faq)`,
     `- [Hubungi Kami / Contact](${baseUrl}/bantuan/hubungi-kami)`,
     `- [Syarat & Ketentuan / Terms](${baseUrl}/syarat-ketentuan)`,
-    `- [llms.txt](${baseUrl}/llms.txt) | [API Catalog (RFC 9727)](${baseUrl}/.well-known/api-catalog) | [OpenAPI Spec](${baseUrl}/server/openapi.json) | [MCP Server Card](${baseUrl}/.well-known/mcp/server-card.json)`,
+    `- [llms.txt](${baseUrl}/llms.txt) | [API Catalog](${baseUrl}/.well-known/api-catalog) | [OpenAPI/MPP](${baseUrl}/openapi.json) | [Agent Skills](${baseUrl}/.well-known/agent-skills/index.json) | [ARD](${baseUrl}/.well-known/ai-catalog.json) | [MCP](${baseUrl}/.well-known/mcp/server-card.json) | [UCP](${baseUrl}/.well-known/ucp) | [ACP](${baseUrl}/.well-known/acp.json) | [x402](${baseUrl}/.well-known/x402)`,
     '',
   ].join('\n');
 

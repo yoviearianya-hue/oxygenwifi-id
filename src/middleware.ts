@@ -5,7 +5,7 @@ const STATIC_EXT_RE = /\.(?:png|jpe?g|gif|svg|webp|ico|css|js|map|json|xml|txt|w
 
 const AGENT_DISCOVERY_LINKS = [
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
-  '</server/openapi.json>; rel="service-desc"; type="application/openapi+json"',
+  '</openapi.json>; rel="service-desc"; type="application/openapi+json"',
   '</llms.txt>; rel="service-doc"; type="text/plain"',
   '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
 ].join(', ');
@@ -30,6 +30,7 @@ export function middleware(request: NextRequest) {
     pathname === '/robots.txt' ||
     pathname === '/sitemap.xml' ||
     pathname === '/llms.txt' ||
+    pathname === '/openapi.json' ||
     STATIC_EXT_RE.test(pathname)
   ) {
     return NextResponse.next();
@@ -67,6 +68,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|images/|server/|api/|_/|\\.well-known/|robots\\.txt|sitemap\\.xml|llms\\.txt|favicon\\.ico|icon\\.png).*)',
+    '/((?!_next/static|_next/image|images/|server/|api/|_/|\\.well-known/|robots\\.txt|sitemap\\.xml|llms\\.txt|openapi\\.json|favicon\\.ico|icon\\.png).*)',
   ],
 };
