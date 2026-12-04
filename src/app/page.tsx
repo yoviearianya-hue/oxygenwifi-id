@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
-import { HOME_FAQS, toJsonLd } from '@/lib/structured-data';
+import { HOME_FAQS, toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import {
   SITE_CONFIG,
   buildWhatsAppUrl,
@@ -68,71 +68,98 @@ export default async function HomePage() {
     'Halo Yovi Oxygen, saya ingin daftar paket WiFi OxygenWiFi.id.'
   );
 
-  const activeProducts = cms.packages.filter((p) => p.status === 'active');
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+  const activePackages = cms.packages.filter((p) => p.status === 'active');
   const homeSchemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Service',
-        '@id': `${SITE_CONFIG.siteUrl}/#broadband-service`,
+        '@id': `${baseUrl}/#broadband-service`,
         name: 'OxygenWiFi.id 100% Fiber Optic Broadband Internet',
         serviceType: 'Fiber Optic Broadband Internet (FTTH)',
         description:
           'Layanan internet 100% Fiber Optic Unlimited Tanpa FUP untuk Perumahan (Stream 75–400 Mbps) serta Apartemen & Close Area Sistem Prabayar (Bulanan & Yearly).',
-        areaServed: 'Indonesia',
+        areaServed: { '@type': 'Country', name: 'Indonesia' },
         provider: {
-          '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+          '@id': `${baseUrl}/#organization`,
         },
-        url: `${SITE_CONFIG.siteUrl}/paket`,
+        url: `${baseUrl}/paket`,
       },
       {
         '@type': 'ItemList',
-        '@id': `${SITE_CONFIG.siteUrl}/#package-catalog`,
+        '@id': `${baseUrl}/#package-catalog`,
         name: 'Daftar Paket WiFi OxygenWiFi.id',
-        numberOfItems: activeProducts.length,
-        itemListElement: activeProducts.map((pkg, idx) => ({
+        numberOfItems: activePackages.length,
+        itemListElement: activePackages.map((pkg, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
           item: {
-            '@id': `${SITE_CONFIG.siteUrl}/#product-${pkg.id}`,
+            '@id': `${baseUrl}/#service-${pkg.id}`,
           },
         })),
       },
-      ...activeProducts.map((pkg) => ({
-        '@type': 'Product',
-        '@id': `${SITE_CONFIG.siteUrl}/#product-${pkg.id}`,
+      ...activePackages.map((pkg) => ({
+        '@type': 'Service',
+        '@id': `${baseUrl}/#service-${pkg.id}`,
         name: pkg.name,
         description: pkg.tagline,
-        image: `${SITE_CONFIG.siteUrl}/images/logo-oxygen.png`,
+        serviceType: 'Internet Fiber Optic Unlimited Tanpa FUP',
+        category:
+          pkg.category === 'stream'
+            ? 'WiFi Rumah (Perumahan)'
+            : 'Internet Apartemen & Close Area Prabayar',
+        image: `${baseUrl}/images/logo-oxygen.png`,
         brand: {
           '@type': 'Brand',
           name: SITE_CONFIG.brandName,
         },
+        provider: {
+          '@id': `${baseUrl}/#organization`,
+        },
+        areaServed: { '@type': 'Country', name: 'Indonesia' },
         offers: {
           '@type': 'Offer',
           priceCurrency: 'IDR',
           price: pkg.price_idr,
           availability: 'https://schema.org/InStock',
-          url: `${SITE_CONFIG.siteUrl}/berlangganan?package=${pkg.id}`,
+          url: `${baseUrl}/berlangganan?package=${pkg.id}`,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: pkg.price_idr,
+            priceCurrency: 'IDR',
+            unitCode: pkg.billing_cycle === 'yearly' ? 'ANN' : 'MON',
+            unitText: pkg.billing_cycle === 'yearly' ? 'tahun' : 'bulan',
+          },
         },
       })),
-      ...latestNews.map((article) => ({
-        '@type': 'Article',
-        '@id': `${SITE_CONFIG.siteUrl}/news/${article.slug}`,
-        headline: article.title,
-        description: article.excerpt,
-        image: `${SITE_CONFIG.siteUrl}${article.cover_image}`,
-        datePublished: article.published_at,
-        author: {
-          '@type': 'Organization',
-          name: article.author,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.legalCorporateName,
-        },
-        mainEntityOfPage: `${SITE_CONFIG.siteUrl}/news/${article.slug}`,
-      })),
+      ...latestNews.map((article) => {
+        const isoDate = toIsoDateWib(article.published_at);
+        return {
+          '@type': 'Article',
+          '@id': `${baseUrl}/news/${article.slug}`,
+          headline: article.title,
+          description: article.excerpt,
+          image: [`${baseUrl}${article.cover_image}`],
+          datePublished: isoDate,
+          dateModified: isoDate,
+          author: {
+            '@type': 'Organization',
+            name: article.author,
+            url: `${baseUrl}/`,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: SITE_CONFIG.legalCorporateName,
+            url: `${baseUrl}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${baseUrl}/images/logo-oxygen.png`,
+            },
+          },
+          mainEntityOfPage: `${baseUrl}/news/${article.slug}`,
+        };
+      }),
     ],
   };
 

@@ -98,7 +98,10 @@ export const SITE_JSON_LD = {
       description:
         'Penyedia layanan internet (ISP) 100% Fiber Optic Unlimited Tanpa FUP untuk WiFi Rumah (Stream 75–400 Mbps) dan Apartemen & Close Area Prabayar.',
       url: SITE_URL_SLASH,
-      logo: `${SITE_URL}/images/logo-oxygen.png`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/logo-oxygen.png`,
+      },
       image: `${SITE_URL}/images/banners/hero-main-bg.jpg`,
       telephone: '+628179088885',
       priceRange: 'Rp 185.000 – Rp 540.000 / bulan',
@@ -178,6 +181,15 @@ export const HOME_FAQ_JSON_LD = {
     },
   })),
 };
+
+/** Normalisasi tanggal YYYY-MM-DD ke ISO 8601 dengan zona waktu WIB (+07:00). */
+export function toIsoDateWib(dateStr: string): string {
+  const clean = dateStr.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+    return `${clean}T00:00:00+07:00`;
+  }
+  return clean.replace(' ', 'T');
+}
 
 /** Serialisasi aman untuk <script type="application/ld+json"> (mencegah injeksi `</script>`). */
 export function toJsonLd(data: unknown): string {

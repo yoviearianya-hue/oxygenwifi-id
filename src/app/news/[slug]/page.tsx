@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 
 export const dynamic = 'force-dynamic';
@@ -42,29 +43,38 @@ export default async function NewsDetailPage({
     notFound();
   }
 
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+  const isoDate = toIsoDateWib(article.published_at);
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: article.title,
     description: article.excerpt,
-    image: `${SITE_CONFIG.siteUrl}${article.cover_image}`,
-    datePublished: article.published_at,
+    image: [`${baseUrl}${article.cover_image}`],
+    datePublished: isoDate,
+    dateModified: isoDate,
     author: {
       '@type': 'Organization',
       name: article.author,
+      url: `${baseUrl}/`,
     },
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.legalCorporateName,
+      url: `${baseUrl}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${baseUrl}/images/logo-oxygen.png`,
+      },
     },
-    mainEntityOfPage: `${SITE_CONFIG.siteUrl}/news/${article.slug}`,
+    mainEntityOfPage: `${baseUrl}/news/${article.slug}`,
   };
 
   return (
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(articleJsonLd) }}
       />
       <div className="relative bg-[#0B1120] text-white py-11 overflow-hidden border-b border-white/10">
         <img

@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Cpu, Zap } from 'lucide-react';
 import type { PackageItem } from '@/types/cms';
-import { buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
+import { SITE_CONFIG, buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
 import { WhatsAppLogo } from './BrandLogos';
 
 export function PackageCard({ pkg }: { pkg: PackageItem }) {
@@ -116,26 +116,43 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
 }
 
 export function buildPackageJsonLd(packages: PackageItem[], categoryName: string) {
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `Paket ${categoryName} OxygenWiFi.id`,
+    numberOfItems: packages.length,
     itemListElement: packages.map((pkg, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
-        '@type': 'Product',
+        '@type': 'Service',
+        '@id': `${baseUrl}/#service-${pkg.id}`,
         name: pkg.name,
         description: pkg.tagline,
+        serviceType: 'Internet Fiber Optic Unlimited Tanpa FUP',
+        image: `${baseUrl}/images/logo-oxygen.png`,
         brand: {
           '@type': 'Brand',
-          name: 'OxygenWiFi.id',
+          name: SITE_CONFIG.brandName,
         },
+        provider: {
+          '@id': `${baseUrl}/#organization`,
+        },
+        areaServed: { '@type': 'Country', name: 'Indonesia' },
         offers: {
           '@type': 'Offer',
           priceCurrency: 'IDR',
           price: pkg.price_idr,
           availability: 'https://schema.org/InStock',
+          url: `${baseUrl}/berlangganan?package=${pkg.id}`,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: pkg.price_idr,
+            priceCurrency: 'IDR',
+            unitCode: pkg.billing_cycle === 'yearly' ? 'ANN' : 'MON',
+            unitText: pkg.billing_cycle === 'yearly' ? 'tahun' : 'bulan',
+          },
         },
       },
     })),
