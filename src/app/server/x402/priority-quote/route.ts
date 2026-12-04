@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { checkRateLimit, getClientIp } from '@/lib/security';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +38,20 @@ function buildPaymentRequiredPayload(resourceUrl: string) {
 }
 
 export async function GET(request: Request) {
+  const rate = checkRateLimit(`x402_get:${getClientIp(request)}`, 60, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(rate.retryAfterSec),
+          'Access-Control-Allow-Origin': '*',
+        },
+      }
+    );
+  }
+
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const resourceUrl = `${baseUrl}/server/x402/priority-quote`;
   const paymentSig =

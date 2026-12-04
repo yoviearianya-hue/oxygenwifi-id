@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Building2, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
+import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard, buildPackageJsonLd } from '@/components/PackageCard';
 import { ApartmentDirectoryClient } from '@/components/ApartmentDirectoryClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
@@ -41,7 +42,7 @@ export default async function ApartmentMallPage() {
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
       />
 
       <PageHeroBanner

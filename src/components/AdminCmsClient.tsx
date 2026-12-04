@@ -24,7 +24,7 @@ import { formatIdr } from '@/lib/site-config';
 type AdminTab = 'hero' | 'packages' | 'news' | 'faqs' | 'leads' | 'tickets' | 'analytics';
 
 export function AdminCmsClient({ initialCms }: { initialCms: CmsDataStore }) {
-  const [pin, setPin] = useState('oxygen-staging-2026');
+  const [pin, setPin] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [tab, setTab] = useState<AdminTab>('packages');
   const [cms, setCms] = useState<CmsDataStore>(initialCms);
@@ -52,7 +52,14 @@ export function AdminCmsClient({ initialCms }: { initialCms: CmsDataStore }) {
         fetch('/server/tickets', { headers: { 'x-cms-pin': activePin } }),
       ]);
       if (!leadsRes.ok || !ticketsRes.ok) {
-        setErrorMsg('PIN Admin CMS salah. (Default staging: oxygen-staging-2026)');
+        const status = !leadsRes.ok ? leadsRes.status : ticketsRes.status;
+        if (status === 429) {
+          setErrorMsg('Terlalu banyak percobaan PIN gagal. Silakan coba lagi beberapa menit lagi.');
+        } else if (status === 503) {
+          setErrorMsg('CMS_ADMIN_PIN belum dikonfigurasi pada environment server Hostinger.');
+        } else {
+          setErrorMsg('PIN Admin CMS salah atau tidak valid.');
+        }
         return false;
       }
       const leadsJson = await leadsRes.json();
@@ -143,11 +150,14 @@ export function AdminCmsClient({ initialCms }: { initialCms: CmsDataStore }) {
         <form onSubmit={handleUnlock} className="mt-6 space-y-4">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              PIN Admin CMS (Default Staging: oxygen-staging-2026)
+              PIN Admin CMS
             </label>
             <input
               type="password"
               value={pin}
+              required
+              autoComplete="current-password"
+              placeholder="Masukkan PIN Admin CMS dari server"
               onChange={(e) => setPin(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#FF5500] focus:bg-white focus:outline-none"
             />

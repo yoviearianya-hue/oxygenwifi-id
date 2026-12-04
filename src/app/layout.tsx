@@ -41,6 +41,8 @@ export default async function RootLayout({
   const headerStore = await headers();
   const pathname = headerStore.get('x-pathname') || '';
   const isHomePage = pathname === '/';
+  const rawPixelId = String(SITE_CONFIG.analytics.metaPixelId || '').trim();
+  const safeMetaPixelId = /^[0-9]{5,20}$/.test(rawPixelId) ? rawPixelId : '';
 
   return (
     <html lang="id">
@@ -65,22 +67,22 @@ export default async function RootLayout({
           />
         )}
         <script dangerouslySetInnerHTML={{ __html: WEBMCP_BOOTSTRAP_SCRIPT }} />
-        {SITE_CONFIG.analytics.metaPixelId && (
+        {safeMetaPixelId && (
           <script
             dangerouslySetInnerHTML={{
-              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '${SITE_CONFIG.analytics.metaPixelId}');fbq('track', 'PageView');`,
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '${safeMetaPixelId}');fbq('track', 'PageView');`,
             }}
           />
         )}
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#1A1D20] antialiased">
-        {SITE_CONFIG.analytics.metaPixelId && (
+        {safeMetaPixelId && (
           <noscript>
             <img
               height="1"
               width="1"
               style={{ display: 'none' }}
-              src={`https://www.facebook.com/tr?id=${SITE_CONFIG.analytics.metaPixelId}&ev=PageView&noscript=1`}
+              src={`https://www.facebook.com/tr?id=${safeMetaPixelId}&ev=PageView&noscript=1`}
               alt=""
             />
           </noscript>

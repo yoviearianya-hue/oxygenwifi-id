@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readCmsStore } from '@/lib/cms-store';
+import { checkRateLimit, cleanText, getClientIp, readJsonBody } from '@/lib/security';
 import { SITE_CONFIG, buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -59,7 +60,14 @@ const TOOL_DEFINITIONS = [
   },
 ];
 
-export async function GET() {
+export async function GET(request: Request) {
+  const rate = checkRateLimit(`mcp_get:${getClientIp(request)}`, 120, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded' },
+      { status: 429, headers: { ...CORS_HEADERS, 'Retry-After': String(rate.retryAfterSec) } }
+    );
+  }
   return NextResponse.json(
     {
       name: 'oxygenwifi-id-mcp',
@@ -80,21 +88,33 @@ export async function OPTIONS() {
 }
 
 export async function POST(request: Request) {
-  let body: {
+  const rate = checkRateLimit(`mcp_post:${getClientIp(request)}`, 60, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Rate limit exceeded' } },
+      { status: 429, headers: { ...CORS_HEADERS, 'Retry-After': String(rate.retryAfterSec) } }
+    );
+  }
+
+  const parsed = await readJsonBody<{
     jsonrpc?: string;
     id?: string | number | null;
     method?: string;
     params?: Record<string, unknown>;
-  } = {};
+  }>(request, 16 * 1024);
 
-  try {
-    body = await request.json();
-  } catch {
+  if (!parsed.ok) {
     return NextResponse.json(
-      { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } },
-      { status: 400, headers: CORS_HEADERS }
+      {
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32700, message: parsed.status === 413 ? 'Payload too large' : 'Parse error' },
+      },
+      { status: parsed.status, headers: CORS_HEADERS }
     );
   }
+
+  const body = parsed.data;
 
   const id = body.id ?? null;
   const method = body.method || '';
@@ -220,7 +240,7 @@ export async function POST(request: Request) {
 
     if (name === 'get_promos_and_faqs') {
       const cms = await readCmsStore();
-      const topic = String(args.topic || '').trim().toLowerCase();
+      const topic = cleanText(args.topic, 80).toLowerCase();
       const faqs = topic
         ? cms.faqs.filter((f) => f.topic.toLowerCase().includes(topic))
         : cms.faqs;
@@ -294,8 +314,8 @@ export async function POST(request: Request) {
     }
 
     if (name === 'get_whatsapp_contact_url') {
-      const pkgName = String(args.package_name || '').trim();
-      const loc = String(args.location || '').trim();
+      const pkgName = cleanText(args.package_name, 80);
+      const loc = cleanText(args.location, 160);
       const msg = [
         'Halo Yovi Oxygen, saya ingin daftar paket WiFi OxygenWiFi.id',
         pkgName ? `(${pkgName})` : '',

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
+import { sanitizeBasicHtml, toSafeUrl } from '@/lib/security';
 import { buildWhatsAppUrl } from '@/lib/site-config';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
@@ -45,7 +46,9 @@ export default async function PromoDetailPage({
     notFound();
   }
 
-  const isExternalCta = promo.cta_target_url.startsWith('http');
+  const safeCtaUrl = toSafeUrl(promo.cta_target_url, '/berlangganan');
+  const safeTermsHtml = sanitizeBasicHtml(promo.terms_and_conditions_html);
+  const isExternalCta = safeCtaUrl.startsWith('http://') || safeCtaUrl.startsWith('https://');
   const isSquareFlyer =
     promo.banner_desktop_url.includes('promo-oxygen-circle-mgm') ||
     promo.banner_desktop_url.includes('promo-apartemen-prabayar');
@@ -142,7 +145,7 @@ export default async function PromoDetailPage({
               </h2>
               <div
                 className="prose-oxy text-sm"
-                dangerouslySetInnerHTML={{ __html: promo.terms_and_conditions_html }}
+                dangerouslySetInnerHTML={{ __html: safeTermsHtml }}
               />
             </div>
 
@@ -157,7 +160,7 @@ export default async function PromoDetailPage({
                 </Link>
                 {isExternalCta ? (
                   <a
-                    href={promo.cta_target_url}
+                    href={safeCtaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#1EBE5D]"
@@ -167,7 +170,7 @@ export default async function PromoDetailPage({
                   </a>
                 ) : (
                   <Link
-                    href={promo.cta_target_url}
+                    href={safeCtaUrl}
                     className="rounded-full bg-[#FF5500] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#E04800]"
                   >
                     Klaim &amp; Berlangganan Sekarang

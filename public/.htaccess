@@ -1,10 +1,12 @@
-# OxygenWiFi.id — Apache / LiteSpeed Rules
-# Di mode Node.js standalone (Next.js SSR), file statis di public/ disajikan oleh server Next.js.
-# File ini memastikan akses /robots.txt & /sitemap.xml tetap HTTP 200 (tidak 403/404)
-# saat berada di balik Apache atau LiteSpeed (mis. Hostinger hPanel).
+# OxygenWiFi.id — Hostinger Apache / LiteSpeed Hardening & SEO Rules
+# Catatan: Pada mode Hostinger Node.js standalone (Next.js SSR), seluruh aturan keamanan
+# runtime (header HSTS/CSP, WAF pemblokir scan, rate-limit, auth fail-closed) berjalan
+# langsung di server Node.js Hostinger (src/middleware.ts, next.config.ts, src/lib/security.ts).
+# File ini menyediakan lapisan pertahanan Apache/LiteSpeed sekaligus menjaga akses
+# /robots.txt dan /sitemap.xml tetap HTTP 200 (tidak 403/404).
 
-# Lindungi .htaccess agar tidak dapat diunduh publik
-<Files ".htaccess">
+# 1. Blokir file sensitif, dotfile, backup, konfigurasi, & skrip non-Node
+<FilesMatch "(^\.(?!well-known)|^(\.env|\.git|\.htaccess|\.htpasswd|Dockerfile|docker-compose.*|package(-lock)?\.json|tsconfig\.json|next\.config\..*|vercel\.json|composer\.(json|lock)|web\.config)|\.(php[0-9]?|phtml|asp|aspx|jsp|cgi|pl|py|sh|sql|sqlite3?|db|bak|backup|old|orig|swp|ini|conf|log|pem|key|crt|p12|env|yml|yaml|zip|tar|gz|rar|7z))$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -12,9 +14,9 @@
     Order allow,deny
     Deny from all
   </IfModule>
-</Files>
+</FilesMatch>
 
-# Izinkan semua crawler mengakses robots.txt dan sitemap.xml
+# 2. Izinkan semua crawler mengakses robots.txt dan sitemap.xml
 <FilesMatch "^(robots\.txt|sitemap\.xml)$">
   <IfModule mod_authz_core.c>
     Require all granted
@@ -25,25 +27,50 @@
   </IfModule>
 </FilesMatch>
 
-# Encoding & MIME type standar
+# 3. Encoding & MIME type standar
 AddDefaultCharset UTF-8
 <IfModule mod_mime.c>
   AddType text/plain .txt
   AddType application/xml .xml
 </IfModule>
 
-# Cache singkat agar pembaruan robots.txt & sitemap.xml cepat terbaca mesin pencari
+# 4. Security headers fallback & cache singkat SEO files
 <IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set X-DNS-Prefetch-Control "off"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
   <FilesMatch "^(robots\.txt|sitemap\.xml)$">
     Header set Cache-Control "public, max-age=300"
   </FilesMatch>
 </IfModule>
 
-# Jangan redirect/rewrite robots.txt, sitemap.xml, verifikasi Google, atau file/folder fisik
+# 5. Rewrite & WAF ringan LiteSpeed/Apache
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Izinkan langsung robots.txt, sitemap.xml, dan verifikasi Google
   RewriteRule ^(robots\.txt|sitemap\.xml)$ - [L]
   RewriteRule ^google[a-z0-9]+\.html$ - [L,NC]
+
+  # Tolak metode HTTP berbahaya
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|CONNECT) [NC]
+  RewriteRule ^ - [F,L]
+
+  # Blokir akses folder .git/.svn/.hg (tetap izinkan .well-known)
+  RewriteRule ^\.(?!well-known(/|$)).* - [F,L]
+
+  # Blokir probe umum WordPress / phpMyAdmin / PHP / config / traversal
+  RewriteRule ^(wp-admin|wp-login|wp-content|wp-includes|xmlrpc\.php|phpmyadmin|pma|adminer|cgi-bin|vendor/phpunit|actuator)(/|$) - [F,L,NC]
+
+  # Blokir pola injeksi dasar di query string
+  RewriteCond %{QUERY_STRING} (?:<script|%3cscript|javascript:|union.*select|information_schema|/etc/passwd|\.\./|%2e%2e|\$\{jndi:) [NC]
+  RewriteRule ^ - [F,L]
+
+  # Jangan rewrite file atau direktori fisik yang sah
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]

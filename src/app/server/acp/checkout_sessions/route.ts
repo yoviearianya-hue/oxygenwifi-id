@@ -1,5 +1,12 @@
 import { NextResponse } from 'next/server';
 import { readCmsStore } from '@/lib/cms-store';
+import {
+  checkRateLimit,
+  cleanText,
+  generateSecureHexToken,
+  getClientIp,
+  readJsonBody,
+} from '@/lib/security';
 import { SITE_CONFIG, buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +17,14 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
-export async function GET() {
+export async function GET(request: Request) {
+  const rate = checkRateLimit(`acp_get:${getClientIp(request)}`, 120, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded' },
+      { status: 429, headers: { ...CORS_HEADERS, 'Retry-After': String(rate.retryAfterSec) } }
+    );
+  }
   const cms = await readCmsStore();
   const active = cms.packages.filter((p) => p.status === 'active');
   return NextResponse.json(
@@ -33,26 +47,37 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let body: {
-    package_id?: string;
-    customer_name?: string;
-    whatsapp?: string;
-    address?: string;
-  } = {};
-
-  try {
-    body = await request.json();
-  } catch {
+  const rate = checkRateLimit(`acp_post:${getClientIp(request)}`, 30, 60_000);
+  if (!rate.allowed) {
     return NextResponse.json(
-      { error: 'Invalid JSON payload' },
-      { status: 400, headers: CORS_HEADERS }
+      { error: 'Rate limit exceeded' },
+      { status: 429, headers: { ...CORS_HEADERS, 'Retry-After': String(rate.retryAfterSec) } }
     );
   }
+
+  const parsed = await readJsonBody<{
+    package_id?: unknown;
+    customer_name?: unknown;
+    whatsapp?: unknown;
+    address?: unknown;
+  }>(request, 16 * 1024);
+
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.status === 413 ? 'Payload too large' : 'Invalid JSON payload' },
+      { status: parsed.status, headers: CORS_HEADERS }
+    );
+  }
+
+  const body = parsed.data;
+  const packageId = cleanText(body.package_id, 64);
+  const customerName = cleanText(body.customer_name, 120);
+  const address = cleanText(body.address, 300);
 
   const cms = await readCmsStore();
   const active = cms.packages.filter((p) => p.status === 'active');
   const selected =
-    active.find((p) => p.id === body.package_id) ||
+    active.find((p) => p.id === packageId) ||
     active.find((p) => p.id === 'stream-100') ||
     active[0];
 
@@ -63,11 +88,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const sessionId = `acp_oxy_${Date.now().toString(36)}`;
+  const sessionId = `acp_oxy_${Date.now().toString(36)}_${generateSecureHexToken(4)}`;
   const waMsg = [
     `Halo ${SITE_CONFIG.contactPersonName}, saya ingin melanjutkan checkout paket ${selected.name} (${formatIdr(selected.price_idr)}${formatBillingCycle(selected.billing_cycle)})`,
-    body.customer_name ? `a.n. ${body.customer_name}` : '',
-    body.address ? `alamat: ${body.address}` : '',
+    customerName ? `a.n. ${customerName}` : '',
+    address ? `alamat: ${address}` : '',
     `[Ref: ${sessionId}]`,
   ]
     .filter(Boolean)

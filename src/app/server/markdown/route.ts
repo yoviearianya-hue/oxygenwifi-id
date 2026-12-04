@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readCmsStore } from '@/lib/cms-store';
+import { checkRateLimit, getClientIp } from '@/lib/security';
 import { SITE_CONFIG, buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -15,13 +16,27 @@ function mdHeaders() {
 }
 
 export async function GET(request: Request) {
+  const rate = checkRateLimit(`markdown_get:${getClientIp(request)}`, 120, 60_000);
+  if (!rate.allowed) {
+    return new NextResponse('Rate limit exceeded', {
+      status: 429,
+      headers: { 'Retry-After': String(rate.retryAfterSec) },
+    });
+  }
+
   const parsedUrl = new URL(request.url);
   const headerPath = request.headers.get('x-md-path') || '';
   const queryPath = parsedUrl.searchParams.get('path') || '';
   const fallbackUrlPath =
     parsedUrl.pathname && parsedUrl.pathname !== '/server/markdown' ? parsedUrl.pathname : '/';
-  const rawPath = (headerPath || queryPath || fallbackUrlPath).trim();
-  const cleanPath = rawPath === '' || rawPath === '/index.md' ? '/' : rawPath.replace(/\.md$/i, '');
+  const rawPath = (headerPath || queryPath || fallbackUrlPath).trim().slice(0, 200);
+  if (rawPath.includes('..') || rawPath.includes('\\') || rawPath.includes('\0')) {
+    return new NextResponse('Bad Request', { status: 400 });
+  }
+  const cleanPath =
+    rawPath === '' || rawPath === '/index.md' || !rawPath.startsWith('/')
+      ? '/'
+      : rawPath.replace(/\.md$/i, '');
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const cms = await readCmsStore();
 

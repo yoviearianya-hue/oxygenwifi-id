@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { HelpCircle } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
+import { toJsonLd } from '@/lib/structured-data';
 import { FaqAccordionClient } from '@/components/FaqAccordionClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 
@@ -35,7 +36,7 @@ export default async function FaqPage() {
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(faqJsonLd) }}
       />
       <PageHeroBanner
         badgeText="Frequently Asked Questions"
