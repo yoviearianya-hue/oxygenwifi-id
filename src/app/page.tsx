@@ -5,12 +5,15 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  ChevronDown,
   CreditCard,
+  HelpCircle,
   Newspaper,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
+import { HOME_FAQS, toJsonLd } from '@/lib/structured-data';
 import {
   SITE_CONFIG,
   buildWhatsAppUrl,
@@ -28,9 +31,6 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: SITE_CONFIG.seo.homeTitle,
   description: SITE_CONFIG.seo.homeDescription,
-  alternates: {
-    canonical: '/',
-  },
 };
 
 const REGISTRATION_FLOW = [
@@ -81,9 +81,7 @@ export default async function HomePage() {
           'Layanan internet 100% Fiber Optic Unlimited Tanpa FUP untuk Perumahan (Stream 75–400 Mbps) serta Apartemen & Close Area Sistem Prabayar (Bulanan & Yearly).',
         areaServed: 'Indonesia',
         provider: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.legalCorporateName,
-          url: SITE_CONFIG.siteUrl,
+          '@id': `${SITE_CONFIG.siteUrl}/#organization`,
         },
         url: `${SITE_CONFIG.siteUrl}/paket`,
       },
@@ -118,18 +116,6 @@ export default async function HomePage() {
           url: `${SITE_CONFIG.siteUrl}/berlangganan?package=${pkg.id}`,
         },
       })),
-      {
-        '@type': 'FAQPage',
-        '@id': `${SITE_CONFIG.siteUrl}/#faq`,
-        mainEntity: cms.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      },
       ...latestNews.map((article) => ({
         '@type': 'Article',
         '@id': `${SITE_CONFIG.siteUrl}/news/${article.slug}`,
@@ -154,7 +140,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchemaGraph) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(homeSchemaGraph) }}
       />
       {/* 1. Hero Section, Carousel Kampanye & Quick Package Finder */}
       <HeroCarousel slides={cms.hero_slides} />
@@ -612,6 +598,48 @@ export default async function HomePage() {
                   </span>
                 </div>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7B. Ringkasan FAQ Utama (selaras dengan schema FAQPage di <head>) */}
+      <section className="py-14 bg-white border-t border-slate-200/80">
+        <div className="oxy-container max-w-4xl">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FF5500]">
+                <HelpCircle className="h-3.5 w-3.5" />
+                Pertanyaan Umum
+              </span>
+              <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-[#1A1D20]">
+                FAQ Seputar OxygenWiFi.id
+              </h2>
+            </div>
+            <Link
+              href="/bantuan/faq"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline shrink-0"
+            >
+              Semua FAQ
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="space-y-3">
+            {HOME_FAQS.map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx === 0}
+                className="group rounded-2xl bg-[#F5F7FA] border border-slate-200 overflow-hidden"
+              >
+                <summary className="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-4 text-sm sm:text-base font-extrabold text-[#1A1D20] hover:bg-slate-100/80 transition-colors">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-[#FF5500]" />
+                </summary>
+                <p className="px-5 pb-4 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70">
+                  {faq.answer}
+                </p>
+              </details>
             ))}
           </div>
         </div>

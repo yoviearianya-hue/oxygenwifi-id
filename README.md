@@ -13,8 +13,8 @@ Dibangun dengan **Next.js 15 (App Router, TypeScript, Tailwind CSS v4)**, **Pock
 - **Info Cara Bayar Resmi (`/bantuan/cara-bayar`):** Panduan Virtual Account Bank, QRIS & E-Wallet, Gerai Ritel Modern, serta Auto-Debit Kartu.
 - **Meta Pixel (`950893266947685`):** Pelacakan `PageView` (SSR + SPA navigation), `<noscript>` fallback, serta event konversi `Lead` & `Contact`.
 - **AI Agent-Ready:**
-  - `/robots.txt` dengan `Content-Signal` & pointer `Sitemap`
-  - `/sitemap.xml` dinamis + canonical tags & Schema.org JSON-LD multi-tipe (`Organization`, `WebSite`, `Service`, `ItemList`, `Product`, `Offer`, `FAQPage`, `Article`)
+  - `/robots.txt` statis (`public/robots.txt`) — `User-agent: *`, `Allow: /`, `Content-Signal` & pointer `Sitemap`
+  - `/sitemap.xml` statis (`public/sitemap.xml`, perbarui manual saat menambah promo/berita baru) + canonical tags & Schema.org JSON-LD multi-tipe (`Organization`, `WebSite`, `Service`, `ItemList`, `Product`, `Offer`, `FAQPage`, `Article`)
   - `/llms.txt` & negosiasi `Accept: text/markdown` via `src/middleware.ts`
   - Header respons `Link` RFC 8288 (`api-catalog`, `service-desc`, `service-doc`, `describedby`)
   - `/.well-known/api-catalog` (RFC 9727 `application/linkset+json`) & `/server/openapi.json` (OpenAPI 3.1.0)

@@ -1,0 +1,11 @@
+# robots.txt - OxygenWiFi.id
+# Mengizinkan semua bot mesin pencari meng-crawl seluruh halaman publik.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /server/
+Disallow: /api/
+Disallow: /_/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://oxygenwifi.id/sitemap.xml

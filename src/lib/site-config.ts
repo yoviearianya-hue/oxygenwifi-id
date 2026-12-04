@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
   seo: {
     homeTitle: 'OxygenWiFi.id: WiFi Rumah Super Cepat & Apartemen Prabayar Unlimited',
     homeDescription:
-      'WiFi Rumah Super Cepat OxygenWiFi.id — Internet Unlimited Tanpa FUP, Tanpa Ribet mulai Rp 185.000/bln (Perumahan Stream 75–400 Mbps) & Prabayar Apartemen / Close Area mulai Rp 297.000/bln. Hubungi WhatsApp Yovi Oxygen 0817 9088 885.',
+      'WiFi Rumah Unlimited Tanpa FUP OxygenWiFi.id: paket Stream 75–400 Mbps mulai Rp 185.000/bulan & Apartemen Prabayar mulai Rp 297.000/bulan. 100% Fiber Optic.',
   },
   analytics: {
     gtmId: process.env.NEXT_PUBLIC_GTM_ID || '',

@@ -2,6 +2,9 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Pastikan meta tags (robots, canonical, description, OG) selalu dirender di dalam <head>
+  // pada HTML awal untuk semua crawler, Googlebot, dan alat audit SEO (non-streaming metadata).
+  htmlLimitedBots: /.*/,
   images: {
     unoptimized: true,
   },

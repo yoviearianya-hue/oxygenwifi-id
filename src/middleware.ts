@@ -13,6 +13,10 @@ const AGENT_DISCOVERY_LINKS = [
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === '/.htaccess') {
+    return new NextResponse(null, { status: 404 });
+  }
+
   if (
     request.method !== 'GET' &&
     request.method !== 'HEAD'
@@ -55,7 +59,13 @@ export function middleware(request: NextRequest) {
     return mdResponse;
   }
 
-  const response = NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-pathname', pathname);
+  const response = NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
   response.headers.append('Link', AGENT_DISCOVERY_LINKS);
   const currentVary = response.headers.get('Vary');
   if (!currentVary) {
