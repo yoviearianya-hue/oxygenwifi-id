@@ -153,7 +153,7 @@ export default async function PromoDetailPage({
               <ShareButtonClient title={promo.title} />
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/cek-area"
+                  href="/berlangganan"
                   className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-[#FF5500] hover:text-[#FF5500]"
                 >
                   Cek Area Dulu
