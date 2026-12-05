@@ -35,8 +35,8 @@ const SECTIONS = [
     body: 'Seluruh data pribadi pelanggan yang dikumpulkan melalui formulir Berlangganan maupun layanan pelanggan resmi dienkripsi dan dikelola secara bertanggung jawab sesuai Undang-Undang Perlindungan Data Pribadi (UU PDP) yang berlaku di Republik Indonesia.',
   },
   {
-    title: '6. Kontak Person Resmi via WhatsApp',
-    body: `Segala pertanyaan, pendaftaran paket, pengajuan referral Oxygen Circle, atau pengaduan teknis terhubung langsung ke WhatsApp Resmi ${SITE_CONFIG.contactPersonName} di ${SITE_CONFIG.contactPhoneDisplay} (${SITE_CONFIG.whatsappUrl}) atau kantor pusat kami di ${SITE_CONFIG.address}.`,
+    title: '6. Kontak Person Resmi & Live Chat',
+    body: `Segala pertanyaan, pendaftaran paket, pengajuan referral Oxygen Circle, atau pengaduan teknis dapat diajukan langsung melalui Live Chat OxygenWiFi.id, nomor WhatsApp ${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay}), atau kantor pusat kami di ${SITE_CONFIG.address}.`,
   },
 ];
 

@@ -103,6 +103,7 @@ export default async function ApartmentMallPage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <TawkChatButton
                 trackingSource="apartment_page_daftar"
+                packageName="Paket Apartemen & Close Area (Prabayar)"
                 className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
               >
                 <WhatsAppLogo framed className="h-4.5 w-4.5" />

@@ -284,7 +284,12 @@ export function SubscriptionWizardClient({
                   <button
                     type="button"
                     onClick={() =>
-                      openTawkChat('berlangganan_step1', 'click_cek_area', { segment })
+                      openTawkChat(
+                        'berlangganan_step1',
+                        'click_cek_area',
+                        { segment },
+                        selectedPackage?.name
+                      )
                     }
                     className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-[#12783C] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shrink-0 shadow-xs"
                   >
@@ -588,9 +593,12 @@ export function SubscriptionWizardClient({
                 <button
                   type="button"
                   onClick={() =>
-                    openTawkChat('subscription_confirmation', 'open_chat_widget', {
-                      lead_id: confirmedLead.lead_id,
-                    })
+                    openTawkChat(
+                      'subscription_confirmation',
+                      'open_chat_widget',
+                      { lead_id: confirmedLead.lead_id },
+                      confirmedLead.selected_package_name
+                    )
                   }
                   className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
                 >

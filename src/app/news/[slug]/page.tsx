@@ -7,6 +7,7 @@ import { readCmsStore } from '@/lib/cms-store';
 import { SITE_CONFIG, toWebpSrc } from '@/lib/site-config';
 import { toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -145,12 +146,13 @@ export default async function NewsDetailPage({
 
             <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
               <ShareButtonClient title={article.title} />
-              <Link
-                href="/berlangganan"
-                className="rounded-full bg-[#FF5500] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#E04800]"
+              <TawkChatButton
+                trackingSource="news_detail_daftar"
+                trackingParams={{ article_slug: article.slug }}
+                className="rounded-full bg-[#C23B00] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
               >
-                Berlangganan OxygenWiFi.id
-              </Link>
+                Daftar Sekarang
+              </TawkChatButton>
             </div>
           </div>
         </article>

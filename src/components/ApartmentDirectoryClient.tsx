@@ -137,9 +137,12 @@ export function ApartmentDirectoryClient({
                 <button
                   type="button"
                   onClick={() =>
-                    openTawkChat('apartment_daftar_unit', 'open_chat_widget', {
-                      apartment: apt.name,
-                    })
+                    openTawkChat(
+                      'apartment_daftar_unit',
+                      'open_chat_widget',
+                      { apartment: apt.name },
+                      `Apartemen ${apt.name} — Prabayar`
+                    )
                   }
                   className="cursor-pointer flex-1 rounded-xl bg-[#C23B00] py-2 px-3 text-center text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                 >
@@ -148,9 +151,12 @@ export function ApartmentDirectoryClient({
                 <button
                   type="button"
                   onClick={() =>
-                    openTawkChat('apartment_card_chat', 'click_cek_area', {
-                      apartment: apt.name,
-                    })
+                    openTawkChat(
+                      'apartment_card_chat',
+                      'click_cek_area',
+                      { apartment: apt.name },
+                      `Apartemen ${apt.name} — Prabayar`
+                    )
                   }
                   className="cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
                   title="Buka Live Chat Yovi Oxygen"

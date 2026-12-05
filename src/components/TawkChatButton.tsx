@@ -9,12 +9,14 @@ export interface TawkChatButtonProps
   trackingSource?: string;
   trackingEvent?: PrdAnalyticsEvent;
   trackingParams?: Record<string, string | number | boolean | undefined>;
+  packageName?: string;
 }
 
 export function TawkChatButton({
   trackingSource,
   trackingEvent = 'open_chat_widget',
   trackingParams,
+  packageName,
   onClick,
   className = '',
   type = 'button',
@@ -28,7 +30,7 @@ export function TawkChatButton({
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) {
-          openTawkChat(trackingSource, trackingEvent, trackingParams);
+          openTawkChat(trackingSource, trackingEvent, trackingParams, packageName);
         }
       }}
       {...rest}

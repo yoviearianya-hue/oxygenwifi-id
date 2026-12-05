@@ -135,9 +135,12 @@ export function CoreProductShowcase() {
                   <button
                     type="button"
                     onClick={() =>
-                      openTawkChat('core_product_daftar', 'open_chat_widget', {
-                        pillar: pillar.key,
-                      })
+                      openTawkChat(
+                        'core_product_daftar',
+                        'open_chat_widget',
+                        { pillar: pillar.key },
+                        `${pillar.categoryLabel} — ${pillar.headline}`
+                      )
                     }
                     className="cursor-pointer rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-[#C23B00] hover:text-white transition-colors"
                   >

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
-import { MoraRepublicLogo, OxygenLogo, WhatsAppLogo } from './BrandLogos';
+import { MapPin, MessageCircle } from 'lucide-react';
+import { MoraRepublicLogo, OxygenLogo } from './BrandLogos';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
 
@@ -12,26 +12,27 @@ export function Footer() {
     <footer className="bg-[#0F172A] text-slate-300 border-t border-white/10">
       <div className="oxy-container py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Kolom 1 — Kontak Person Langsung WhatsApp & Identitas Perusahaan */}
+          {/* Kolom 1 — Live Chat, Info WhatsApp (Teks) & Identitas Perusahaan */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-                WhatsApp Langsung • {SITE_CONFIG.contactPersonName}
+              <p className="text-xs font-bold uppercase tracking-widest text-orange-300">
+                Layanan Pelanggan &amp; Sales • {SITE_CONFIG.contactPersonName}
               </p>
               <button
                 type="button"
-                onClick={() => openTawkChat('footer_phone')}
-                className="cursor-pointer mt-2.5 inline-flex items-center gap-3.5 text-2xl sm:text-3xl font-extrabold text-white hover:text-[#25D366] transition-colors"
+                onClick={() => openTawkChat('footer_primary_chat')}
+                className="cursor-pointer mt-3 inline-flex items-center gap-2.5 rounded-full bg-[#C23B00] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] transition-colors"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-1.5 shadow-lg shadow-emerald-500/20">
-                  <WhatsAppLogo className="h-9 w-9" />
-                </span>
-                <span>{SITE_CONFIG.contactPhoneDisplay}</span>
+                <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                <span>Chat Sales / Cek Area (Live Chat)</span>
               </button>
-              <p className="mt-2 text-xs text-slate-400">
-                Klik nomor di atas untuk langsung membuka Live Chat{' '}
-                <strong className="text-white">{SITE_CONFIG.contactPersonName}</strong> (Pasang
-                Baru, Promo Oxygen Circle MGM &amp; Bantuan).
+              <p className="mt-3 text-xs text-slate-300">
+                WhatsApp resmi:{' '}
+                <span className="font-bold text-white select-all">
+                  {SITE_CONFIG.contactPhoneDisplay}
+                </span>{' '}
+                ({SITE_CONFIG.contactPersonName} — info pasang baru, Promo Oxygen Circle MGM &amp;
+                bantuan).
               </p>
             </div>
 
@@ -113,8 +114,8 @@ export function Footer() {
                   onClick={() => openTawkChat('footer_chat_link')}
                   className="cursor-pointer inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
                 >
-                  <WhatsAppLogo className="h-4 w-4" />
-                  <span>Live Chat Yovi Oxygen</span>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Live Chat Sales</span>
                 </button>
               </li>
             </ul>
@@ -195,9 +196,13 @@ export function Footer() {
             <Link href="/syarat-ketentuan" className="hover:text-white transition-colors">
               Syarat &amp; Ketentuan
             </Link>
-            <Link href="/bantuan/hubungi-kami" className="hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={() => openTawkChat('footer_hubungi_kami')}
+              className="cursor-pointer hover:text-white transition-colors"
+            >
               Hubungi Kami
-            </Link>
+            </button>
           </div>
         </div>
       </div>

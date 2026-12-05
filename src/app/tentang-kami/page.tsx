@@ -115,12 +115,12 @@ export default function TentangKamiPage() {
             >
               Lihat Paket &amp; Harga
             </Link>
-            <Link
-              href="/bantuan/hubungi-kami"
-              className="rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 hover:border-[#FF5500]"
+            <TawkChatButton
+              trackingSource="tentang_kami_hubungi_kami"
+              className="rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
             >
               Hubungi Kami
-            </Link>
+            </TawkChatButton>
             <Link
               href="/syarat-ketentuan"
               className="rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 hover:border-[#FF5500]"

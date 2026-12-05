@@ -257,6 +257,7 @@ export default async function HomePage() {
                   <TawkChatButton
                     trackingSource="home_stream_pasang"
                     trackingParams={{ package_id: pkg.id }}
+                    packageName={pkg.name}
                     className="inline-flex w-full items-center justify-center rounded-xl bg-[#C23B00] py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     Pasang Sekarang
@@ -264,6 +265,7 @@ export default async function HomePage() {
                   <TawkChatButton
                     trackingSource="home_stream_chat"
                     trackingParams={{ package_id: pkg.id }}
+                    packageName={pkg.name}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-[11px] font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
                   >
                     <WhatsAppLogo className="h-4 w-4" />
@@ -370,6 +372,7 @@ export default async function HomePage() {
                 />
                 <TawkChatButton
                   trackingSource="home_apt_flyer_daftar"
+                  packageName="Paket Apartemen & Close Area (Prabayar)"
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
@@ -401,6 +404,7 @@ export default async function HomePage() {
                         <TawkChatButton
                           trackingSource="home_apt_monthly_pasang"
                           trackingParams={{ package_id: pkg.id }}
+                          packageName={pkg.name}
                           className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#C23B00] py-2 text-[11px] font-extrabold text-white hover:bg-[#A63200] transition-colors"
                         >
                           Pasang Sekarang
@@ -433,6 +437,7 @@ export default async function HomePage() {
                         <TawkChatButton
                           trackingSource="home_apt_yearly_pilih"
                           trackingParams={{ package_id: pkg.id }}
+                          packageName={pkg.name}
                           className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-[11px] font-extrabold text-white hover:bg-[#C23B00] transition-colors"
                         >
                           Pilih Yearly
@@ -463,6 +468,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <TawkChatButton
               trackingSource="home_3d_card_rumah_daftar"
+              packageName="Internet Perumahan (Stream)"
               aria-label="Internet Rumah — Daftar Sekarang via Live Chat"
               className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
             >
@@ -478,6 +484,7 @@ export default async function HomePage() {
             </TawkChatButton>
             <TawkChatButton
               trackingSource="home_3d_card_apt_daftar"
+              packageName="Internet Apartemen & Close Area (Prabayar)"
               aria-label="Internet Apartemen & Close Area — Daftar Sekarang via Live Chat"
               className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
             >
@@ -704,12 +711,12 @@ export default async function HomePage() {
               >
                 Tentang Kami (About)
               </Link>
-              <Link
-                href="/bantuan/hubungi-kami"
+              <TawkChatButton
+                trackingSource="home_company_hubungi_kami"
                 className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
               >
-                Hubungi Kami (Contact)
-              </Link>
+                Hubungi Kami (Live Chat)
+              </TawkChatButton>
               <Link
                 href="/syarat-ketentuan"
                 className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"

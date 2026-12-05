@@ -59,7 +59,14 @@ const PAKET_ITEMS: PaketNavItem[] = [
   },
 ];
 
-const BANTUAN_ITEMS = [
+interface BantuanNavItem {
+  href: string;
+  title: string;
+  subtitle: string;
+  openChat?: boolean;
+}
+
+const BANTUAN_ITEMS: BantuanNavItem[] = [
   {
     href: '/tentang-kami',
     title: 'Tentang Kami',
@@ -81,9 +88,10 @@ const BANTUAN_ITEMS = [
     subtitle: 'Jawaban cepat seputar paket, registrasi & garansi',
   },
   {
-    href: '/bantuan/hubungi-kami',
-    title: 'Hubungi Kami (WhatsApp)',
-    subtitle: `${SITE_CONFIG.contactPersonName} — ${SITE_CONFIG.contactPhoneDisplay}`,
+    href: '#live-chat',
+    title: 'Hubungi Kami (Live Chat)',
+    subtitle: `Chat langsung sales ${SITE_CONFIG.contactPersonName} — Online`,
+    openChat: true,
   },
 ];
 
@@ -327,18 +335,35 @@ export function Header() {
               {openDropdown === 'bantuan' && (
                 <div className="absolute left-0 top-full pt-2 w-[310px] z-50">
                   <div className="rounded-2xl bg-white shadow-2xl border border-slate-200/90 p-3 flex flex-col gap-1">
-                    {BANTUAN_ITEMS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="group rounded-xl p-3 hover:bg-orange-50/70 transition-colors"
-                      >
-                        <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
-                          {item.title}
-                        </div>
-                        <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
-                      </Link>
-                    ))}
+                    {BANTUAN_ITEMS.map((item) =>
+                      item.openChat ? (
+                        <button
+                          key={item.title}
+                          type="button"
+                          onClick={() => {
+                            setOpenDropdown(null);
+                            openTawkChat('header_hubungi_kami');
+                          }}
+                          className="cursor-pointer group rounded-xl p-3 text-left hover:bg-orange-50/70 transition-colors"
+                        >
+                          <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
+                            {item.title}
+                          </div>
+                          <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
+                        </button>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="group rounded-xl p-3 hover:bg-orange-50/70 transition-colors"
+                        >
+                          <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
+                            {item.title}
+                          </div>
+                          <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
+                        </Link>
+                      )
+                    )}
                   </div>
                 </div>
               )}
@@ -487,16 +512,31 @@ export function Header() {
                 </button>
                 {mobileAccordion === 'bantuan' && (
                   <div className="divide-y divide-slate-100 bg-white">
-                    {BANTUAN_ITEMS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="block px-4 py-3 hover:bg-orange-50/60"
-                      >
-                        <div className="text-sm font-semibold text-slate-900">{item.title}</div>
-                        <div className="text-xs text-slate-500">{item.subtitle}</div>
-                      </Link>
-                    ))}
+                    {BANTUAN_ITEMS.map((item) =>
+                      item.openChat ? (
+                        <button
+                          key={item.title}
+                          type="button"
+                          onClick={() => {
+                            setMobileOpen(false);
+                            openTawkChat('header_mobile_hubungi_kami');
+                          }}
+                          className="cursor-pointer block w-full text-left px-4 py-3 hover:bg-orange-50/60"
+                        >
+                          <div className="text-sm font-semibold text-slate-900">{item.title}</div>
+                          <div className="text-xs text-slate-500">{item.subtitle}</div>
+                        </button>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="block px-4 py-3 hover:bg-orange-50/60"
+                        >
+                          <div className="text-sm font-semibold text-slate-900">{item.title}</div>
+                          <div className="text-xs text-slate-500">{item.subtitle}</div>
+                        </Link>
+                      )
+                    )}
                   </div>
                 )}
               </div>
