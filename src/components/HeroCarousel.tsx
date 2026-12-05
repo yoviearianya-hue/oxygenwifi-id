@@ -127,13 +127,14 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
             {/* Quick Package Finder Widget (WebMCP-annotated) */}
             <form
+              id="cek-area"
               onSubmit={handleFindPackage}
               {...({
                 toolname: 'find_oxygen_wifi_package',
                 tooldescription:
                   'Choose Perumahan (Stream) or Apartemen / Close Area and consult Yovi Oxygen via WhatsApp or browse matching OxygenWiFi.id plans.',
               } as Record<string, string>)}
-              className="mt-1 rounded-2xl bg-white p-4 sm:p-5 text-slate-900 shadow-2xl border border-white/20"
+              className="mt-1 scroll-mt-32 rounded-2xl bg-white p-4 sm:p-5 text-slate-900 shadow-2xl border border-white/20"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">

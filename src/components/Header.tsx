@@ -314,7 +314,7 @@ export function Header() {
 
             <Link
               href="/promo"
-              className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+              className={`px-3 xl:px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
                 pathname.startsWith('/promo')
                   ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
@@ -324,8 +324,19 @@ export function Header() {
             </Link>
 
             <Link
+              href="/kalkulator-wifi"
+              className={`px-3 xl:px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
+                pathname.startsWith('/kalkulator-wifi')
+                  ? 'text-[#C23B00] bg-orange-50/70'
+                  : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
+              }`}
+            >
+              Kalkulator WiFi
+            </Link>
+
+            <Link
               href="/news"
-              className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+              className={`px-3 xl:px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
                 pathname.startsWith('/news')
                   ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
@@ -336,7 +347,7 @@ export function Header() {
 
             <Link
               href="/bantuan/cara-bayar"
-              className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+              className={`px-3 xl:px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
                 pathname.startsWith('/bantuan/cara-bayar')
                   ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
@@ -558,6 +569,17 @@ export function Header() {
                 className="rounded-xl border border-slate-200 px-4 py-3.5 text-sm font-bold text-slate-900 hover:bg-orange-50/50"
               >
                 Promo &amp; MGM Oxygen Circle
+              </Link>
+
+              <Link
+                href="/kalkulator-wifi"
+                className={`rounded-xl border px-4 py-3.5 text-sm font-bold transition-colors ${
+                  pathname.startsWith('/kalkulator-wifi')
+                    ? 'border-[#C23B00]/40 bg-orange-50/70 text-[#C23B00]'
+                    : 'border-slate-200 text-slate-900 hover:bg-orange-50/50'
+                }`}
+              >
+                Kalkulator WiFi
               </Link>
 
               <Link

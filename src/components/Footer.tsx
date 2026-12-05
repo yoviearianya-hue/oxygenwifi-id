@@ -124,6 +124,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/kalkulator-wifi"
+                  className="hover:text-[#FF6B24] transition-colors"
+                >
+                  Kalkulator WiFi
+                </Link>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={() => openTawkChat('footer_chat_link')}
