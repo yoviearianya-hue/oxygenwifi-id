@@ -11,10 +11,16 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { readCmsStore } from '@/lib/cms-store';
 import { toJsonLd } from '@/lib/structured-data';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
-import { WifiCalculatorClient } from '@/components/WifiCalculatorClient';
+import {
+  WifiCalculatorClient,
+  type CalculatorPackageOption,
+} from '@/components/WifiCalculatorClient';
 import { TawkChatButton } from '@/components/TawkChatButton';
+
+export const dynamic = 'force-dynamic';
 
 const PAGE_URL = 'https://oxygenwifi.id/kalkulator-wifi';
 const ARTICLE_TITLE =
@@ -168,7 +174,21 @@ const CALCULATOR_FAQS: FaqItem[] = [
   },
 ];
 
-export default function KalkulatorWifiPage() {
+export default async function KalkulatorWifiPage() {
+  const cms = await readCmsStore();
+  const calculatorPackages: CalculatorPackageOption[] = cms.packages
+    .filter((p) => p.status === 'active' && p.speed_mbps > 0)
+    .map((p) => ({
+      id: p.id,
+      category: p.category,
+      name: p.name,
+      speed_mbps: p.speed_mbps,
+      billing_cycle: p.billing_cycle,
+      price_idr: p.price_idr,
+      normal_price_idr: p.normal_price_idr ?? null,
+      device_info: p.device_info,
+      badge: p.badge,
+    }));
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 
   const schemaGraph = {
@@ -208,6 +228,9 @@ export default function KalkulatorWifiPage() {
           'Pilihan kondisi bangunan 1 lantai atau 2 lantai berdinding bata/hebel',
           'Estimasi terpisah beban download, upload, dan margin overhead jaringan',
           'Rekomendasi paket 50 Mbps, 100 Mbps, atau 200 Mbps beserta alasan teknis',
+          'Perbandingan harga paket real-time Perumahan & Apartemen (biaya per perangkat & per Mbps)',
+          'Simulasi waktu download & upload file (simetris 1:1 vs asimetris 1:5)',
+          'Tautan & ringkasan hasil simulasi yang bisa dibagikan',
           'Saran penempatan router, Access Point LAN, dan Mesh WiFi untuk rumah bertingkat',
         ],
         offers: {
@@ -285,8 +308,8 @@ export default function KalkulatorWifiPage() {
       </PageHeroBanner>
 
       <div className="oxy-container mt-8 space-y-12">
-        {/* 1. Interactive Calculator */}
-        <WifiCalculatorClient />
+        {/* 1. Interactive Calculator + Live Price Compare + Transfer ETA */}
+        <WifiCalculatorClient packages={calculatorPackages} />
 
         {/* 2. Original Long-Form Practical Guide Article */}
         <article className="mx-auto max-w-4xl rounded-3xl bg-white border border-slate-200/90 shadow-xs p-6 sm:p-10 lg:p-12 text-slate-700 leading-relaxed">
