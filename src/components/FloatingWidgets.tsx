@@ -34,7 +34,7 @@ export function FloatingWidgets() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="To Top"
-          className="group flex flex-col items-center gap-1 rounded-2xl bg-slate-900/90 text-white px-3 py-2.5 shadow-xl border border-white/15 hover:bg-[#FF5500] transition-colors"
+          className="group flex flex-col items-center gap-1 rounded-2xl bg-slate-900/90 text-white px-3 py-2.5 shadow-xl border border-white/15 hover:bg-[#C23B00] transition-colors"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/40 group-hover:border-white">
             <ArrowUp className="h-4 w-4" />
@@ -79,8 +79,12 @@ export function FloatingWidgets() {
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#25D366]/15 to-orange-100/60 overflow-hidden">
             <img
-              src="/images/oxygen/chat-mascot.gif"
+              src="/images/oxygen/chat-mascot.webp"
               alt="Maskot OxygenWiFi.id WhatsApp"
+              width={128}
+              height={128}
+              loading="lazy"
+              decoding="async"
               className="h-13 w-13 object-contain"
             />
           </span>

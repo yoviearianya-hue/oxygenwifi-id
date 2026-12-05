@@ -158,7 +158,7 @@ export function Header() {
         <div className="oxy-container h-[72px] flex items-center justify-between gap-4">
           {/* Logo */}
           <Link href="/" aria-label="Beranda OxygenWiFi.id" className="shrink-0">
-            <OxygenLogo />
+            <OxygenLogo priority />
           </Link>
 
           {/* Desktop Center Menu */}
@@ -177,7 +177,7 @@ export function Header() {
                 aria-expanded={openDropdown === 'paket'}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith('/paket') || openDropdown === 'paket'
-                    ? 'text-[#FF5500] bg-orange-50/70'
+                    ? 'text-[#C23B00] bg-orange-50/70'
                     : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
                 }`}
               >
@@ -276,7 +276,7 @@ export function Header() {
               href="/promo"
               className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                 pathname.startsWith('/promo')
-                  ? 'text-[#FF5500] bg-orange-50/70'
+                  ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
               }`}
             >
@@ -287,7 +287,7 @@ export function Header() {
               href="/news"
               className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                 pathname.startsWith('/news')
-                  ? 'text-[#FF5500] bg-orange-50/70'
+                  ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
               }`}
             >
@@ -298,7 +298,7 @@ export function Header() {
               href="/bantuan/cara-bayar"
               className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                 pathname.startsWith('/bantuan/cara-bayar')
-                  ? 'text-[#FF5500] bg-orange-50/70'
+                  ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
               }`}
             >
@@ -319,7 +319,7 @@ export function Header() {
                 aria-expanded={openDropdown === 'bantuan'}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith('/bantuan') || openDropdown === 'bantuan'
-                    ? 'text-[#FF5500] bg-orange-50/70'
+                    ? 'text-[#C23B00] bg-orange-50/70'
                     : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
                 }`}
               >
@@ -356,7 +356,7 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <Link
               href="/berlangganan"
-              className="inline-flex items-center justify-center rounded-full bg-[#FF5500] px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-orange-500/30 hover:bg-[#E04800] active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center rounded-full bg-[#C23B00] px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-orange-700/30 hover:bg-[#A63200] active:scale-[0.98] transition-all"
             >
               Pasang Sekarang
             </Link>
@@ -365,7 +365,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('click_whatsapp', { location: 'header_cta' })}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-white shadow-sm shadow-emerald-500/20 hover:bg-[#1EBE5D] active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-4 py-2 text-sm font-bold text-white shadow-sm shadow-emerald-700/20 hover:bg-[#0E6030] active:scale-[0.98] transition-all"
             >
               <WhatsAppLogo framed className="h-4 w-4" />
               <span>WhatsApp</span>
@@ -378,7 +378,7 @@ export function Header() {
               href={directWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#12783C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0E6030] transition-colors"
             >
               <WhatsAppLogo framed className="h-3.5 w-3.5" />
               <span>WhatsApp</span>
@@ -511,7 +511,7 @@ export function Header() {
               <div className="mt-4 grid grid-cols-2 gap-2.5">
                 <Link
                   href="/berlangganan"
-                  className="rounded-full bg-[#FF5500] py-3 text-center text-sm font-bold text-white"
+                  className="rounded-full bg-[#C23B00] py-3 text-center text-sm font-bold text-white"
                 >
                   Pasang Sekarang
                 </Link>
@@ -519,7 +519,7 @@ export function Header() {
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-center text-sm font-bold text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] py-3 text-center text-sm font-bold text-white"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
                   <span>WhatsApp</span>

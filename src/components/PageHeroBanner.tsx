@@ -1,5 +1,6 @@
 import React from 'react';
 import { OxygenPoweredLogo } from './BrandLogos';
+import { toWebpSrc } from '@/lib/site-config';
 
 interface PageHeroBannerProps {
   badgeText: string;
@@ -41,8 +42,13 @@ export function PageHeroBanner({
       }`}
     >
       <img
-        src={bgImage}
+        src={toWebpSrc(bgImage)}
         alt=""
+        width={1280}
+        height={714}
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-45 scale-[1.02]"
       />

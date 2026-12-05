@@ -53,3 +53,54 @@ export function formatBillingCycle(cycle: string): string {
       return '';
   }
 }
+
+const OPTIMIZED_WEBP_BASES = new Set([
+  '/images/banners/hero-main-bg',
+  '/images/banners/banner-stream-400',
+  '/images/banners/banner-oxygen-circle',
+  '/images/hero-fiber',
+  '/images/promo-banner-bg',
+  '/images/oxygen/hero-tvc-2026',
+  '/images/promo-oxygen-circle-mgm',
+  '/images/promo-apartemen-prabayar',
+  '/images/oxygen/card-home',
+  '/images/oxygen/card-apartment',
+  '/images/oxygen/card-caripaket',
+  '/images/oxygen/card-whatsapp',
+  '/images/oxygen/news-1',
+  '/images/oxygen/news-2',
+  '/images/oxygen/news-3',
+  '/images/logo-whatsapp-3d',
+  '/images/logo-morarepublic',
+  '/images/logo-oxygen',
+  '/images/logo-oxygen-powered',
+  '/images/oxygen/logo-stream',
+  '/images/oxygen/ico-fiber',
+  '/images/oxygen/ico-wifi',
+  '/images/oxygen/ico-no-fup',
+  '/images/oxygen/ico-apps',
+  '/images/oxygen/chat-mascot',
+]);
+
+const SMALL_WEBP_BASES = new Set([
+  '/images/banners/banner-stream-400',
+  '/images/banners/banner-oxygen-circle',
+  '/images/hero-fiber',
+  '/images/oxygen/hero-tvc-2026',
+]);
+
+/** Mengarahkan gambar lokal teroptimasi ke varian WebP tanpa mematahkan URL eksternal / CMS baru. */
+export function toWebpSrc(src: string, variant?: 'sm' | 'mobile'): string {
+  if (!src || !src.startsWith('/images/')) return src;
+  const base = src.replace(/\.(?:jpe?g|png|gif|webp)$/i, '');
+  if (variant === 'mobile' && base === '/images/banners/hero-main-bg') {
+    return `${base}-mobile.webp`;
+  }
+  if (variant === 'sm' && SMALL_WEBP_BASES.has(base)) {
+    return `${base}-sm.webp`;
+  }
+  if (OPTIMIZED_WEBP_BASES.has(base)) {
+    return `${base}.webp`;
+  }
+  return src;
+}

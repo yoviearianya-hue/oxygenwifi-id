@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --oxy-orange: #FF5500;
-  --oxy-orange-hover: #E04800;
+  --oxy-orange: #C23B00;
+  --oxy-orange-hover: #A63200;
   --oxy-orange-light: #FFF3EC;
   --oxy-ink: #1A1D20;
   --oxy-muted: #5A6472;
@@ -73,6 +73,13 @@
 .animate-fiber-flow {
   background-size: 200% 200%;
   animation: oxyFiberFlow 10s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-fiber-flow {
+    animation: none;
+  }
 }
 
 .prose-oxy ul {

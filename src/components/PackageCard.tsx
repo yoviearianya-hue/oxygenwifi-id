@@ -23,7 +23,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         <div className="flex items-start justify-between gap-2">
           <div>
             {pkg.speed_mbps > 0 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-3 py-1 text-xs font-extrabold text-[#FF5500]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-3 py-1 text-xs font-extrabold text-[#C23B00]">
                 <Zap className="h-3.5 w-3.5" />
                 Up to {pkg.speed_mbps} Mbps
               </span>
@@ -34,7 +34,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
             )}
           </div>
           {pkg.badge && (
-            <span className="rounded-full bg-[#FF5500] px-3 py-1 text-[11px] font-extrabold text-white shadow-xs">
+            <span className="rounded-full bg-[#C23B00] px-3 py-1 text-[11px] font-extrabold text-white shadow-xs">
               {pkg.badge}
             </span>
           )}
@@ -73,7 +73,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         {pkg.device_info && (
           <div className="mt-4 space-y-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-700">
             <div className="flex items-center gap-2 text-slate-600">
-              <Cpu className="h-4 w-4 text-[#FF5500] shrink-0" />
+              <Cpu className="h-4 w-4 text-[#C23B00] shrink-0" />
               <span>{pkg.device_info}</span>
             </div>
           </div>
@@ -83,7 +83,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         <ul className="mt-5 space-y-2.5">
           {pkg.features.map((feat) => (
             <li key={feat} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-              <CheckCircle2 className="h-4.5 w-4.5 text-[#FF5500] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4.5 w-4.5 text-[#C23B00] shrink-0 mt-0.5" />
               <span>{feat}</span>
             </li>
           ))}
@@ -95,7 +95,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
           href={`/berlangganan?package=${pkg.id}${
             pkg.category === 'apartment_mall' ? '&segment=apartemen' : ''
           }`}
-          className="inline-flex w-full items-center justify-center rounded-xl bg-[#FF5500] py-3 text-sm font-extrabold text-white shadow-sm shadow-orange-500/20 hover:bg-[#E04800] transition-colors"
+          className="inline-flex w-full items-center justify-center rounded-xl bg-[#C23B00] py-3 text-sm font-extrabold text-white shadow-sm shadow-orange-500/20 hover:bg-[#E04800] transition-colors"
         >
           Berlangganan
         </Link>
@@ -105,7 +105,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-800 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-colors"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white hover:border-[#25D366] transition-colors"
         >
           <WhatsAppLogo className="h-4.5 w-4.5" />
           <span>Tanya Area &amp; Pasang via WhatsApp (Yovi)</span>

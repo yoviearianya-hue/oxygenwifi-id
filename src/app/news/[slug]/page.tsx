@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, toWebpSrc } from '@/lib/site-config';
 import { toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 
@@ -78,8 +78,13 @@ export default async function NewsDetailPage({
       />
       <div className="relative bg-[#0B1120] text-white py-11 overflow-hidden border-b border-white/10">
         <img
-          src={article.cover_image || '/images/banners/hero-main-bg.jpg'}
+          src={toWebpSrc(article.cover_image || '/images/banners/hero-main-bg.webp')}
           alt=""
+          width={720}
+          height={402}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
@@ -121,8 +126,12 @@ export default async function NewsDetailPage({
         <article className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs">
           <div className="h-64 sm:h-96 overflow-hidden bg-slate-900">
             <img
-              src={article.cover_image}
+              src={toWebpSrc(article.cover_image)}
               alt={article.title}
+              width={720}
+              height={402}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

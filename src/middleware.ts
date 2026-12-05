@@ -195,6 +195,10 @@ export function middleware(request: NextRequest) {
       headers: createSanitizedRequestHeaders(request, pathname),
     },
   });
+  // Izinkan back/forward cache (bfcache) pada halaman publik tanpa menyimpan stale cache
+  if (!pathname.startsWith('/admin')) {
+    response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  }
   response.headers.append('Link', AGENT_DISCOVERY_LINKS);
   const currentVary = response.headers.get('Vary');
   if (!currentVary) {

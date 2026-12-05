@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { sanitizeBasicHtml, toSafeUrl } from '@/lib/security';
-import { buildWhatsAppUrl } from '@/lib/site-config';
+import { buildWhatsAppUrl, toWebpSrc } from '@/lib/site-config';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
 
@@ -57,8 +57,13 @@ export default async function PromoDetailPage({
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <div className="relative bg-[#0B1120] text-white py-11 overflow-hidden border-b border-white/10">
         <img
-          src="/images/banners/banner-oxygen-circle.jpg"
+          src="/images/banners/banner-oxygen-circle.webp"
           alt=""
+          width={1280}
+          height={714}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
@@ -72,7 +77,7 @@ export default async function PromoDetailPage({
               <ArrowLeft className="h-4 w-4" /> Kembali ke Daftar Promo
             </Link>
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5500] px-3 py-1 text-xs font-extrabold text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#C23B00] px-3 py-1 text-xs font-extrabold text-white">
                 <Sparkles className="h-3.5 w-3.5" /> {promo.highlight_badge}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
@@ -109,8 +114,12 @@ export default async function PromoDetailPage({
             }`}
           >
             <img
-              src={promo.banner_desktop_url}
+              src={toWebpSrc(promo.banner_desktop_url)}
               alt={promo.title}
+              width={680}
+              height={680}
+              loading="lazy"
+              decoding="async"
               className={
                 isSquareFlyer
                   ? 'w-full max-w-[540px] rounded-2xl object-contain shadow-lg ring-1 ring-slate-200'
@@ -129,7 +138,7 @@ export default async function PromoDetailPage({
               <ol className="space-y-3">
                 {promo.claim_steps.map((stepText, idx) => (
                   <li key={stepText} className="flex items-start gap-3 text-sm text-slate-700">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5500] text-xs font-extrabold text-white mt-0.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C23B00] text-xs font-extrabold text-white mt-0.5">
                       {idx + 1}
                     </span>
                     <span className="leading-relaxed">{stepText}</span>
@@ -163,7 +172,7 @@ export default async function PromoDetailPage({
                     href={safeCtaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#1EBE5D]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#1EBE5D]"
                   >
                     <WhatsAppLogo framed className="h-4.5 w-4.5" />
                     <span>Klaim via WhatsApp Yovi Oxygen</span>
@@ -171,7 +180,7 @@ export default async function PromoDetailPage({
                 ) : (
                   <Link
                     href={safeCtaUrl}
-                    className="rounded-full bg-[#FF5500] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#E04800]"
+                    className="rounded-full bg-[#C23B00] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#E04800]"
                   >
                     Klaim &amp; Berlangganan Sekarang
                   </Link>
@@ -182,7 +191,7 @@ export default async function PromoDetailPage({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-[#25D366] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
                 >
                   <WhatsAppLogo className="h-4.5 w-4.5" />
                   <span>Chat WhatsApp</span>

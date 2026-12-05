@@ -19,8 +19,13 @@ export default function BusinessPage() {
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <section className="relative bg-[#0B1120] text-white py-16 overflow-hidden border-b border-white/10">
         <img
-          src="/images/hero-fiber.jpg"
+          src="/images/hero-fiber.webp"
           alt="Oxygen.id Business MoraRepublic"
+          width={1280}
+          height={714}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#090E1A]/95 via-[#0F172A]/85 to-[#1E3A5F]/65" />

@@ -19,6 +19,7 @@ import {
   buildWhatsAppUrl,
   formatBillingCycle,
   formatIdr,
+  toWebpSrc,
 } from '@/lib/site-config';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { CoreProductShowcase } from '@/components/CoreProductShowcase';
@@ -187,7 +188,7 @@ export default async function HomePage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="inline-block rounded-full bg-orange-100/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FF5500]">
+                  <span className="inline-block rounded-full bg-orange-100/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
                     Paket Internet Unlimited • Tanpa FUP, Tanpa Ribet
                   </span>
                   <MoraRepublicLogo surface="light" className="[&>img]:h-6" />
@@ -198,7 +199,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/paket"
-                className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
               >
                 Bandingkan Semua Paket
                 <ArrowRight className="h-4 w-4" />
@@ -221,7 +222,7 @@ export default async function HomePage() {
                       {pkg.speed_mbps} Mbps
                     </span>
                     {pkg.badge && (
-                      <span className="rounded-full bg-[#FF5500] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                      <span className="rounded-full bg-[#C23B00] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
                         {pkg.badge}
                       </span>
                     )}
@@ -236,7 +237,7 @@ export default async function HomePage() {
                       </p>
                     )}
                     <div className="flex items-baseline gap-1">
-                      <span className="text-2xl font-extrabold text-[#FF5500]">
+                      <span className="text-2xl font-extrabold text-[#C23B00]">
                         {formatIdr(pkg.price_idr)}
                       </span>
                       <span className="text-xs font-semibold text-slate-500">
@@ -248,7 +249,7 @@ export default async function HomePage() {
                   <ul className="mt-3.5 space-y-2">
                     {pkg.features.slice(0, 3).map((feat) => (
                       <li key={feat} className="flex items-start gap-2 text-xs text-slate-600">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#FF5500] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#C23B00] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -258,7 +259,7 @@ export default async function HomePage() {
                 <div className="mt-5 flex flex-col gap-2">
                   <Link
                     href={`/berlangganan?package=${pkg.id}`}
-                    className="inline-flex w-full items-center justify-center rounded-xl bg-[#FF5500] py-2.5 text-xs font-extrabold text-white hover:bg-[#E04800] transition-colors"
+                    className="inline-flex w-full items-center justify-center rounded-xl bg-[#C23B00] py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     Pasang Sekarang
                   </Link>
@@ -268,7 +269,7 @@ export default async function HomePage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-[11px] font-extrabold text-emerald-800 hover:bg-[#25D366] hover:text-white transition-colors"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-[11px] font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
                   >
                     <WhatsAppLogo className="h-4 w-4" />
                     <span>WhatsApp Yovi</span>
@@ -281,7 +282,7 @@ export default async function HomePage() {
           {/* Alur Registrasi & Jaminan Pengembalian Dana 100% (Flyer Spec) */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             <div className="lg:col-span-7 rounded-3xl bg-white p-6 sm:p-7 border border-slate-200 shadow-xs">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#FF5500] mb-4">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#C23B00] mb-4">
                 Alur Registrasi Resmi OxygenWiFi.id
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -290,7 +291,7 @@ export default async function HomePage() {
                     key={item.step}
                     className="rounded-2xl bg-slate-50 p-3.5 border border-slate-200/80"
                   >
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FF5500] text-xs font-extrabold text-white">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#C23B00] text-xs font-extrabold text-white">
                       {item.step}
                     </span>
                     <h3 className="mt-2.5 text-xs font-extrabold text-[#1A1D20]">{item.title}</h3>
@@ -324,7 +325,7 @@ export default async function HomePage() {
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-extrabold text-white shadow-md hover:bg-[#1EBE5D] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-4 py-2 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
                   <span>Chat WhatsApp</span>
@@ -356,7 +357,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/paket/apartment-mall"
-                className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
               >
                 Detail Apartemen &amp; Daftar Gedung
                 <ArrowRight className="h-4 w-4" />
@@ -366,9 +367,13 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-orange-50 via-white to-emerald-50/70 p-4 border border-slate-200/80 flex flex-col items-center">
                 <img
-                  src="/images/promo-apartemen-prabayar.jpg"
+                  src="/images/promo-apartemen-prabayar.webp"
                   alt="Daftar Harga Paket Apartemen & Close Area Sistem Prabayar OxygenWiFi.id"
-                  className="w-full max-w-[320px] rounded-xl object-contain shadow-md ring-1 ring-slate-200"
+                  width={520}
+                  height={794}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full max-w-[320px] h-auto rounded-xl object-contain shadow-md ring-1 ring-slate-200"
                 />
                 <a
                   href={buildWhatsAppUrl(
@@ -376,7 +381,7 @@ export default async function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white shadow-md hover:bg-[#1EBE5D] transition-colors"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
                   <span>Daftar Apartemen via WhatsApp Yovi</span>
@@ -410,7 +415,7 @@ export default async function HomePage() {
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#FF5500] py-2 text-[11px] font-extrabold text-white hover:bg-[#E04800]"
+                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#C23B00] py-2 text-[11px] font-extrabold text-white hover:bg-[#A63200]"
                         >
                           Pasang Sekarang
                         </a>
@@ -434,7 +439,7 @@ export default async function HomePage() {
                           <span className="inline-block rounded-md bg-[#0F172A] px-2 py-0.5 text-[11px] font-extrabold text-white">
                             {pkg.speed_mbps} Mbps Yearly
                           </span>
-                          <div className="mt-2.5 text-lg font-extrabold text-[#FF5500]">
+                          <div className="mt-2.5 text-lg font-extrabold text-[#C23B00]">
                             {formatIdr(pkg.price_idr)}
                           </div>
                           <div className="text-[11px] font-semibold text-slate-500">/tahun</div>
@@ -445,7 +450,7 @@ export default async function HomePage() {
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-[11px] font-extrabold text-white hover:bg-[#FF5500]"
+                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-[11px] font-extrabold text-white hover:bg-[#C23B00]"
                         >
                           Pilih Yearly
                         </a>
@@ -478,8 +483,12 @@ export default async function HomePage() {
               className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
             >
               <img
-                src="/images/oxygen/card-home.png"
+                src="/images/oxygen/card-home.webp"
                 alt="Internet Rumah — Daftar Sekarang"
+                width={640}
+                height={340}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover"
               />
             </Link>
@@ -488,8 +497,12 @@ export default async function HomePage() {
               className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
             >
               <img
-                src="/images/oxygen/card-apartment.png"
+                src="/images/oxygen/card-apartment.webp"
                 alt="Internet Apartemen & Close Area — Daftar Sekarang"
+                width={640}
+                height={340}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover"
               />
             </Link>
@@ -498,8 +511,12 @@ export default async function HomePage() {
               className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
             >
               <img
-                src="/images/oxygen/card-caripaket.png"
+                src="/images/oxygen/card-caripaket.webp"
                 alt="Cek Paket Internet — Lihat Paket"
+                width={640}
+                height={340}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover"
               />
             </Link>
@@ -510,8 +527,12 @@ export default async function HomePage() {
               className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
             >
               <img
-                src="/images/oxygen/card-whatsapp.png"
+                src="/images/oxygen/card-whatsapp.webp"
                 alt="Berlangganan Sekarang — Chat Via WhatsApp Yovi Oxygen"
+                width={640}
+                height={340}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover"
               />
             </a>
@@ -569,7 +590,7 @@ export default async function HomePage() {
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-200/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                <Newspaper className="h-3.5 w-3.5 text-[#FF5500]" />
+                <Newspaper className="h-3.5 w-3.5 text-[#C23B00]" />
                 News &amp; Pembaruan
               </span>
               <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-[#1A1D20]">
@@ -578,7 +599,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/news"
-              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline"
             >
               Semua Berita
               <ArrowRight className="h-4 w-4" />
@@ -594,15 +615,19 @@ export default async function HomePage() {
               >
                 <div className="h-44 overflow-hidden bg-slate-900">
                   <img
-                    src={item.cover_image}
+                    src={toWebpSrc(item.cover_image)}
                     alt={item.title}
+                    width={720}
+                    height={402}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <span className="font-bold text-[#FF5500]">{item.category}</span>
+                      <span className="font-bold text-[#C23B00]">{item.category}</span>
                       <span>•</span>
                       <span>
                         {new Date(item.published_at).toLocaleDateString('id-ID', {
@@ -612,14 +637,14 @@ export default async function HomePage() {
                         })}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-base font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#FF5500] transition-colors">
+                    <h3 className="mt-2 text-base font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#C23B00] transition-colors">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
                       {item.excerpt}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#FF5500]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00]">
                     Baca Selengkapnya
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -635,7 +660,7 @@ export default async function HomePage() {
         <div className="oxy-container max-w-4xl">
           <div className="flex items-end justify-between gap-4 mb-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FF5500]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
                 <HelpCircle className="h-3.5 w-3.5" />
                 Pertanyaan Umum
               </span>
@@ -645,7 +670,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/bantuan/faq"
-              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
             >
               Semua FAQ
               <ArrowRight className="h-4 w-4" />
@@ -661,7 +686,7 @@ export default async function HomePage() {
               >
                 <summary className="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-4 text-sm sm:text-base font-extrabold text-[#1A1D20] hover:bg-slate-100/80 transition-colors">
                   <span>{faq.question}</span>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-[#FF5500]" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-[#C23B00]" />
                 </summary>
                 <p className="px-5 pb-4 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70">
                   {faq.answer}
@@ -677,7 +702,7 @@ export default async function HomePage() {
         <div className="oxy-container">
           <div className="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#FF5500]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
                 Profil Perusahaan &amp; Kepatuhan Resmi
               </p>
               <h2 className="text-lg sm:text-xl font-extrabold text-[#1A1D20]">
@@ -692,25 +717,25 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold">
               <Link
                 href="/tentang-kami"
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
+                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
               >
                 Tentang Kami (About)
               </Link>
               <Link
                 href="/bantuan/hubungi-kami"
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
+                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
               >
                 Hubungi Kami (Contact)
               </Link>
               <Link
                 href="/syarat-ketentuan"
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
+                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
               >
                 Syarat &amp; Ketentuan (Terms &amp; Legal)
               </Link>
               <Link
                 href="/privacy"
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
+                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
               >
                 Kebijakan Privasi (Privacy)
               </Link>

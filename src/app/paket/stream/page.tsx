@@ -35,8 +35,13 @@ export default async function StreamPage() {
       {/* Category Hero */}
       <section className="relative bg-[#0B1120] text-white py-14 lg:py-16 overflow-hidden border-b border-white/10">
         <img
-          src="/images/banners/banner-stream-400.jpg"
+          src="/images/banners/banner-stream-400.webp"
           alt="Stream Internet Unlimited"
+          width={1280}
+          height={714}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#090E1A]/95 via-[#0F172A]/85 to-[#0F172A]/50" />

@@ -2,11 +2,11 @@ import type { NextConfig } from 'next';
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://connect.facebook.net https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://graph.facebook.com",
+  "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://cloudflareinsights.com https://c0-6fa785b9720f4f63a070b585fe6b7723.ecs.us-east-2.on.aws https://snofje0za8n8.cloud.run",
   "media-src 'self' blob:",
   "frame-src 'self' https://www.facebook.com",
   "frame-ancestors 'self'",
@@ -47,6 +47,34 @@ const nextConfig: NextConfig = {
           { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+        ],
+      },
+      {
+        // Cache jangka panjang untuk aset gambar & ikon statis (menghilangkan penalti cache lifetime)
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/favicon.ico',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/icon.png',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
         ],
       },
       {

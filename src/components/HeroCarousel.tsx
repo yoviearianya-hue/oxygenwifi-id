@@ -17,7 +17,7 @@ import type { HeroSlide } from '@/types/cms';
 import { VideoCoverMedia } from './VideoCoverMedia';
 import { trackEvent } from '@/lib/analytics';
 import { OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG, buildWhatsAppUrl, toWebpSrc } from '@/lib/site-config';
 
 interface HeroCarouselProps {
   slides: HeroSlide[];
@@ -87,7 +87,11 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     >
       <div className="absolute inset-0">
         <VideoCoverMedia
-          posterSrc="/images/banners/hero-main-bg.jpg"
+          posterSrc="/images/banners/hero-main-bg.webp"
+          srcSet="/images/banners/hero-main-bg-mobile.webp 720w, /images/banners/hero-main-bg.webp 1280w"
+          sizes="100vw"
+          width={1280}
+          height={714}
           alt={currentSlide?.title || 'OxygenWiFi.id 100% Fiber Optic'}
           className="h-full w-full"
           priority
@@ -101,7 +105,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
           {/* Left Column: Brand Lockup + Main Copy + Quick Package Finder */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-3">
-              <OxygenPoweredLogo surface="dark" className="px-3 py-1.5" />
+              <OxygenPoweredLogo surface="dark" priority className="px-3 py-1.5" />
               <div className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-orange-300">
                 <Wifi className="h-3.5 w-3.5 text-[#FF6B24]" />
                 <span>WiFi Rumah Super Cepat • Up to 400 Mbps</span>
@@ -161,7 +165,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   onClick={() => setSegment('rumah')}
                   className={`flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-extrabold transition-all ${
                     segment === 'rumah'
-                      ? 'border-[#FF5500] bg-orange-50 text-[#FF5500] shadow-xs'
+                      ? 'border-[#C23B00] bg-orange-50 text-[#C23B00] shadow-xs'
                       : 'border-slate-200 bg-slate-50/70 text-slate-600 hover:border-slate-300'
                   }`}
                 >
@@ -175,7 +179,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   onClick={() => setSegment('apartemen')}
                   className={`flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-extrabold transition-all ${
                     segment === 'apartemen'
-                      ? 'border-[#FF5500] bg-orange-50 text-[#FF5500] shadow-xs'
+                      ? 'border-[#C23B00] bg-orange-50 text-[#C23B00] shadow-xs'
                       : 'border-slate-200 bg-slate-50/70 text-slate-600 hover:border-slate-300'
                   }`}
                 >
@@ -189,6 +193,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                   <input
                     type="text"
+                    aria-label="Cari lokasi pemasangan WiFi"
                     value={quickQuery}
                     onChange={(e) => setQuickQuery(e.target.value)}
                     placeholder={
@@ -196,12 +201,12 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                         ? 'Ketik kecamatan / kompleks (opsional, misal: Tebet, BSD)...'
                         : 'Ketik nama gedung apartemen (misal: Cervino Village, Kalibata)...'
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#FF5500] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#C23B00] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF5500] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-500/30 hover:bg-[#E04800] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C23B00] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
                 >
                   <span>{quickQuery.trim() ? 'Tanya Lokasi di WhatsApp' : 'Cari Paket Internet'}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -242,8 +247,12 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   {/* Slide Visual Preview */}
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
                     <img
-                      src={currentSlide.image_url}
+                      src={toWebpSrc(currentSlide.image_url, 'sm')}
                       alt={currentSlide.title}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/20 to-transparent" />
@@ -278,7 +287,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                           href={currentSlide.cta_href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-emerald-500/25 hover:bg-[#1EB958] transition-colors"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
                         >
                           {currentSlide.cta_label}
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -286,7 +295,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                       ) : (
                         <Link
                           href={currentSlide.cta_href}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#FF5500] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-orange-500/25 hover:bg-[#E04800] transition-colors"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-orange-700/25 hover:bg-[#A63200] transition-colors"
                         >
                           {currentSlide.cta_label}
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -319,7 +328,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                       role="tablist"
                       aria-label="Navigasi kampanye promo"
                     >
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1">
                         {activeSlides.map((slide, idx) => (
                           <button
                             key={slide.id}
@@ -328,12 +337,16 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                             aria-selected={idx === currentIndex}
                             aria-label={slide.title}
                             onClick={() => setCurrentIndex(idx)}
-                            className={`h-2 rounded-full transition-all ${
-                              idx === currentIndex
-                                ? 'w-7 bg-[#FF5500]'
-                                : 'w-2 bg-white/30 hover:bg-white/60'
-                            }`}
-                          />
+                            className="inline-flex min-h-6 min-w-6 items-center justify-center px-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A18] cursor-pointer"
+                          >
+                            <span
+                              className={`block h-2 rounded-full transition-all ${
+                                idx === currentIndex
+                                  ? 'w-7 bg-[#FF6B24]'
+                                  : 'w-2 bg-white/40 hover:bg-white/70'
+                              }`}
+                            />
+                          </button>
                         ))}
                       </div>
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">

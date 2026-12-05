@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
 import type { PromoCampaign } from '@/types/cms';
-import { buildWhatsAppUrl } from '@/lib/site-config';
+import { buildWhatsAppUrl, toWebpSrc } from '@/lib/site-config';
 import { OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
 
 export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
@@ -13,7 +13,7 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
       <div className="oxy-container">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <span className="inline-block rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FF5500]">
+            <span className="inline-block rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
               Promo Spesial &amp; Program MGM
             </span>
             <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1A1D20]">
@@ -22,7 +22,7 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
           </div>
           <Link
             href="/promo"
-            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline"
           >
             Semua Promo
             <ArrowRight className="h-4 w-4" />
@@ -43,17 +43,21 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
               {isMgmFlyer && (
                 <div className="w-full max-w-[440px] flex items-center justify-between gap-2 px-1">
                   <OxygenPoweredLogo surface="light" className="[&>img]:h-8" />
-                  <span className="rounded-full bg-[#FF5500]/10 border border-[#FF5500]/25 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#FF5500]">
+                  <span className="rounded-full bg-[#C23B00]/10 border border-[#C23B00]/25 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#C23B00]">
                     Resmi • Bebas FUP
                   </span>
                 </div>
               )}
               <img
-                src={promo.banner_desktop_url}
+                src={toWebpSrc(promo.banner_desktop_url)}
                 alt={`Promo Image — ${promo.title}`}
+                width={680}
+                height={680}
+                loading="lazy"
+                decoding="async"
                 className={
                   isMgmFlyer
-                    ? 'w-full max-w-[440px] rounded-2xl object-contain shadow-xl ring-1 ring-slate-200/80'
+                    ? 'w-full max-w-[440px] h-auto rounded-2xl object-contain shadow-xl ring-1 ring-slate-200/80'
                     : 'h-full w-full object-cover'
                 }
               />
@@ -61,7 +65,7 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
 
             <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 text-white flex flex-col justify-center">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5500] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C23B00] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
                   <Sparkles className="h-3.5 w-3.5" />
                   {promo.highlight_badge}
                 </span>
@@ -90,7 +94,7 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
                       key={stepText}
                       className="rounded-xl bg-white/10 border border-white/10 p-3 text-xs text-slate-100 leading-relaxed"
                     >
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FF5500] text-[10px] font-extrabold text-white mr-2">
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#C23B00] text-[10px] font-extrabold text-white mr-2">
                         {idx + 1}
                       </span>
                       {stepText}
@@ -102,7 +106,7 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   href={`/promo/${promo.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-500/30 hover:bg-[#E04800] transition-all"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] transition-all"
                 >
                   <span>Lihat Detail &amp; Cara Klaim</span>
                   <ArrowRight className="h-4.5 w-4.5" />
@@ -113,7 +117,7 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 hover:bg-[#1EBE5D] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4.5 w-4.5" />
                   <span>WhatsApp Yovi Oxygen</span>

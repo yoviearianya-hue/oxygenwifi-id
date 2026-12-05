@@ -28,9 +28,9 @@ const PILLARS: ProductPillar[] = [
     copy: 'Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), hingga Stream 400 (Rp 356rb). Unlimited Tanpa FUP, Tanpa Ribet!',
     href: '/paket/stream',
     registerHref: '/berlangganan?segment=rumah&package=stream-100',
-    posterSrc: '/images/banners/banner-stream-400.jpg',
-    accentBorder: 'hover:border-[#FF5500]',
-    accentText: 'text-[#FF5500]',
+    posterSrc: '/images/banners/banner-stream-400-sm.webp',
+    accentBorder: 'hover:border-[#C23B00]',
+    accentText: 'text-[#C23B00]',
     startingPrice: 'Mulai Rp 185.000/bln',
   },
   {
@@ -40,7 +40,7 @@ const PILLARS: ProductPillar[] = [
     copy: 'Paket Internet Only 75–200 Mbps: Bulanan Rp 297rb–540rb & Yearly Rp 2,97jt–5,4jt. Bebas FUP, Gratis Biaya Instalasi (Rp 400rb), Sewa ONT & PPN 11%. Harga Tetap Tidak Berubah!',
     href: '/paket/apartment-mall',
     registerHref: '/berlangganan?segment=apartemen&package=apt-stream-100',
-    posterSrc: '/images/hero-fiber.jpg',
+    posterSrc: '/images/hero-fiber-sm.webp',
     accentBorder: 'hover:border-sky-600',
     accentText: 'text-sky-700',
     startingPrice: 'Mulai Rp 297.000/bln',
@@ -52,7 +52,7 @@ const PILLARS: ProductPillar[] = [
     copy: 'Tagihan jadi lebih ringan! Ajak tetangga berlangganan dalam 4 langkah mudah & dapatkan potongan tagihan Rp 100.000 langsung lewat WhatsApp Yovi Oxygen.',
     href: '/promo/oxygen-circle-mgm',
     registerHref: '/promo/oxygen-circle-mgm',
-    posterSrc: '/images/banners/banner-oxygen-circle.jpg',
+    posterSrc: '/images/banners/banner-oxygen-circle-sm.webp',
     accentBorder: 'hover:border-emerald-600',
     accentText: 'text-emerald-700',
     startingPrice: 'Potongan Rp 100.000',
@@ -65,7 +65,7 @@ export function CoreProductShowcase() {
       <div className="oxy-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FF5500]">
+            <span className="inline-block rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
               Pilihan Layanan Utama OxygenWiFi.id
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1A1D20]">
@@ -78,7 +78,7 @@ export function CoreProductShowcase() {
           </div>
           <Link
             href="/paket"
-            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#FF5500] hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
           >
             Lihat Semua Paket &amp; Harga
             <ArrowRight className="h-4 w-4" />
@@ -94,6 +94,8 @@ export function CoreProductShowcase() {
               <div className="relative h-56 overflow-hidden">
                 <VideoCoverMedia
                   posterSrc={pillar.posterSrc}
+                  width={640}
+                  height={357}
                   alt={pillar.headline}
                   className="h-full w-full group-hover:scale-105 transition-transform duration-500"
                 />
@@ -113,7 +115,7 @@ export function CoreProductShowcase() {
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <h3 className="text-xl font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#FF5500] transition-colors">
+                  <h3 className="text-xl font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#C23B00] transition-colors">
                     {pillar.headline}
                   </h3>
                   <p className="mt-3 text-sm text-slate-600 leading-relaxed">{pillar.copy}</p>
@@ -135,7 +137,7 @@ export function CoreProductShowcase() {
                   </Link>
                   <Link
                     href={pillar.registerHref}
-                    className="rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-[#FF5500] hover:text-white transition-colors"
+                    className="rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-[#C23B00] hover:text-white transition-colors"
                   >
                     Daftar
                   </Link>
