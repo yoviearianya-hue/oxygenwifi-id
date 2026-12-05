@@ -1,10 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Briefcase, Building2, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import { Briefcase, Building2, CheckCircle2, MessageCircle, ShieldCheck, Zap } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { MoraRepublicLogo, WhatsAppLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const metadata: Metadata = {
   title: 'Oxygen.id Business — Solusi Internet Fiber B2B & Korporasi',
@@ -45,11 +46,20 @@ export default function BusinessPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <TawkChatButton
                 trackingSource="business_hero_chat"
+                packageName="Oxygen.id Business (B2B)"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Live Chat Business</span>
+              </TawkChatButton>
+              <WhatsAppCtaLink
+                message="Halo Yovi Oxygen, saya ingin konsultasi paket Oxygen.id Business untuk kantor/usaha."
+                trackingSource="business_hero_ctwa"
                 className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
               >
                 <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                <span>Live Chat {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
-              </TawkChatButton>
+                <span>WhatsApp {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
+              </WhatsAppCtaLink>
               <Link
                 href="/paket"
                 className="rounded-full bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20"

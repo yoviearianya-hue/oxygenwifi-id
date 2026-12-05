@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
+import { ArrowRight, Calendar, MessageCircle, Sparkles } from 'lucide-react';
 import type { PromoCampaign } from '@/types/cms';
 import { toWebpSrc } from '@/lib/site-config';
 import { OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
 import { TawkChatButton } from './TawkChatButton';
+import { WhatsAppCtaLink } from './WhatsAppCtaLink';
 
 export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
   const isMgmFlyer = promo.banner_desktop_url.includes('promo-oxygen-circle-mgm');
@@ -113,13 +114,22 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
                   <ArrowRight className="h-4.5 w-4.5" />
                 </Link>
                 <TawkChatButton
-                  trackingSource="promo_highlight"
+                  trackingSource="promo_highlight_live_chat"
                   trackingParams={{ promo_slug: promo.slug }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-5 py-3 text-sm font-extrabold text-white hover:bg-white/25 transition-colors"
                 >
-                  <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                  <span>Live Chat Yovi Oxygen</span>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Live Chat</span>
                 </TawkChatButton>
+                <WhatsAppCtaLink
+                  message={`Halo Yovi Oxygen, saya ingin info & klaim promo ${promo.title}.`}
+                  trackingSource="promo_highlight_ctwa"
+                  trackingParams={{ promo_slug: promo.slug }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
+                >
+                  <WhatsAppLogo framed className="h-4 w-4" />
+                  <span>WhatsApp Yovi</span>
+                </WhatsAppCtaLink>
               </div>
             </div>
           </div>

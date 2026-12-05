@@ -3,36 +3,51 @@
 import React from 'react';
 import Link from 'next/link';
 import { MapPin, MessageCircle } from 'lucide-react';
-import { MoraRepublicLogo, OxygenLogo } from './BrandLogos';
+import { MoraRepublicLogo, OxygenLogo, WhatsAppLogo } from './BrandLogos';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
+import { trackEvent } from '@/lib/analytics';
 
 export function Footer() {
   return (
     <footer className="bg-[#0F172A] text-slate-300 border-t border-white/10">
       <div className="oxy-container py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Kolom 1 — Live Chat, Info WhatsApp (Teks) & Identitas Perusahaan */}
+          {/* Kolom 1 — Live Chat, CTWA WhatsApp Langsung & Identitas Perusahaan */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-orange-300">
-                Layanan Pelanggan &amp; Sales • {SITE_CONFIG.contactPersonName}
+                Live Chat &amp; WhatsApp Langsung • {SITE_CONFIG.contactPersonName}
               </p>
-              <button
-                type="button"
-                onClick={() => openTawkChat('footer_primary_chat')}
-                className="cursor-pointer mt-3 inline-flex items-center gap-2.5 rounded-full bg-[#C23B00] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] transition-colors"
-              >
-                <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-                <span>Chat Sales / Cek Area (Live Chat)</span>
-              </button>
-              <p className="mt-3 text-xs text-slate-300">
-                WhatsApp resmi:{' '}
-                <span className="font-bold text-white select-all">
-                  {SITE_CONFIG.contactPhoneDisplay}
-                </span>{' '}
-                ({SITE_CONFIG.contactPersonName} — info pasang baru, Promo Oxygen Circle MGM &amp;
-                bantuan).
+              <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => openTawkChat('footer_primary_chat')}
+                  className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Live Chat / Cek Area</span>
+                </button>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'footer_primary_ctwa',
+                      channel: 'ctwa',
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-emerald-900/30 hover:bg-[#0E6030] transition-colors"
+                >
+                  <WhatsAppLogo framed className="h-4 w-4" />
+                  <span>WhatsApp • {SITE_CONFIG.contactPhoneDisplay}</span>
+                </a>
+              </div>
+              <p className="mt-2.5 text-xs text-slate-300">
+                Pilih <strong className="text-white">Live Chat</strong> untuk bantuan instan di
+                website, atau <strong className="text-emerald-300">WhatsApp langsung</strong> ke{' '}
+                {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay}).
               </p>
             </div>
 
@@ -112,11 +127,28 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => openTawkChat('footer_chat_link')}
-                  className="cursor-pointer inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                  className="cursor-pointer inline-flex items-center gap-1.5 text-orange-300 hover:text-orange-200 font-semibold transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Live Chat Sales</span>
                 </button>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'footer_column_ctwa',
+                      channel: 'ctwa',
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                >
+                  <WhatsAppLogo className="h-4 w-4" />
+                  <span>WhatsApp Yovi Oxygen</span>
+                </a>
               </li>
             </ul>
           </div>

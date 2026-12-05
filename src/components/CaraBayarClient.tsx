@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Building, CreditCard, Smartphone, Store } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { Building, CreditCard, MessageCircle, Smartphone, Store } from 'lucide-react';
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { trackEvent } from '@/lib/analytics';
 import { WhatsAppLogo } from './BrandLogos';
 import { openTawkChat } from '@/lib/tawk';
 
@@ -107,16 +108,36 @@ export function CaraBayarClient() {
               ))}
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              openTawkChat('cara_bayar', 'open_chat_widget', { channel: active.id })
-            }
-            className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] shrink-0 text-center shadow-sm transition-colors"
-          >
-            <WhatsAppLogo framed className="h-4 w-4" />
-            <span>Tanya Pembayaran ke {SITE_CONFIG.contactPersonName}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                openTawkChat('cara_bayar', 'open_chat_widget', { channel: active.id })
+              }
+              className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] text-center shadow-sm transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Live Chat Pembayaran</span>
+            </button>
+            <a
+              href={buildWhatsAppUrl(
+                `Halo ${SITE_CONFIG.contactPersonName}, saya butuh panduan atau konfirmasi pembayaran tagihan OxygenWiFi.id via ${active.label}.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('click_whatsapp', {
+                  source: 'cara_bayar_ctwa',
+                  channel: 'ctwa',
+                  payment_channel: active.id,
+                })
+              }
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] text-center shadow-sm transition-colors"
+            >
+              <WhatsAppLogo framed className="h-4 w-4" />
+              <span>WhatsApp {SITE_CONFIG.contactPersonName}</span>
+            </a>
+          </div>
         </div>
 
         <ol className="space-y-4">

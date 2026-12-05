@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Home,
+  MessageCircle,
   Search,
   Sparkles,
   Wifi,
@@ -141,10 +142,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 <button
                   type="button"
                   onClick={() => openTawkChat('hero_widget', 'click_cek_area', { segment })}
-                  className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
+                  className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-[#C23B00] hover:underline"
                 >
-                  <WhatsAppLogo className="h-3.5 w-3.5" />
-                  Tanya Area via Live Chat Yovi
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  Cek Area via Live Chat
                 </button>
               </div>
 
@@ -206,17 +207,29 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               </div>
 
               <div className="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-slate-500 font-medium">
-                  Butuh bantuan cepat pasang baru atau Promo Oxygen Circle?
-                </span>
                 <button
                   type="button"
                   onClick={() => openTawkChat('hero_quick_finder')}
-                  className="cursor-pointer inline-flex items-center gap-1.5 font-extrabold text-emerald-700 hover:text-[#128C7E] transition-colors"
+                  className="cursor-pointer inline-flex items-center gap-1.5 font-extrabold text-[#C23B00] hover:text-[#A63200] transition-colors"
                 >
-                  <WhatsAppLogo className="h-4.5 w-4.5" />
-                  <span>Live Chat {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Live Chat di Website</span>
                 </button>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'hero_quick_finder_ctwa',
+                      channel: 'ctwa',
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 font-extrabold text-emerald-700 hover:text-[#0E6030] transition-colors"
+                >
+                  <WhatsAppLogo className="h-4 w-4" />
+                  <span>WhatsApp Langsung ({SITE_CONFIG.contactPhoneDisplay})</span>
+                </a>
               </div>
             </form>
           </div>
@@ -272,8 +285,25 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                     </p>
 
                     <div className="mt-5 flex items-center justify-between gap-3">
-                      {isWhatsAppHref(currentSlide.cta_href) ||
-                      /daftar|cek\s*area|pasang/i.test(currentSlide.cta_label) ? (
+                      {isWhatsAppHref(currentSlide.cta_href) ? (
+                        <a
+                          href={currentSlide.cta_href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent('click_whatsapp', {
+                              source: 'hero_slide_ctwa',
+                              channel: 'ctwa',
+                              slide_id: currentSlide.id,
+                            })
+                          }
+                          className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
+                        >
+                          <WhatsAppLogo framed className="h-3.5 w-3.5" />
+                          <span>{currentSlide.cta_label}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      ) : /daftar|cek\s*area|pasang/i.test(currentSlide.cta_label) ? (
                         <button
                           type="button"
                           onClick={() =>
@@ -281,13 +311,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                               slide_id: currentSlide.id,
                             })
                           }
-                          className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold text-white shadow-lg transition-colors ${
-                            isWhatsAppHref(currentSlide.cta_href)
-                              ? 'bg-[#12783C] shadow-emerald-700/25 hover:bg-[#0E6030]'
-                              : 'bg-[#C23B00] shadow-orange-700/25 hover:bg-[#A63200]'
-                          }`}
+                          className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-orange-700/25 hover:bg-[#A63200] transition-colors"
                         >
-                          {currentSlide.cta_label}
+                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{currentSlide.cta_label}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       ) : currentSlide.cta_href.startsWith('http') ? (

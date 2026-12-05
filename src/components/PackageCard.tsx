@@ -2,7 +2,9 @@ import React from 'react';
 import { CheckCircle2, Cpu, MessageCircle, Zap } from 'lucide-react';
 import type { PackageItem } from '@/types/cms';
 import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
+import { WhatsAppLogo } from './BrandLogos';
 import { TawkChatButton } from './TawkChatButton';
+import { WhatsAppCtaLink } from './WhatsAppCtaLink';
 
 export function PackageCard({ pkg }: { pkg: PackageItem }) {
   const discountPercent =
@@ -94,20 +96,20 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
           trackingSource="package_card_select"
           trackingParams={{ package_id: pkg.id }}
           packageName={pkg.name}
-          className="inline-flex w-full items-center justify-center rounded-xl bg-[#C23B00] py-3 text-sm font-extrabold text-white shadow-sm shadow-orange-500/20 hover:bg-[#A63200] transition-colors"
-        >
-          Pilih Paket
-        </TawkChatButton>
-        <TawkChatButton
-          trackingSource="package_card_cek_area"
-          trackingEvent="click_cek_area"
-          trackingParams={{ package_id: pkg.id }}
-          packageName={pkg.name}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white hover:border-[#12783C] transition-colors"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C23B00] py-3 text-sm font-extrabold text-white shadow-sm shadow-orange-500/20 hover:bg-[#A63200] transition-colors"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          <span>Cek Area &amp; Tanya Paket (Live Chat)</span>
+          <span>Pilih Paket (Live Chat)</span>
         </TawkChatButton>
+        <WhatsAppCtaLink
+          message={`Halo ${SITE_CONFIG.contactPersonName}, saya ingin cek area & daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}${formatBillingCycle(pkg.billing_cycle)}).`}
+          trackingSource="package_card_ctwa"
+          trackingParams={{ package_id: pkg.id, package_name: pkg.name }}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white hover:border-[#12783C] transition-colors"
+        >
+          <WhatsAppLogo className="h-4 w-4" />
+          <span>Chat WhatsApp Langsung</span>
+        </WhatsAppCtaLink>
       </div>
     </article>
   );

@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Building2, CheckCircle2, MapPin, Search } from 'lucide-react';
+import { Building2, CheckCircle2, MapPin, MessageCircle, Search } from 'lucide-react';
 import type { ApartmentPartner } from '@/types/cms';
+import { buildWhatsAppUrl } from '@/lib/site-config';
+import { trackEvent } from '@/lib/analytics';
 import { WhatsAppLogo } from './BrandLogos';
 import { openTawkChat } from '@/lib/tawk';
 
@@ -87,14 +89,33 @@ export function ApartmentDirectoryClient({
           <p className="mt-1 text-xs text-slate-500">
             Hubungi langsung WhatsApp resmi Yovi Oxygen untuk konfirmasi cakupan gedung apartemen atau kawasan close area Anda.
           </p>
-          <button
-            type="button"
-            onClick={() => openTawkChat('apartment_directory_empty', 'click_cek_area')}
-            className="cursor-pointer mt-4 inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-          >
-            <WhatsAppLogo framed className="h-4 w-4" />
-            <span>Tanya Gedung via Live Chat Yovi</span>
-          </button>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => openTawkChat('apartment_directory_empty', 'click_cek_area')}
+              className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Cek Gedung via Live Chat</span>
+            </button>
+            <a
+              href={buildWhatsAppUrl(
+                'Halo Yovi Oxygen, saya ingin menanyakan ketersediaan jaringan OxygenWiFi.id di gedung apartemen saya.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('click_whatsapp', {
+                  source: 'apartment_directory_empty_ctwa',
+                  channel: 'ctwa',
+                })
+              }
+              className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+            >
+              <WhatsAppLogo framed className="h-4 w-4" />
+              <span>Chat WhatsApp Yovi</span>
+            </a>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -144,26 +165,30 @@ export function ApartmentDirectoryClient({
                       `Apartemen ${apt.name} — Prabayar`
                     )
                   }
-                  className="cursor-pointer flex-1 rounded-xl bg-[#C23B00] py-2 px-3 text-center text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
+                  className="cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#C23B00] py-2 px-3 text-center text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                 >
-                  Daftar Unit
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Live Chat Unit</span>
                 </button>
-                <button
-                  type="button"
+                <a
+                  href={buildWhatsAppUrl(
+                    `Halo Yovi Oxygen, saya ingin cek area & daftar paket Apartemen / Close Area untuk gedung ${apt.name}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() =>
-                    openTawkChat(
-                      'apartment_card_chat',
-                      'click_cek_area',
-                      { apartment: apt.name },
-                      `Apartemen ${apt.name} — Prabayar`
-                    )
+                    trackEvent('click_whatsapp', {
+                      source: 'apartment_card_ctwa',
+                      channel: 'ctwa',
+                      apartment: apt.name,
+                    })
                   }
-                  className="cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
-                  title="Buka Live Chat Yovi Oxygen"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
+                  title="Chat WhatsApp Langsung Yovi Oxygen"
                 >
                   <WhatsAppLogo className="h-4 w-4" />
-                  <span>Live Chat Yovi</span>
-                </button>
+                  <span>WhatsApp</span>
+                </a>
               </div>
             </div>
           ))}

@@ -2,13 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { sanitizeBasicHtml, toSafeUrl } from '@/lib/security';
 import { toWebpSrc } from '@/lib/site-config';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -171,25 +172,17 @@ export default async function PromoDetailPage({
                   trackingSource="promo_detail_cek_area"
                   trackingEvent="click_cek_area"
                   trackingParams={{ promo_slug: promo.slug }}
-                  className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                 >
-                  Cek Area Dulu
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Cek Area (Live Chat)</span>
                 </TawkChatButton>
-                {isWhatsAppCta ? (
-                  <TawkChatButton
-                    trackingSource="promo_detail_klaim"
-                    trackingParams={{ promo_slug: promo.slug }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-                  >
-                    <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                    <span>Klaim via Live Chat Yovi Oxygen</span>
-                  </TawkChatButton>
-                ) : isExternalCta ? (
+                {isExternalCta ? (
                   <a
                     href={safeCtaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     <span>Klaim Promo Sekarang</span>
                   </a>
@@ -197,19 +190,26 @@ export default async function PromoDetailPage({
                   <TawkChatButton
                     trackingSource="promo_detail_klaim_daftar"
                     trackingParams={{ promo_slug: promo.slug }}
-                    className="rounded-full bg-[#C23B00] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
-                    Klaim &amp; Berlangganan Sekarang
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Klaim via Live Chat</span>
                   </TawkChatButton>
                 )}
-                <TawkChatButton
-                  trackingSource="promo_detail_chat"
+                <WhatsAppCtaLink
+                  href={isWhatsAppCta ? safeCtaUrl : undefined}
+                  message={
+                    isWhatsAppCta
+                      ? undefined
+                      : `Halo Yovi Oxygen, saya ingin daftar / klaim promo ${promo.title}.`
+                  }
+                  trackingSource="promo_detail_ctwa"
                   trackingParams={{ promo_slug: promo.slug }}
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
                 >
-                  <WhatsAppLogo className="h-4.5 w-4.5" />
-                  <span>Live Chat</span>
-                </TawkChatButton>
+                  <WhatsAppLogo framed className="h-4 w-4" />
+                  <span>WhatsApp Yovi</span>
+                </WhatsAppCtaLink>
               </div>
             </div>
           </div>

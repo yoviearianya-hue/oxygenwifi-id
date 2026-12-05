@@ -12,7 +12,7 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://tawk.to https://*.tawk.to",
+  "form-action 'self' https://tawk.to https://*.tawk.to https://wa.me",
   'upgrade-insecure-requests',
 ].join('; ');
 

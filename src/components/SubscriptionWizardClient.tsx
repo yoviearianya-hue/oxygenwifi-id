@@ -10,11 +10,12 @@ import {
   ChevronRight,
   Home,
   Loader2,
+  MessageCircle,
   ShieldCheck,
   Upload,
 } from 'lucide-react';
 import type { PackageItem, SubscriptionLead } from '@/types/cms';
-import { formatBillingCycle, formatIdr } from '@/lib/site-config';
+import { buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
 import { trackEvent } from '@/lib/analytics';
 import { openTawkChat } from '@/lib/tawk';
 import { WhatsAppLogo } from './BrandLogos';
@@ -281,21 +282,44 @@ export function SubscriptionWizardClient({
                     placeholder="Contoh: Jl. Tebet Barat Dalam No. 18, Jakarta Selatan / Cervino Village"
                     className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openTawkChat(
-                        'berlangganan_step1',
-                        'click_cek_area',
-                        { segment },
-                        selectedPackage?.name
-                      )
-                    }
-                    className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-[#12783C] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shrink-0 shadow-xs"
-                  >
-                    <WhatsAppLogo framed className="h-4 w-4" />
-                    Cek Area via Live Chat
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openTawkChat(
+                          'berlangganan_step1',
+                          'click_cek_area',
+                          { segment },
+                          selectedPackage?.name
+                        )
+                      }
+                      className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#C23B00] px-3.5 py-3 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors shadow-xs"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Live Chat
+                    </button>
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Halo Yovi Oxygen, saya ingin cek area & daftar paket ${
+                          selectedPackage?.name ||
+                          (segment === 'apartemen' ? 'Apartemen / Close Area' : 'Perumahan Stream')
+                        } di alamat: ${address.trim() || '(akan diinformasikan)'}`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('click_whatsapp', {
+                          source: 'berlangganan_step1_ctwa',
+                          channel: 'ctwa',
+                          segment,
+                        })
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#12783C] px-3.5 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shadow-xs"
+                    >
+                      <WhatsAppLogo framed className="h-4 w-4" />
+                      WhatsApp
+                    </a>
+                  </div>
                 </div>
                 <p className="text-xs text-slate-500">
                   Ingin konfirmasi cepat? Chat langsung ke WhatsApp resmi Yovi Oxygen (0817 9088 885).
@@ -600,11 +624,29 @@ export function SubscriptionWizardClient({
                       confirmedLead.selected_package_name
                     )
                   }
-                  className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+                  className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
+                >
+                  <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                  <span>Konfirmasi via Live Chat</span>
+                </button>
+                <a
+                  href={buildWhatsAppUrl(
+                    `Halo Yovi Oxygen, saya baru mendaftar dengan Nomor Registrasi ${confirmedLead.lead_id} (${confirmedLead.selected_package_name}). Mohon dibantu verifikasi & jadwal instalasi.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'subscription_confirmation_ctwa',
+                      channel: 'ctwa',
+                      lead_id: confirmedLead.lead_id,
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                  <span>Konfirmasi via Live Chat Yovi Oxygen</span>
-                </button>
+                  <span>Konfirmasi via WhatsApp</span>
+                </a>
                 <Link
                   href="/"
                   className="rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"

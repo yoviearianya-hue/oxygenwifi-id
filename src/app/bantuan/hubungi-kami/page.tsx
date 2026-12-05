@@ -1,11 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Clock, MapPin } from 'lucide-react';
+import { Clock, MapPin, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { ContactFormClient } from '@/components/ContactFormClient';
 import { WhatsAppLogo } from '@/components/BrandLogos';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const metadata: Metadata = {
   title: 'Hubungi Kami — WhatsApp Resmi Yovi Oxygen (OxygenWiFi.id)',
@@ -41,26 +42,36 @@ export default function HubungiKamiPage() {
               <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">
                 WhatsApp Langsung • {SITE_CONFIG.contactPersonName}
               </p>
-              <TawkChatButton
-                trackingSource="hubungi_kami_phone"
+              <WhatsAppCtaLink
+                trackingSource="hubungi_kami_phone_ctwa"
                 className="mt-2 inline-flex items-center gap-3 text-2xl font-extrabold text-[#1A1D20] hover:text-[#12783C] transition-colors"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 p-1.5 border border-emerald-200 shadow-xs">
                   <WhatsAppLogo className="h-8 w-8" />
                 </span>
                 <span>{SITE_CONFIG.contactPhoneDisplay}</span>
-              </TawkChatButton>
+              </WhatsAppCtaLink>
               <p className="mt-2 text-xs text-slate-600">
                 Respon cepat untuk pasang WiFi baru (Stream 75–400 Mbps), pengajuan referral Oxygen
-                Circle (Rp 100.000), maupun bantuan teknis.
+                Circle (Rp 100.000), maupun bantuan teknis — pilih Web Live Chat atau WhatsApp
+                langsung.
               </p>
-              <TawkChatButton
-                trackingSource="hubungi_kami_cta"
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shadow-sm"
-              >
-                <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                <span>Live Chat {SITE_CONFIG.contactPersonName} Sekarang</span>
-              </TawkChatButton>
+              <div className="mt-3 flex flex-col gap-2">
+                <TawkChatButton
+                  trackingSource="hubungi_kami_live_chat"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors shadow-sm"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Buka Live Chat di Website (Online)</span>
+                </TawkChatButton>
+                <WhatsAppCtaLink
+                  trackingSource="hubungi_kami_ctwa"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shadow-sm"
+                >
+                  <WhatsAppLogo framed className="h-4 w-4" />
+                  <span>Chat WhatsApp {SITE_CONFIG.contactPersonName} Sekarang</span>
+                </WhatsAppCtaLink>
+              </div>
             </div>
 
             <div className="flex items-start gap-3 pt-2 border-t border-slate-100">

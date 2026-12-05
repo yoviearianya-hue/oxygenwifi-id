@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { CheckCircle2, Loader2, MessageCircle, Send } from 'lucide-react';
+import { buildWhatsAppUrl } from '@/lib/site-config';
+import { trackEvent } from '@/lib/analytics';
 import { openTawkChat } from '@/lib/tawk';
 import { WhatsAppLogo } from './BrandLogos';
 
@@ -74,11 +76,29 @@ export function ContactFormClient() {
                 ticket_id: ticketId,
               })
             }
-            className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+            className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>Lanjut via Live Chat</span>
+          </button>
+          <a
+            href={buildWhatsAppUrl(
+              `Halo Yovi Oxygen, saya sudah mengirim pesan dengan Nomor Tiket ${ticketId}. Mohon dibantu prosesnya.`
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent('click_whatsapp', {
+                source: 'contact_form_ticket_ctwa',
+                channel: 'ctwa',
+                ticket_id: ticketId,
+              })
+            }
+            className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
           >
             <WhatsAppLogo framed className="h-4 w-4" />
-            <span>Lanjut via Live Chat Yovi</span>
-          </button>
+            <span>Lanjut via WhatsApp</span>
+          </a>
           <button
             type="button"
             onClick={() => setTicketId(null)}
