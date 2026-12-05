@@ -2,7 +2,7 @@
   "name": "oxygen-id-portal",
   "version": "1.2.0",
   "private": true,
-  "description": "Portal Web ISP Residensial & Apartemen — OxygenWiFi.id",
+  "description": "Portal Web ISP Residential & Apartemen – OxygenWiFi.id",
   "engines": {
     "node": "22"
   },
@@ -14,7 +14,7 @@
     "build": "next build",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build:staging": "node scripts/run-env.mjs .env.staging next build",
     "start:staging": "node scripts/run-env.mjs .env.staging next start -p 3100 -H 0.0.0.0",
@@ -30,10 +30,13 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@tailwindcss/postcss": "^4.1.7",
     "@types/node": "^22.15.19",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.3.2",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3"
   }
