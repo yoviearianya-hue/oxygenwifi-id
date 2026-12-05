@@ -5,9 +5,10 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { sanitizeBasicHtml, toSafeUrl } from '@/lib/security';
-import { buildWhatsAppUrl, toWebpSrc } from '@/lib/site-config';
+import { toWebpSrc } from '@/lib/site-config';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,7 +49,12 @@ export default async function PromoDetailPage({
 
   const safeCtaUrl = toSafeUrl(promo.cta_target_url, '/berlangganan');
   const safeTermsHtml = sanitizeBasicHtml(promo.terms_and_conditions_html);
-  const isExternalCta = safeCtaUrl.startsWith('http://') || safeCtaUrl.startsWith('https://');
+  const isWhatsAppCta = /(?:^|\/\/)(?:www\.|api\.)?(?:wa\.me|whatsapp\.com)(?:\/|\?|$)/i.test(
+    safeCtaUrl
+  );
+  const isExternalCta =
+    !isWhatsAppCta &&
+    (safeCtaUrl.startsWith('http://') || safeCtaUrl.startsWith('https://'));
   const isSquareFlyer =
     promo.banner_desktop_url.includes('promo-oxygen-circle-mgm') ||
     promo.banner_desktop_url.includes('promo-apartemen-prabayar');
@@ -161,41 +167,49 @@ export default async function PromoDetailPage({
             <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
               <ShareButtonClient title={promo.title} />
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/berlangganan"
-                  className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-[#FF5500] hover:text-[#FF5500]"
+                <TawkChatButton
+                  trackingSource="promo_detail_cek_area"
+                  trackingEvent="click_cek_area"
+                  trackingParams={{ promo_slug: promo.slug }}
+                  className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
                 >
                   Cek Area Dulu
-                </Link>
-                {isExternalCta ? (
+                </TawkChatButton>
+                {isWhatsAppCta ? (
+                  <TawkChatButton
+                    trackingSource="promo_detail_klaim"
+                    trackingParams={{ promo_slug: promo.slug }}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+                  >
+                    <WhatsAppLogo framed className="h-4.5 w-4.5" />
+                    <span>Klaim via Live Chat Yovi Oxygen</span>
+                  </TawkChatButton>
+                ) : isExternalCta ? (
                   <a
                     href={safeCtaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#1EBE5D]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
                   >
-                    <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                    <span>Klaim via WhatsApp Yovi Oxygen</span>
+                    <span>Klaim Promo Sekarang</span>
                   </a>
                 ) : (
-                  <Link
-                    href={safeCtaUrl}
-                    className="rounded-full bg-[#C23B00] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#E04800]"
+                  <TawkChatButton
+                    trackingSource="promo_detail_klaim_daftar"
+                    trackingParams={{ promo_slug: promo.slug }}
+                    className="rounded-full bg-[#C23B00] px-7 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     Klaim &amp; Berlangganan Sekarang
-                  </Link>
+                  </TawkChatButton>
                 )}
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo Yovi Oxygen, saya ingin daftar / tanya info tentang ${promo.title}`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TawkChatButton
+                  trackingSource="promo_detail_chat"
+                  trackingParams={{ promo_slug: promo.slug }}
                   className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
                 >
                   <WhatsAppLogo className="h-4.5 w-4.5" />
-                  <span>Chat WhatsApp</span>
-                </a>
+                  <span>Live Chat</span>
+                </TawkChatButton>
               </div>
             </div>
           </div>

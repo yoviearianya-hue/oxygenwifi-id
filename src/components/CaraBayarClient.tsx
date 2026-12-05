@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 import { Building, CreditCard, Smartphone, Store } from 'lucide-react';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { WhatsAppLogo } from './BrandLogos';
-import { trackEvent } from '@/lib/analytics';
+import { openTawkChat } from '@/lib/tawk';
 
 const PAYMENT_CHANNELS = [
   {
@@ -61,9 +61,6 @@ export function CaraBayarClient() {
   const [activeId, setActiveId] = useState('va');
   const active =
     PAYMENT_CHANNELS.find((c) => c.id === activeId) || PAYMENT_CHANNELS[0];
-  const whatsappPaymentUrl = buildWhatsAppUrl(
-    `Halo Yovi Oxygen, saya butuh panduan atau konfirmasi pembayaran tagihan OxygenWiFi.id via ${active.label}.`
-  );
 
   return (
     <div className="space-y-8">
@@ -110,16 +107,16 @@ export function CaraBayarClient() {
               ))}
             </div>
           </div>
-          <a
-            href={whatsappPaymentUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('click_whatsapp', { location: 'cara_bayar', channel: active.id })}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-extrabold text-white hover:bg-[#1EBE5D] shrink-0 text-center shadow-sm transition-colors"
+          <button
+            type="button"
+            onClick={() =>
+              openTawkChat('cara_bayar', 'open_chat_widget', { channel: active.id })
+            }
+            className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] shrink-0 text-center shadow-sm transition-colors"
           >
             <WhatsAppLogo framed className="h-4 w-4" />
             <span>Tanya Pembayaran ke {SITE_CONFIG.contactPersonName}</span>
-          </a>
+          </button>
         </div>
 
         <ol className="space-y-4">

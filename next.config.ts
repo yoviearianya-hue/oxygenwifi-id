@@ -2,17 +2,17 @@ import type { NextConfig } from 'next';
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://connect.facebook.net https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://connect.facebook.net https://static.cloudflareinsights.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net",
+  "style-src 'self' 'unsafe-inline' https://*.tawk.to https://fonts.googleapis.com https://cdn.jsdelivr.net",
   "img-src 'self' data: blob: https:",
-  "font-src 'self' data:",
-  "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://cloudflareinsights.com https://c0-6fa785b9720f4f63a070b585fe6b7723.ecs.us-east-2.on.aws https://snofje0za8n8.cloud.run",
-  "media-src 'self' blob:",
-  "frame-src 'self' https://www.facebook.com",
+  "font-src 'self' data: https://*.tawk.to https://fonts.gstatic.com",
+  "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://cloudflareinsights.com https://c0-6fa785b9720f4f63a070b585fe6b7723.ecs.us-east-2.on.aws https://snofje0za8n8.cloud.run https://tawk.to https://*.tawk.to wss://*.tawk.to",
+  "media-src 'self' blob: https://*.tawk.to",
+  "frame-src 'self' https://www.facebook.com https://tawk.to https://*.tawk.to",
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://wa.me",
+  "form-action 'self' https://tawk.to https://*.tawk.to",
   'upgrade-insecure-requests',
 ].join('; ');
 

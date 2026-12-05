@@ -2,9 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Building2, CheckCircle2, MapPin, ShieldCheck, Sparkles, Wifi } from 'lucide-react';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { MoraRepublicLogo, OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const metadata: Metadata = {
   title: 'Tentang Kami — Profil OxygenWiFi.id & MoraRepublic',
@@ -15,10 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function TentangKamiPage() {
-  const directWaUrl = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya ingin mengetahui informasi layanan & paket WiFi OxygenWiFi.id.'
-  );
-
   return (
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <PageHeroBanner
@@ -94,15 +91,13 @@ export default function TentangKamiPage() {
                 Kepatuhan Privasi Data UU PDP RI
               </li>
             </ul>
-            <a
-              href={directWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#1EB958] transition-colors"
+            <TawkChatButton
+              trackingSource="tentang_kami_chat"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#12783C] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
             >
               <WhatsAppLogo framed className="h-4 w-4" />
-              <span>WhatsApp {SITE_CONFIG.contactPersonName}</span>
-            </a>
+              <span>Live Chat {SITE_CONFIG.contactPersonName}</span>
+            </TawkChatButton>
           </div>
         </section>
 

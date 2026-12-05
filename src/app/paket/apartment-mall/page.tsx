@@ -8,7 +8,8 @@ import { PackageCard, buildPackageJsonLd } from '@/components/PackageCard';
 import { ApartmentDirectoryClient } from '@/components/ApartmentDirectoryClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { WhatsAppLogo } from '@/components/BrandLogos';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { TawkChatButton } from '@/components/TawkChatButton';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,10 +34,6 @@ export default async function ApartmentMallPage() {
     .filter((p) => p.billing_cycle === 'yearly')
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
   const jsonLd = buildPackageJsonLd(packages, 'Apartemen & Close Area Sistem Prabayar');
-
-  const directWaUrl = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya ingin daftar / konsultasi paket Internet Apartemen / Close Area (Sistem Prabayar).'
-  );
 
   return (
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
@@ -104,15 +101,13 @@ export default async function ApartmentMallPage() {
               </div>
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
-              <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[#1EBE5D] transition-colors"
+              <TawkChatButton
+                trackingSource="apartment_page_daftar"
+                className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
               >
                 <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                <span>Daftar via WhatsApp {SITE_CONFIG.contactPersonName}</span>
-              </a>
+                <span>Daftar via Live Chat {SITE_CONFIG.contactPersonName}</span>
+              </TawkChatButton>
               <Link
                 href="/berlangganan?segment=apartemen&package=apt-stream-100"
                 className="inline-flex items-center justify-center rounded-full bg-[#FF5500] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#E04800]"

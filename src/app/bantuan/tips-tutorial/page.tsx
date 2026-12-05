@@ -2,9 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { BookOpen, Clock } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { WhatsAppLogo } from '@/components/BrandLogos';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,9 +20,6 @@ export const metadata: Metadata = {
 
 export default async function TipsTutorialPage() {
   const cms = await readCmsStore();
-  const directWaUrl = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya butuh bantuan teknis terkait perangkat Modem ONT WiFi OxygenWiFi.id.'
-  );
 
   return (
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
@@ -81,15 +79,13 @@ export default async function TipsTutorialPage() {
               {SITE_CONFIG.contactPhoneDisplay} untuk bantuan cepat.
             </p>
           </div>
-          <a
-            href={directWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-extrabold text-white hover:bg-[#1EBE5D] shrink-0"
+          <TawkChatButton
+            trackingSource="tips_tutorial_chat"
+            className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shrink-0"
           >
             <WhatsAppLogo framed className="h-4.5 w-4.5" />
-            <span>WhatsApp {SITE_CONFIG.contactPersonName}</span>
-          </a>
+            <span>Live Chat {SITE_CONFIG.contactPersonName}</span>
+          </TawkChatButton>
         </div>
       </div>
     </div>

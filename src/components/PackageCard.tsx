@@ -2,8 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Cpu, Zap } from 'lucide-react';
 import type { PackageItem } from '@/types/cms';
-import { SITE_CONFIG, buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
+import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
 import { WhatsAppLogo } from './BrandLogos';
+import { TawkChatButton } from './TawkChatButton';
 
 export function PackageCard({ pkg }: { pkg: PackageItem }) {
   const discountPercent =
@@ -99,17 +100,15 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         >
           Berlangganan
         </Link>
-        <a
-          href={buildWhatsAppUrl(
-            `Halo Yovi Oxygen, saya ingin tanya ketersediaan area & daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}${formatBillingCycle(pkg.billing_cycle)})`
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
+        <TawkChatButton
+          trackingSource="package_card_cek_area"
+          trackingEvent="click_cek_area"
+          trackingParams={{ package_id: pkg.id }}
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white hover:border-[#25D366] transition-colors"
         >
           <WhatsAppLogo className="h-4.5 w-4.5" />
-          <span>Tanya Area &amp; Pasang via WhatsApp (Yovi)</span>
-        </a>
+          <span>Tanya Area &amp; Pasang via Live Chat (Yovi)</span>
+        </TawkChatButton>
       </div>
     </article>
   );

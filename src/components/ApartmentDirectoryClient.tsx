@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
 import { Building2, CheckCircle2, MapPin, Search } from 'lucide-react';
 import type { ApartmentPartner } from '@/types/cms';
 import { WhatsAppLogo } from './BrandLogos';
-import { buildWhatsAppUrl } from '@/lib/site-config';
+import { openTawkChat } from '@/lib/tawk';
 
 export function ApartmentDirectoryClient({
   apartments,
@@ -88,17 +87,14 @@ export function ApartmentDirectoryClient({
           <p className="mt-1 text-xs text-slate-500">
             Hubungi langsung WhatsApp resmi Yovi Oxygen untuk konfirmasi cakupan gedung apartemen atau kawasan close area Anda.
           </p>
-          <a
-            href={buildWhatsAppUrl(
-              'Halo Yovi Oxygen, saya ingin menanyakan ketersediaan jaringan OxygenWiFi.id di gedung apartemen saya.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#1EB958] transition-colors"
+          <button
+            type="button"
+            onClick={() => openTawkChat('apartment_directory_empty', 'click_cek_area')}
+            className="cursor-pointer mt-4 inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
           >
             <WhatsAppLogo framed className="h-4 w-4" />
-            <span>Tanya Gedung via WhatsApp Yovi</span>
-          </a>
+            <span>Tanya Gedung via Live Chat Yovi</span>
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -138,26 +134,30 @@ export function ApartmentDirectoryClient({
               </div>
 
               <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/berlangganan?segment=apartemen&package=apt-stream-100&address=${encodeURIComponent(
-                    `${apt.name}, ${apt.address}`
-                  )}`}
-                  className="flex-1 rounded-xl bg-[#FF5500] py-2 px-3 text-center text-xs font-extrabold text-white hover:bg-[#E04800]"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openTawkChat('apartment_daftar_unit', 'open_chat_widget', {
+                      apartment: apt.name,
+                    })
+                  }
+                  className="cursor-pointer flex-1 rounded-xl bg-[#C23B00] py-2 px-3 text-center text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                 >
                   Daftar Unit
-                </Link>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo Yovi Oxygen, saya ingin tanya & daftar paket Apartemen / Close Area untuk gedung ${apt.name}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-emerald-800 hover:bg-[#25D366] hover:text-white transition-colors"
-                  title="Chat WhatsApp Yovi Oxygen"
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openTawkChat('apartment_card_chat', 'click_cek_area', {
+                      apartment: apt.name,
+                    })
+                  }
+                  className="cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
+                  title="Buka Live Chat Yovi Oxygen"
                 >
                   <WhatsAppLogo className="h-4 w-4" />
-                  <span>Chat WhatsApp Yovi</span>
-                </a>
+                  <span>Live Chat Yovi</span>
+                </button>
               </div>
             </div>
           ))}

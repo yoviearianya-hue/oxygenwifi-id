@@ -14,8 +14,9 @@ import {
   Upload,
 } from 'lucide-react';
 import type { PackageItem, SubscriptionLead } from '@/types/cms';
-import { buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
+import { formatBillingCycle, formatIdr } from '@/lib/site-config';
 import { trackEvent } from '@/lib/analytics';
+import { openTawkChat } from '@/lib/tawk';
 import { WhatsAppLogo } from './BrandLogos';
 
 interface Props {
@@ -280,20 +281,16 @@ export function SubscriptionWizardClient({
                     placeholder="Contoh: Jl. Tebet Barat Dalam No. 18, Jakarta Selatan / Cervino Village"
                     className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#FF5500] focus:bg-white focus:outline-none"
                   />
-                  <a
-                    href={buildWhatsAppUrl(
-                      `Halo Yovi Oxygen, saya ingin menanyakan jangkauan & daftar paket ${
-                        segment === 'apartemen' ? 'Apartemen / Close Area' : 'Perumahan Stream'
-                      } di alamat: ${address.trim() || '(akan diinformasikan)'}`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('click_whatsapp', { location: 'berlangganan_step1' })}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#1EB958] transition-colors shrink-0 shadow-xs"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openTawkChat('berlangganan_step1', 'click_cek_area', { segment })
+                    }
+                    className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-[#12783C] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shrink-0 shadow-xs"
                   >
                     <WhatsAppLogo framed className="h-4 w-4" />
-                    Tanya via WhatsApp
-                  </a>
+                    Cek Area via Live Chat
+                  </button>
                 </div>
                 <p className="text-xs text-slate-500">
                   Ingin konfirmasi cepat? Chat langsung ke WhatsApp resmi Yovi Oxygen (0817 9088 885).
@@ -588,23 +585,18 @@ export function SubscriptionWizardClient({
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo Yovi Oxygen, saya baru mendaftar berlangganan dengan Nomor Registrasi ${confirmedLead.lead_id} (${confirmedLead.selected_package_name}). Mohon dibantu proses verifikasi & jadwal instalasi.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   onClick={() =>
-                    trackEvent('click_whatsapp', {
-                      source: 'subscription_confirmation',
+                    openTawkChat('subscription_confirmation', 'open_chat_widget', {
                       lead_id: confirmedLead.lead_id,
                     })
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#1EBE5D]"
+                  className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                  <span>Konfirmasi ke WhatsApp Yovi Oxygen</span>
-                </a>
+                  <span>Konfirmasi via Live Chat Yovi Oxygen</span>
+                </button>
                 <Link
                   href="/"
                   className="rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"

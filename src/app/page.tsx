@@ -16,7 +16,6 @@ import { readCmsStore } from '@/lib/cms-store';
 import { HOME_FAQS, toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import {
   SITE_CONFIG,
-  buildWhatsAppUrl,
   formatBillingCycle,
   formatIdr,
   toWebpSrc,
@@ -26,6 +25,7 @@ import { CoreProductShowcase } from '@/components/CoreProductShowcase';
 import { ValuePropositions } from '@/components/ValuePropositions';
 import { PromoHighlightSection } from '@/components/PromoHighlightSection';
 import { MoraRepublicLogo, WhatsAppLogo } from '@/components/BrandLogos';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,9 +65,6 @@ export default async function HomePage() {
     )
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
   const latestNews = cms.news.slice(0, 3);
-  const directWaUrl = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya ingin daftar paket WiFi OxygenWiFi.id.'
-  );
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const activePackages = cms.packages.filter((p) => p.status === 'active');
@@ -257,23 +254,21 @@ export default async function HomePage() {
                 </div>
 
                 <div className="mt-5 flex flex-col gap-2">
-                  <Link
-                    href={`/berlangganan?package=${pkg.id}`}
+                  <TawkChatButton
+                    trackingSource="home_stream_pasang"
+                    trackingParams={{ package_id: pkg.id }}
                     className="inline-flex w-full items-center justify-center rounded-xl bg-[#C23B00] py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     Pasang Sekarang
-                  </Link>
-                  <a
-                    href={buildWhatsAppUrl(
-                      `Halo Yovi Oxygen, saya ingin daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}/bln).`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  </TawkChatButton>
+                  <TawkChatButton
+                    trackingSource="home_stream_chat"
+                    trackingParams={{ package_id: pkg.id }}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-[11px] font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
                   >
                     <WhatsAppLogo className="h-4 w-4" />
-                    <span>WhatsApp Yovi</span>
-                  </a>
+                    <span>Live Chat Yovi</span>
+                  </TawkChatButton>
                 </div>
               </div>
             ))}
@@ -321,15 +316,13 @@ export default async function HomePage() {
                 <span className="text-xs font-bold text-emerald-300">
                   Langganan via {SITE_CONFIG.contactPersonName} • {SITE_CONFIG.contactPhoneDisplay}
                 </span>
-                <a
-                  href={directWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TawkChatButton
+                  trackingSource="home_guarantee_chat"
                   className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-4 py-2 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>Chat WhatsApp</span>
-                </a>
+                  <span>Live Chat</span>
+                </TawkChatButton>
               </div>
             </div>
           </div>
@@ -375,17 +368,13 @@ export default async function HomePage() {
                   decoding="async"
                   className="w-full max-w-[320px] h-auto rounded-xl object-contain shadow-md ring-1 ring-slate-200"
                 />
-                <a
-                  href={buildWhatsAppUrl(
-                    'Halo Yovi Oxygen, saya ingin daftar paket Internet Apartemen / Close Area (Sistem Prabayar).'
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TawkChatButton
+                  trackingSource="home_apt_flyer_daftar"
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>Daftar Apartemen via WhatsApp Yovi</span>
-                </a>
+                  <span>Daftar Apartemen via Live Chat Yovi</span>
+                </TawkChatButton>
               </div>
 
               <div className="lg:col-span-8 space-y-6">
@@ -409,16 +398,13 @@ export default async function HomePage() {
                           </div>
                           <div className="text-[11px] font-semibold text-slate-500">/bulan</div>
                         </div>
-                        <a
-                          href={buildWhatsAppUrl(
-                            `Halo Yovi Oxygen, saya ingin daftar paket Apartemen / Close Area ${pkg.speed_mbps} Mbps Bulanan (${formatIdr(pkg.price_idr)}/bln).`
-                          )}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#C23B00] py-2 text-[11px] font-extrabold text-white hover:bg-[#A63200]"
+                        <TawkChatButton
+                          trackingSource="home_apt_monthly_pasang"
+                          trackingParams={{ package_id: pkg.id }}
+                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#C23B00] py-2 text-[11px] font-extrabold text-white hover:bg-[#A63200] transition-colors"
                         >
                           Pasang Sekarang
-                        </a>
+                        </TawkChatButton>
                       </div>
                     ))}
                   </div>
@@ -444,16 +430,13 @@ export default async function HomePage() {
                           </div>
                           <div className="text-[11px] font-semibold text-slate-500">/tahun</div>
                         </div>
-                        <a
-                          href={buildWhatsAppUrl(
-                            `Halo Yovi Oxygen, saya ingin daftar paket Apartemen / Close Area ${pkg.speed_mbps} Mbps Yearly (${formatIdr(pkg.price_idr)}/tahun).`
-                          )}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-[11px] font-extrabold text-white hover:bg-[#C23B00]"
+                        <TawkChatButton
+                          trackingSource="home_apt_yearly_pilih"
+                          trackingParams={{ package_id: pkg.id }}
+                          className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-[11px] font-extrabold text-white hover:bg-[#C23B00] transition-colors"
                         >
                           Pilih Yearly
-                        </a>
+                        </TawkChatButton>
                       </div>
                     ))}
                   </div>
@@ -478,9 +461,10 @@ export default async function HomePage() {
       <section className="py-14 bg-white">
         <div className="oxy-container">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <Link
-              href="/berlangganan?segment=rumah"
-              className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
+            <TawkChatButton
+              trackingSource="home_3d_card_rumah_daftar"
+              aria-label="Internet Rumah — Daftar Sekarang via Live Chat"
+              className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
             >
               <img
                 src="/images/oxygen/card-home.webp"
@@ -491,10 +475,11 @@ export default async function HomePage() {
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
-            </Link>
-            <Link
-              href="/paket/apartment-mall"
-              className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
+            </TawkChatButton>
+            <TawkChatButton
+              trackingSource="home_3d_card_apt_daftar"
+              aria-label="Internet Apartemen & Close Area — Daftar Sekarang via Live Chat"
+              className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
             >
               <img
                 src="/images/oxygen/card-apartment.webp"
@@ -505,7 +490,7 @@ export default async function HomePage() {
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
-            </Link>
+            </TawkChatButton>
             <Link
               href="/paket"
               className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
@@ -520,42 +505,40 @@ export default async function HomePage() {
                 className="w-full h-auto object-cover"
               />
             </Link>
-            <a
-              href={directWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
+            <TawkChatButton
+              trackingSource="home_3d_card_chat"
+              aria-label="Berlangganan Sekarang — Buka Live Chat Yovi Oxygen"
+              className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
             >
               <img
                 src="/images/oxygen/card-whatsapp.webp"
-                alt="Berlangganan Sekarang — Chat Via WhatsApp Yovi Oxygen"
+                alt="Berlangganan Sekarang — Live Chat Yovi Oxygen"
                 width={640}
                 height={340}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
-            </a>
+            </TawkChatButton>
           </div>
 
           {/* Utility Action Strip */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a
-              href={directWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-2xl border border-slate-200 p-4 hover:border-[#25D366] flex items-center gap-3.5 transition-colors"
+            <TawkChatButton
+              trackingSource="home_utility_daftar"
+              trackingEvent="click_cek_area"
+              className="rounded-2xl border border-slate-200 p-4 hover:border-[#25D366] flex items-center gap-3.5 text-left transition-colors"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200">
                 <WhatsAppLogo className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-[#1A1D20]">Tanya &amp; Daftar via WhatsApp</h3>
+                <h3 className="text-sm font-extrabold text-[#1A1D20]">Tanya &amp; Daftar via Live Chat</h3>
                 <p className="text-xs text-slate-500">
                   Langsung ke {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})
                 </p>
               </div>
-            </a>
+            </TawkChatButton>
             <Link
               href="/bantuan/cara-bayar"
               className="rounded-2xl border border-slate-200 p-4 hover:border-[#FF5500] flex items-center gap-3.5 transition-colors"

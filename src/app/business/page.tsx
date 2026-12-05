@@ -2,8 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Briefcase, Building2, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { MoraRepublicLogo, WhatsAppLogo } from '@/components/BrandLogos';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const metadata: Metadata = {
   title: 'Oxygen.id Business — Solusi Internet Fiber B2B & Korporasi',
@@ -42,15 +43,13 @@ export default function BusinessPage() {
               dukungan NOC 24/7 untuk UKM, ruko, gedung perkantoran, dan enterprise.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={buildWhatsAppUrl('Halo Yovi Oxygen, saya ingin konsultasi paket Oxygen.id Business untuk kantor/usaha.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#1EBE5D]"
+              <TawkChatButton
+                trackingSource="business_hero_chat"
+                className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
               >
                 <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                <span>WhatsApp {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
-              </a>
+                <span>Live Chat {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
+              </TawkChatButton>
               <Link
                 href="/paket"
                 className="rounded-full bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20"

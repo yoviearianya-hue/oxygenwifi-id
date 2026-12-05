@@ -4,14 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import { MoraRepublicLogo, OxygenLogo, WhatsAppLogo } from './BrandLogos';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
-import { trackEvent } from '@/lib/analytics';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { openTawkChat } from '@/lib/tawk';
 
 export function Footer() {
-  const whatsappHref = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya ingin daftar / tanya paket WiFi OxygenWiFi.id.'
-  );
-
   return (
     <footer className="bg-[#0F172A] text-slate-300 border-t border-white/10">
       <div className="oxy-container py-14 lg:py-16">
@@ -22,20 +18,18 @@ export function Footer() {
               <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">
                 WhatsApp Langsung • {SITE_CONFIG.contactPersonName}
               </p>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('click_whatsapp', { location: 'footer' })}
-                className="mt-2.5 inline-flex items-center gap-3.5 text-2xl sm:text-3xl font-extrabold text-white hover:text-[#25D366] transition-colors"
+              <button
+                type="button"
+                onClick={() => openTawkChat('footer_phone')}
+                className="cursor-pointer mt-2.5 inline-flex items-center gap-3.5 text-2xl sm:text-3xl font-extrabold text-white hover:text-[#25D366] transition-colors"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-1.5 shadow-lg shadow-emerald-500/20">
                   <WhatsAppLogo className="h-9 w-9" />
                 </span>
                 <span>{SITE_CONFIG.contactPhoneDisplay}</span>
-              </a>
+              </button>
               <p className="mt-2 text-xs text-slate-400">
-                Klik nomor di atas untuk langsung terhubung ke WhatsApp{' '}
+                Klik nomor di atas untuk langsung membuka Live Chat{' '}
                 <strong className="text-white">{SITE_CONFIG.contactPersonName}</strong> (Pasang
                 Baru, Promo Oxygen Circle MGM &amp; Bantuan).
               </p>
@@ -97,9 +91,13 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/berlangganan" className="hover:text-[#FF6B24] transition-colors">
+                <button
+                  type="button"
+                  onClick={() => openTawkChat('footer_pasang_sekarang')}
+                  className="cursor-pointer hover:text-[#FF6B24] transition-colors text-left"
+                >
                   Pasang Sekarang
-                </Link>
+                </button>
               </li>
               <li>
                 <Link
@@ -110,15 +108,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openTawkChat('footer_chat_link')}
+                  className="cursor-pointer inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
                 >
                   <WhatsAppLogo className="h-4 w-4" />
-                  <span>WhatsApp Yovi Oxygen</span>
-                </a>
+                  <span>Live Chat Yovi Oxygen</span>
+                </button>
               </li>
             </ul>
           </div>

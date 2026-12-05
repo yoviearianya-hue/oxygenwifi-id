@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
-import { buildWhatsAppUrl } from '@/lib/site-config';
+import { openTawkChat } from '@/lib/tawk';
 import { WhatsAppLogo } from './BrandLogos';
 
 export function ContactFormClient() {
@@ -67,17 +67,18 @@ export function ContactFormClient() {
           WhatsApp Yovi Oxygen (0817 9088 885).
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-          <a
-            href={buildWhatsAppUrl(
-              `Halo Yovi Oxygen, saya sudah mengirim pesan dengan Nomor Tiket ${ticketId}. Mohon dibantu prosesnya.`
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#1EBE5D]"
+          <button
+            type="button"
+            onClick={() =>
+              openTawkChat('contact_form_ticket', 'open_chat_widget', {
+                ticket_id: ticketId,
+              })
+            }
+            className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
           >
             <WhatsAppLogo framed className="h-4 w-4" />
-            <span>Lanjut via WhatsApp Yovi</span>
-          </a>
+            <span>Lanjut via Live Chat Yovi</span>
+          </button>
           <button
             type="button"
             onClick={() => setTicketId(null)}

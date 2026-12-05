@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { SubBrandBadge } from './BrandLogos';
 import { VideoCoverMedia } from './VideoCoverMedia';
 import { trackEvent } from '@/lib/analytics';
+import { openTawkChat } from '@/lib/tawk';
 
 interface ProductPillar {
   key: 'stream' | 'apartment' | 'circle';
@@ -13,7 +14,6 @@ interface ProductPillar {
   headline: string;
   copy: string;
   href: string;
-  registerHref: string;
   posterSrc: string;
   accentBorder: string;
   accentText: string;
@@ -27,7 +27,6 @@ const PILLARS: ProductPillar[] = [
     headline: 'WiFi Rumah Super Cepat 75–400 Mbps',
     copy: 'Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), hingga Stream 400 (Rp 356rb). Unlimited Tanpa FUP, Tanpa Ribet!',
     href: '/paket/stream',
-    registerHref: '/berlangganan?segment=rumah&package=stream-100',
     posterSrc: '/images/banners/banner-stream-400-sm.webp',
     accentBorder: 'hover:border-[#C23B00]',
     accentText: 'text-[#C23B00]',
@@ -39,7 +38,6 @@ const PILLARS: ProductPillar[] = [
     headline: 'Sistem Prabayar Bulanan & Yearly',
     copy: 'Paket Internet Only 75–200 Mbps: Bulanan Rp 297rb–540rb & Yearly Rp 2,97jt–5,4jt. Bebas FUP, Gratis Biaya Instalasi (Rp 400rb), Sewa ONT & PPN 11%. Harga Tetap Tidak Berubah!',
     href: '/paket/apartment-mall',
-    registerHref: '/berlangganan?segment=apartemen&package=apt-stream-100',
     posterSrc: '/images/hero-fiber-sm.webp',
     accentBorder: 'hover:border-sky-600',
     accentText: 'text-sky-700',
@@ -51,7 +49,6 @@ const PILLARS: ProductPillar[] = [
     headline: 'Promo Ajak Tetangga — Oxygen Circle!',
     copy: 'Tagihan jadi lebih ringan! Ajak tetangga berlangganan dalam 4 langkah mudah & dapatkan potongan tagihan Rp 100.000 langsung lewat WhatsApp Yovi Oxygen.',
     href: '/promo/oxygen-circle-mgm',
-    registerHref: '/promo/oxygen-circle-mgm',
     posterSrc: '/images/banners/banner-oxygen-circle-sm.webp',
     accentBorder: 'hover:border-emerald-600',
     accentText: 'text-emerald-700',
@@ -135,12 +132,17 @@ export function CoreProductShowcase() {
                     <span>lihat detail</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link
-                    href={pillar.registerHref}
-                    className="rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-[#C23B00] hover:text-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openTawkChat('core_product_daftar', 'open_chat_widget', {
+                        pillar: pillar.key,
+                      })
+                    }
+                    className="cursor-pointer rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-[#C23B00] hover:text-white transition-colors"
                   >
                     Daftar
-                  </Link>
+                  </button>
                 </div>
               </div>
             </article>

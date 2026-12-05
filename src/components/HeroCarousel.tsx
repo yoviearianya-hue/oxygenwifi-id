@@ -17,7 +17,8 @@ import type { HeroSlide } from '@/types/cms';
 import { VideoCoverMedia } from './VideoCoverMedia';
 import { trackEvent } from '@/lib/analytics';
 import { OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
-import { SITE_CONFIG, buildWhatsAppUrl, toWebpSrc } from '@/lib/site-config';
+import { SITE_CONFIG, toWebpSrc } from '@/lib/site-config';
+import { isWhatsAppHref, openTawkChat } from '@/lib/tawk';
 
 interface HeroCarouselProps {
   slides: HeroSlide[];
@@ -62,13 +63,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     });
 
     if (quickQuery.trim()) {
-      const segLabel =
-        segment === 'apartemen' ? 'Apartemen / Close Area' : 'Internet Perumahan (Stream)';
-      const waUrl = buildWhatsAppUrl(
-        `Halo Yovi Oxygen, saya ingin tanya jangkauan & daftar paket ${segLabel} untuk lokasi: ${quickQuery.trim()}`
-      );
-      trackEvent('click_whatsapp', { location: 'hero_quick_finder_submit', segment });
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      openTawkChat('hero_quick_finder_submit', 'click_cek_area', {
+        segment,
+        query: quickQuery.trim(),
+      });
       return;
     }
 
@@ -140,20 +138,14 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   Pilih Segmen Lokasi Anda
                 </span>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo Yovi Oxygen, saya ingin tanya ketersediaan jaringan OxygenWiFi.id${
-                      quickQuery.trim() ? ` di ${quickQuery.trim()}` : ''
-                    }.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('click_whatsapp', { location: 'hero_widget' })}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
+                <button
+                  type="button"
+                  onClick={() => openTawkChat('hero_widget', 'click_cek_area', { segment })}
+                  className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
                 >
                   <WhatsAppLogo className="h-3.5 w-3.5" />
-                  Tanya Langsung via WhatsApp Yovi
-                </a>
+                  Tanya Area via Live Chat Yovi
+                </button>
               </div>
 
               {/* Segment Selector Toggle: Internet Rumah vs Internet Apartemen */}
@@ -208,7 +200,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C23B00] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
                 >
-                  <span>{quickQuery.trim() ? 'Tanya Lokasi di WhatsApp' : 'Cari Paket Internet'}</span>
+                  <span>{quickQuery.trim() ? 'Cek Area di Live Chat' : 'Cari Paket Internet'}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -217,16 +209,14 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 <span className="text-slate-500 font-medium">
                   Butuh bantuan cepat pasang baru atau Promo Oxygen Circle?
                 </span>
-                <a
-                  href={buildWhatsAppUrl('Halo Yovi Oxygen, saya ingin daftar paket WiFi OxygenWiFi.id.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('click_whatsapp', { location: 'hero_quick_finder' })}
-                  className="inline-flex items-center gap-1.5 font-extrabold text-emerald-700 hover:text-[#128C7E] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openTawkChat('hero_quick_finder')}
+                  className="cursor-pointer inline-flex items-center gap-1.5 font-extrabold text-emerald-700 hover:text-[#128C7E] transition-colors"
                 >
                   <WhatsAppLogo className="h-4.5 w-4.5" />
-                  <span>WhatsApp {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
-                </a>
+                  <span>Live Chat {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay})</span>
+                </button>
               </div>
             </form>
           </div>
@@ -282,7 +272,25 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                     </p>
 
                     <div className="mt-5 flex items-center justify-between gap-3">
-                      {currentSlide.cta_href.startsWith('http') ? (
+                      {isWhatsAppHref(currentSlide.cta_href) ||
+                      /daftar|cek\s*area|pasang/i.test(currentSlide.cta_label) ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openTawkChat('hero_slide_cta', 'open_chat_widget', {
+                              slide_id: currentSlide.id,
+                            })
+                          }
+                          className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold text-white shadow-lg transition-colors ${
+                            isWhatsAppHref(currentSlide.cta_href)
+                              ? 'bg-[#12783C] shadow-emerald-700/25 hover:bg-[#0E6030]'
+                              : 'bg-[#C23B00] shadow-orange-700/25 hover:bg-[#A63200]'
+                          }`}
+                        >
+                          {currentSlide.cta_label}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      ) : currentSlide.cta_href.startsWith('http') ? (
                         <a
                           href={currentSlide.cta_href}
                           target="_blank"

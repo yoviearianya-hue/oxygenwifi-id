@@ -2,8 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
 import type { PromoCampaign } from '@/types/cms';
-import { buildWhatsAppUrl, toWebpSrc } from '@/lib/site-config';
+import { toWebpSrc } from '@/lib/site-config';
 import { OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
+import { TawkChatButton } from './TawkChatButton';
 
 export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
   const isMgmFlyer = promo.banner_desktop_url.includes('promo-oxygen-circle-mgm');
@@ -111,17 +112,14 @@ export function PromoHighlightSection({ promo }: { promo: PromoCampaign }) {
                   <span>Lihat Detail &amp; Cara Klaim</span>
                   <ArrowRight className="h-4.5 w-4.5" />
                 </Link>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo Yovi Oxygen, saya ingin info lebih lanjut tentang ${promo.title}`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TawkChatButton
+                  trackingSource="promo_highlight"
+                  trackingParams={{ promo_slug: promo.slug }}
                   className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
                 >
                   <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                  <span>WhatsApp Yovi Oxygen</span>
-                </a>
+                  <span>Live Chat Yovi Oxygen</span>
+                </TawkChatButton>
               </div>
             </div>
           </div>

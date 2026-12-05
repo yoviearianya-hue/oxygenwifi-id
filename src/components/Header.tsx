@@ -15,8 +15,8 @@ import {
   X,
 } from 'lucide-react';
 import { OxygenLogo, OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
-import { trackEvent } from '@/lib/analytics';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { openTawkChat } from '@/lib/tawk';
 
 interface PaketNavItem {
   href: string;
@@ -24,7 +24,7 @@ interface PaketNavItem {
   subtitle: string;
   icon: React.ComponentType<{ className?: string }>;
   accent: string;
-  external?: boolean;
+  openChat?: boolean;
 }
 
 const PAKET_ITEMS: PaketNavItem[] = [
@@ -50,14 +50,12 @@ const PAKET_ITEMS: PaketNavItem[] = [
     accent: 'text-emerald-600 bg-emerald-50',
   },
   {
-    href: buildWhatsAppUrl(
-      'Halo Yovi Oxygen, saya ingin tanya jangkauan & daftar paket WiFi OxygenWiFi.id.'
-    ),
-    title: 'Tanya Area & Daftar via WhatsApp',
+    href: '#live-chat',
+    title: 'Tanya Area & Daftar via Live Chat',
     subtitle: `Hubungi langsung ${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})`,
     icon: MessageCircle,
     accent: 'text-emerald-600 bg-emerald-50',
-    external: true,
+    openChat: true,
   },
 ];
 
@@ -96,10 +94,6 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<'paket' | 'bantuan' | null>('paket');
 
-  const directWaUrl = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya ingin konsultasi & daftar paket WiFi OxygenWiFi.id.'
-  );
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -132,19 +126,17 @@ export function Header() {
             </Link>
           </div>
           <div className="flex items-center gap-4">
-            <a
-              href={directWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('click_whatsapp', { location: 'top_utility_bar' })}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 px-2.5 py-0.5 text-emerald-300 hover:bg-[#25D366] hover:text-white transition-colors font-semibold"
+            <button
+              type="button"
+              onClick={() => openTawkChat('header_top_utility_bar')}
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 px-2.5 py-0.5 text-emerald-300 hover:bg-[#25D366] hover:text-white transition-colors font-semibold"
             >
               <WhatsAppLogo className="h-4 w-4" />
               <span className="hidden sm:inline">
-                WhatsApp {SITE_CONFIG.contactPersonName} • {SITE_CONFIG.contactPhoneDisplay}
+                Live Chat {SITE_CONFIG.contactPersonName} • {SITE_CONFIG.contactPhoneDisplay}
               </span>
-              <span className="sm:hidden">WhatsApp</span>
-            </a>
+              <span className="sm:hidden">Live Chat</span>
+            </button>
           </div>
         </div>
       </div>
@@ -213,17 +205,18 @@ export function Header() {
                             </div>
                           </>
                         );
-                        return item.external ? (
-                          <a
+                        return item.openChat ? (
+                          <button
                             key={item.title}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackEvent('click_whatsapp', { location: 'header_dropdown' })}
-                            className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-emerald-50/70 transition-colors"
+                            type="button"
+                            onClick={() => {
+                              setOpenDropdown(null);
+                              openTawkChat('header_dropdown', 'click_cek_area');
+                            }}
+                            className="cursor-pointer group flex items-start gap-3 rounded-xl p-2.5 text-left hover:bg-emerald-50/70 transition-colors"
                           >
                             {inner}
-                          </a>
+                          </button>
                         ) : (
                           <Link
                             key={item.href}
@@ -352,37 +345,35 @@ export function Header() {
             </div>
           </nav>
 
-          {/* Desktop Right Action Buttons: Pasang / Berlangganan & Direct WhatsApp */}
+          {/* Desktop Right Action Buttons: Pasang Sekarang & Live Chat */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/berlangganan"
-              className="inline-flex items-center justify-center rounded-full bg-[#C23B00] px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-orange-700/30 hover:bg-[#A63200] active:scale-[0.98] transition-all"
+            <button
+              type="button"
+              onClick={() => openTawkChat('header_pasang_sekarang')}
+              className="cursor-pointer inline-flex items-center justify-center rounded-full bg-[#C23B00] px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-orange-700/30 hover:bg-[#A63200] active:scale-[0.98] transition-all"
             >
               Pasang Sekarang
-            </Link>
-            <a
-              href={directWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('click_whatsapp', { location: 'header_cta' })}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-4 py-2 text-sm font-bold text-white shadow-sm shadow-emerald-700/20 hover:bg-[#0E6030] active:scale-[0.98] transition-all"
+            </button>
+            <button
+              type="button"
+              onClick={() => openTawkChat('header_cta')}
+              className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-4 py-2 text-sm font-bold text-white shadow-sm shadow-emerald-700/20 hover:bg-[#0E6030] active:scale-[0.98] transition-all"
             >
               <WhatsAppLogo framed className="h-4 w-4" />
-              <span>WhatsApp</span>
-            </a>
+              <span>Live Chat</span>
+            </button>
           </div>
 
           {/* Mobile Menu Trigger */}
           <div className="flex lg:hidden items-center gap-2">
-            <a
-              href={directWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#12783C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0E6030] transition-colors"
+            <button
+              type="button"
+              onClick={() => openTawkChat('header_mobile_cta')}
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#12783C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0E6030] transition-colors"
             >
               <WhatsAppLogo framed className="h-3.5 w-3.5" />
-              <span>WhatsApp</span>
-            </a>
+              <span>Live Chat</span>
+            </button>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -434,17 +425,19 @@ export function Header() {
                 {mobileAccordion === 'paket' && (
                   <div className="divide-y divide-slate-100 bg-white">
                     {PAKET_ITEMS.map((item) =>
-                      item.external ? (
-                        <a
+                      item.openChat ? (
+                        <button
                           key={item.title}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block px-4 py-3 hover:bg-emerald-50/60"
+                          type="button"
+                          onClick={() => {
+                            setMobileOpen(false);
+                            openTawkChat('header_mobile_dropdown', 'click_cek_area');
+                          }}
+                          className="cursor-pointer block w-full text-left px-4 py-3 hover:bg-emerald-50/60"
                         >
                           <div className="text-sm font-bold text-emerald-700">{item.title}</div>
                           <div className="text-xs text-slate-500">{item.subtitle}</div>
-                        </a>
+                        </button>
                       ) : (
                         <Link
                           key={item.href}
@@ -509,21 +502,27 @@ export function Header() {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5">
-                <Link
-                  href="/berlangganan"
-                  className="rounded-full bg-[#C23B00] py-3 text-center text-sm font-bold text-white"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openTawkChat('header_mobile_drawer_pasang');
+                  }}
+                  className="cursor-pointer rounded-full bg-[#C23B00] py-3 text-center text-sm font-bold text-white"
                 >
                   Pasang Sekarang
-                </Link>
-                <a
-                  href={directWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] py-3 text-center text-sm font-bold text-white"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openTawkChat('header_mobile_drawer_cta');
+                  }}
+                  className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] py-3 text-center text-sm font-bold text-white"
                 >
                   <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
+                  <span>Live Chat</span>
+                </button>
               </div>
 
               <div className="mt-3 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600">

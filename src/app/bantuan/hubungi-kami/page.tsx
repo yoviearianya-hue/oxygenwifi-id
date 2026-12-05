@@ -1,10 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Clock, MapPin } from 'lucide-react';
-import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { ContactFormClient } from '@/components/ContactFormClient';
 import { WhatsAppLogo } from '@/components/BrandLogos';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const metadata: Metadata = {
   title: 'Hubungi Kami — WhatsApp Resmi Yovi Oxygen (OxygenWiFi.id)',
@@ -15,10 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function HubungiKamiPage() {
-  const directWaUrl = buildWhatsAppUrl(
-    'Halo Yovi Oxygen, saya ingin bertanya & konsultasi layanan WiFi OxygenWiFi.id.'
-  );
-
   return (
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
       <PageHeroBanner
@@ -44,30 +41,26 @@ export default function HubungiKamiPage() {
               <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">
                 WhatsApp Langsung • {SITE_CONFIG.contactPersonName}
               </p>
-              <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-3 text-2xl font-extrabold text-[#1A1D20] hover:text-[#25D366] transition-colors"
+              <TawkChatButton
+                trackingSource="hubungi_kami_phone"
+                className="mt-2 inline-flex items-center gap-3 text-2xl font-extrabold text-[#1A1D20] hover:text-[#12783C] transition-colors"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 p-1.5 border border-emerald-200 shadow-xs">
                   <WhatsAppLogo className="h-8 w-8" />
                 </span>
                 <span>{SITE_CONFIG.contactPhoneDisplay}</span>
-              </a>
+              </TawkChatButton>
               <p className="mt-2 text-xs text-slate-600">
                 Respon cepat untuk pasang WiFi baru (Stream 75–400 Mbps), pengajuan referral Oxygen
                 Circle (Rp 100.000), maupun bantuan teknis.
               </p>
-              <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#1EBE5D] transition-colors shadow-sm"
+              <TawkChatButton
+                trackingSource="hubungi_kami_cta"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shadow-sm"
               >
                 <WhatsAppLogo framed className="h-4.5 w-4.5" />
-                <span>Chat WhatsApp {SITE_CONFIG.contactPersonName} Sekarang</span>
-              </a>
+                <span>Live Chat {SITE_CONFIG.contactPersonName} Sekarang</span>
+              </TawkChatButton>
             </div>
 
             <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
