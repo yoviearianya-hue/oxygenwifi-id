@@ -207,11 +207,11 @@ export default async function WifiApartemenPrabayarPage() {
               <span>Cek Tower &amp; Daftar via Live Chat</span>
             </TawkChatButton>
             <Link
-              href="/cek-area-oxygen"
+              href="#daftar-apartemen"
               className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-5 py-3 text-sm font-bold text-white hover:bg-white/25 transition-colors"
             >
               <MapPin className="h-4 w-4" aria-hidden="true" />
-              <span>Cari Nama Apartemen</span>
+              <span>Lihat Daftar Apartemen</span>
             </Link>
           </div>
         </div>
@@ -458,7 +458,7 @@ export default async function WifiApartemenPrabayarPage() {
         </section>
 
         {/* Jakarta Apartment Coverage Highlights */}
-        <section className="space-y-6">
+        <section id="daftar-apartemen" className="scroll-mt-28 space-y-6">
           <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A1D20]">
               Sebaran Apartemen Terjangkau di Jakarta ({jakartaApartmentsCount}+ Gedung Mitra Utama)
@@ -486,18 +486,20 @@ export default async function WifiApartemenPrabayarPage() {
 
         {/* Cross-linking strip */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Link
-            href="/cek-area-oxygen"
-            className="rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] transition-colors flex items-center justify-between gap-3"
+          <TawkChatButton
+            trackingSource="apt_prabayar_cross_cek_area"
+            trackingEvent="click_cek_area"
+            packageName="Cek Tower Apartemen Prabayar (Rp 297.000/bln)"
+            className="rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] transition-colors flex items-center justify-between gap-3 text-left"
           >
             <div>
               <div className="text-xs font-extrabold text-[#C23B00] uppercase">Cek Jangkauan</div>
               <div className="mt-0.5 text-sm font-extrabold text-[#1A1D20]">
-                Cari Kecamatan &amp; Apartemen
+                Verifikasi Tower via Live Chat
               </div>
             </div>
             <ArrowRight className="h-4.5 w-4.5 text-[#C23B00] shrink-0" aria-hidden="true" />
-          </Link>
+          </TawkChatButton>
           <Link
             href="/kalkulator-wifi"
             className="rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] transition-colors flex items-center justify-between gap-3"

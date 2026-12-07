@@ -25,15 +25,8 @@ export function Footer() {
                   className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Live Chat / Daftar Sekarang</span>
+                  <span>Live Chat / Cek Area</span>
                 </button>
-                <Link
-                  href="/cek-area-oxygen"
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-white/20 transition-colors"
-                >
-                  <MapPin className="h-4 w-4 text-orange-300" aria-hidden="true" />
-                  <span>Cek Jangkauan Area</span>
-                </Link>
               </div>
               <p className="mt-2.5 text-xs text-slate-300">
                 Konsultasi paket, cek titik ODP di alamat Anda, dan pendaftaran pasang baru
@@ -128,14 +121,6 @@ export function Footer() {
                   className="hover:text-[#FF6B24] transition-colors"
                 >
                   Promo Oxygen Circle
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cek-area-oxygen"
-                  className="hover:text-[#FF6B24] transition-colors"
-                >
-                  Cek Area Oxygen
                 </Link>
               </li>
               <li>

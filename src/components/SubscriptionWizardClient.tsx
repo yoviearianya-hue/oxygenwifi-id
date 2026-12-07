@@ -300,11 +300,8 @@ export function SubscriptionWizardClient({
                   </div>
                 </div>
                 <p className="text-xs text-slate-500">
-                  Ingin cek cakupan ODP dulu? Klik tombol Live Chat atau buka halaman{' '}
-                  <Link href="/cek-area-oxygen" className="font-bold text-[#C23B00] hover:underline">
-                    Cek Area Oxygen
-                  </Link>
-                  .
+                  Ingin cek cakupan ODP dulu? Klik tombol Live Chat di atas untuk verifikasi
+                  alamat secara langsung dengan tim sales.
                 </p>
               </div>
 

@@ -1,6 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import { CheckCircle2, Cpu, MapPin, MessageCircle, Zap } from 'lucide-react';
+import { CheckCircle2, Cpu, MessageCircle, Zap } from 'lucide-react';
 import type { PackageItem } from '@/types/cms';
 import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
 import { TawkChatButton } from './TawkChatButton';
@@ -90,7 +89,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         </ul>
       </div>
 
-      <div className="mt-7 pt-4 border-t border-slate-100 flex flex-col gap-2">
+      <div className="mt-7 pt-4 border-t border-slate-100">
         <TawkChatButton
           trackingSource="package_card_select"
           trackingParams={{ package_id: pkg.id }}
@@ -100,13 +99,6 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Pilih Paket (Live Chat)</span>
         </TawkChatButton>
-        <Link
-          href="/cek-area-oxygen"
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-50 border border-slate-200 py-2.5 text-xs font-bold text-slate-700 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
-        >
-          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Cek Jangkauan Area</span>
-        </Link>
       </div>
     </article>
   );

@@ -217,10 +217,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   <span>Konsultasi &amp; Daftar via Live Chat</span>
                 </button>
                 <Link
-                  href="/cek-area-oxygen"
+                  href="/kalkulator-wifi"
                   className="inline-flex items-center gap-1 font-extrabold text-slate-700 hover:text-[#C23B00] transition-colors"
                 >
-                  <span>Cek Area Jabodetabek</span>
+                  <span>Hitung Kebutuhan WiFi</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>

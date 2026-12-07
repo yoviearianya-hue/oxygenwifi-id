@@ -87,7 +87,7 @@ const PROMO_FAQS = [
   {
     question: 'Bagaimana cara cek apakah rumah saya sudah ter-cover dan berapa lama proses pasang?',
     answer:
-      'Anda dapat mengecek area awal di halaman /cek-area-oxygen lalu mengirim titik alamat lengkap via Live Chat agar admin memverifikasi port ODP terdekat. Setelah registrasi, ID Pelanggan terbit, dan pembayaran resmi selesai, teknisi menjadwalkan instalasi sesuai slot yang dipilih.',
+      'Anda dapat mengirim titik alamat lengkap via Live Chat agar admin memverifikasi ketersediaan port ODP terdekat secara real-time. Setelah registrasi, ID Pelanggan terbit, dan pembayaran resmi selesai, teknisi menjadwalkan instalasi sesuai slot yang dipilih.',
   },
 ];
 
@@ -227,7 +227,7 @@ export default async function PromoWifi185RibuPage() {
               <span>Klaim Promo via Live Chat</span>
             </TawkChatButton>
             <Link
-              href="/cek-area-oxygen"
+              href="/#cek-area"
               className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-5 py-3 text-sm font-bold text-white hover:bg-white/25 transition-colors"
             >
               <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -549,13 +549,15 @@ export default async function PromoWifi185RibuPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
-              <Link
-                href="/cek-area-oxygen"
+              <TawkChatButton
+                trackingSource="promo_185_bottom_cek_area"
+                trackingEvent="click_cek_area"
+                packageName="Cek Area — Promo Stream 75 Mbps (Rp 185.000/bln)"
                 className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#C23B00] transition-colors"
               >
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Cek Jangkauan Area</span>
-              </Link>
+                <span>Cek Area via Live Chat</span>
+              </TawkChatButton>
               <Link
                 href="/wifi-apartemen-prabayar-oxygen"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"

@@ -931,7 +931,7 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
               {/* Required CTAs — ZERO WhatsApp number */}
               <div className="mt-5 flex flex-col gap-2.5">
                 <Link
-                  href="/cek-area-oxygen"
+                  href="/#cek-area"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -1064,23 +1064,31 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-700 mt-0.5" aria-hidden="true" />
                 </Link>
 
-                <Link
-                  href="/cek-area-oxygen"
-                  className="group flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 hover:border-emerald-600 hover:bg-emerald-50/40 transition-all"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openTawkChat(
+                      'calculator_contextual_cek_area',
+                      'click_cek_area',
+                      { required_mbps: calculation.totalRequiredMbps, floors, segment },
+                      recommendation.tawkPackageName
+                    )
+                  }
+                  className="cursor-pointer w-full text-left group flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 hover:border-emerald-600 hover:bg-emerald-50/40 transition-all"
                 >
                   <div className="flex items-start gap-2.5">
                     <MapPin className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <div className="text-xs font-extrabold text-[#1A1D20] group-hover:text-emerald-700 transition-colors">
-                        Cek Jangkauan Area Oxygen (Jaksel, Bekasi, Tangerang &amp; Bogor)
+                        Cek Jangkauan ODP Alamat Saya (Live Chat)
                       </div>
                       <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
-                        Cari kecamatan/kelurahan (Tebet, Pancoran, Mampang, Kalibata) atau nama gedung apartemen Anda.
+                        Kirim kecamatan/alamat atau nama apartemen langsung ke admin untuk cek slot port fiber terbaru.
                       </p>
                     </div>
                   </div>
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-700 mt-0.5" aria-hidden="true" />
-                </Link>
+                </button>
               </div>
             </div>
 
