@@ -5,6 +5,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { ContactFormClient } from '@/components/ContactFormClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { WhatsAppLogo } from '@/components/BrandLogos';
 
 export const metadata: Metadata = {
   title: 'Hubungi Kami — Live Chat Resmi Yovi Oxygen (OxygenWiFi.id)',
@@ -40,18 +41,23 @@ export default function HubungiKamiPage() {
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
                 Live Chat &amp; Kontak Resmi • {SITE_CONFIG.contactPersonName}
               </p>
-              <div className="mt-2 inline-flex items-center gap-3 text-2xl font-extrabold text-[#1A1D20]">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-[#C23B00] border border-orange-200 shadow-xs">
-                  <MessageCircle className="h-6 w-6" aria-hidden="true" />
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-3 text-2xl font-extrabold text-[#1A1D20] hover:text-[#12783C] transition-colors"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 p-1.5 border border-emerald-200 shadow-xs">
+                  <WhatsAppLogo className="h-8 w-8" />
                 </span>
                 <span>{SITE_CONFIG.contactPhoneDisplay}</span>
-              </div>
+              </a>
               <p className="mt-2 text-xs text-slate-600">
                 Respon cepat untuk pasang WiFi baru (Stream 75–400 Mbps), apartemen prabayar tanpa
                 kontrak, pengajuan referral Oxygen Circle (Rp 100.000), maupun bantuan teknis —
-                klik tombol Live Chat di bawah ini.
+                via Live Chat atau nomor WhatsApp resmi di atas.
               </p>
-              <div className="mt-3">
+              <div className="mt-3 flex flex-col gap-2">
                 <TawkChatButton
                   trackingSource="hubungi_kami_live_chat"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors shadow-sm"
@@ -59,6 +65,15 @@ export default function HubungiKamiPage() {
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Buka Live Chat di Website (Online)</span>
                 </TawkChatButton>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors shadow-sm"
+                >
+                  <WhatsAppLogo framed className="h-4 w-4" />
+                  <span>Chat WhatsApp • {SITE_CONFIG.contactPhoneDisplay}</span>
+                </a>
               </div>
             </div>
 

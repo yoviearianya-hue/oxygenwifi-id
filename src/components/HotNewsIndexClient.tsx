@@ -19,6 +19,9 @@ import {
   type HotNewsCategory,
 } from '@/data/hotNews';
 import { openTawkChat } from '@/lib/tawk';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { trackEvent } from '@/lib/analytics';
+import { WhatsAppLogo } from './BrandLogos';
 
 type FilterCategory = 'Semua' | HotNewsCategory;
 
@@ -30,6 +33,10 @@ function getCategoryBadgeClasses(category: HotNewsCategory): string {
       return 'bg-sky-100 text-sky-800 border border-sky-200';
     case 'Panduan WiFi':
       return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+    case 'Penggunaan Internet':
+      return 'bg-violet-100 text-violet-800 border border-violet-200';
+    case 'Panduan Provider':
+      return 'bg-amber-100 text-amber-800 border border-amber-200';
   }
 }
 
@@ -48,6 +55,8 @@ export function HotNewsIndexClient({ articles, featured }: HotNewsIndexClientPro
       'Promo & Penawaran': 0,
       'Panduan WiFi': 0,
       'Info Layanan': 0,
+      'Penggunaan Internet': 0,
+      'Panduan Provider': 0,
     };
     for (const item of articles) {
       counts[item.category] += 1;
@@ -394,21 +403,35 @@ export function HotNewsIndexClient({ articles, featured }: HotNewsIndexClientPro
             yang berlaku di alamat Anda.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() =>
-            openTawkChat(
-              'hot_news_index_bottom_cta',
-              'click_cek_area',
-              {},
-              'Cek Ketersediaan Area & Promo — Hot News'
-            )
-          }
-          className="cursor-pointer shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
-        >
-          <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-          <span>Cek Area via Live Chat</span>
-        </button>
+        <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              openTawkChat(
+                'hot_news_index_bottom_cta',
+                'click_cek_area',
+                {},
+                'Cek Ketersediaan Area & Promo — Hot News'
+              )
+            }
+            className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
+          >
+            <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+            <span>Cek Area via Live Chat</span>
+          </button>
+          <a
+            href={SITE_CONFIG.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent('click_whatsapp', { source: 'hot_news_index_cta', channel: 'whatsapp' })
+            }
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-6 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+          >
+            <WhatsAppLogo framed className="h-4 w-4" />
+            <span>WhatsApp: {SITE_CONFIG.contactPhoneDisplay}</span>
+          </a>
+        </div>
       </section>
     </div>
   );

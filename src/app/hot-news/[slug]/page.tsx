@@ -27,10 +27,39 @@ import {
 } from '@/data/hotNews';
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
+import { WhatsAppLogo } from '@/components/BrandLogos';
 
 export const dynamic = 'force-dynamic';
 
 const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+
+function renderInlineLinks(text: string): React.ReactNode {
+  const tokenRe = /\[\[([^[\]|]+)\|(\/[^[\]|]*)\]\]/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let idx = 0;
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const href = match[2];
+    parts.push(
+      <Link
+        key={`il-${idx++}-${href}`}
+        href={href}
+        className="font-bold text-[#C23B00] underline decoration-[#C23B00]/45 underline-offset-2 hover:text-[#A63200] hover:decoration-[#A63200] transition-colors"
+      >
+        {label}
+      </Link>
+    );
+    lastIndex = tokenRe.lastIndex;
+  }
+  if (lastIndex === 0) return text;
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
+}
 
 function getCategoryPillTone(category: HotNewsCategory): string {
   switch (category) {
@@ -40,6 +69,10 @@ function getCategoryPillTone(category: HotNewsCategory): string {
       return 'bg-sky-100 text-sky-800 border border-sky-200';
     case 'Panduan WiFi':
       return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+    case 'Penggunaan Internet':
+      return 'bg-violet-100 text-violet-800 border border-violet-200';
+    case 'Panduan Provider':
+      return 'bg-amber-100 text-amber-800 border border-amber-200';
   }
 }
 
@@ -356,7 +389,7 @@ export default async function HotNewsDetailPage({
                           key={para.slice(0, 32)}
                           className="text-sm sm:text-[15.5px] text-slate-700 leading-relaxed"
                         >
-                          {para}
+                          {renderInlineLinks(para)}
                         </p>
                       ))}
 
@@ -371,7 +404,7 @@ export default async function HotNewsDetailPage({
                                 className="h-4.5 w-4.5 text-[#C23B00] shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
-                              <span>{point}</span>
+                              <span>{renderInlineLinks(point)}</span>
                             </li>
                           ))}
                         </ul>
@@ -449,7 +482,7 @@ export default async function HotNewsDetailPage({
                                   key={sp.slice(0, 28)}
                                   className="text-sm text-slate-700 leading-relaxed"
                                 >
-                                  {sp}
+                                  {renderInlineLinks(sp)}
                                 </p>
                               ))}
                               {sub.bulletPoints && sub.bulletPoints.length > 0 && (
@@ -463,7 +496,7 @@ export default async function HotNewsDetailPage({
                                         className="h-4 w-4 text-[#C23B00] shrink-0 mt-0.5"
                                         aria-hidden="true"
                                       />
-                                      <span>{bp}</span>
+                                      <span>{renderInlineLinks(bp)}</span>
                                     </li>
                                   ))}
                                 </ul>
@@ -583,16 +616,27 @@ export default async function HotNewsDetailPage({
                     untuk verifikasi slot port ODP terbaru dan info promo aktif bulan ini.
                   </p>
                 </div>
-                <TawkChatButton
-                  trackingSource="hot_news_article_end_cta"
-                  trackingEvent="click_cek_area"
-                  trackingParams={{ article_slug: article.slug }}
-                  packageName={article.tawkContextLabel}
-                  className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
-                >
-                  <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-                  <span>Cek Area via Live Chat</span>
-                </TawkChatButton>
+                <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
+                  <TawkChatButton
+                    trackingSource="hot_news_article_end_cta"
+                    trackingEvent="click_cek_area"
+                    trackingParams={{ article_slug: article.slug }}
+                    packageName={article.tawkContextLabel}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
+                  >
+                    <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                    <span>Cek Area via Live Chat</span>
+                  </TawkChatButton>
+                  <a
+                    href={SITE_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#12783C] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+                  >
+                    <WhatsAppLogo framed className="h-3.5 w-3.5" />
+                    <span>WA {SITE_CONFIG.contactPhoneDisplay}</span>
+                  </a>
+                </div>
               </div>
             </section>
           </article>
@@ -625,6 +669,15 @@ export default async function HotNewsDetailPage({
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Mulai Live Chat Sekarang</span>
               </TawkChatButton>
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+              >
+                <WhatsAppLogo framed className="h-3.5 w-3.5" />
+                <span>WhatsApp • {SITE_CONFIG.contactPhoneDisplay}</span>
+              </a>
               <p className="text-[11px] text-slate-400 text-center">
                 Jaminan dana kembali 100% jika instalasi tidak dapat dilakukan*.
               </p>

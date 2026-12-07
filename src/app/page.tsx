@@ -69,7 +69,8 @@ export default async function HomePage() {
     )
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
   const latestNews = cms.news.slice(0, 3);
-  const hotNewsList = getAllHotNews();
+  const allHotNews = getAllHotNews();
+  const hotNewsList = allHotNews.slice(0, 4);
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const activePackages = cms.packages.filter((p) => p.status === 'active');
@@ -609,7 +610,7 @@ export default async function HomePage() {
               href="/hot-news"
               className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
             >
-              <span>Lihat Semua Hot News</span>
+              <span>Lihat Semua Hot News ({allHotNews.length})</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

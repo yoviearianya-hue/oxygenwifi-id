@@ -3,9 +3,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { MapPin, MessageCircle } from 'lucide-react';
-import { MoraRepublicLogo, OxygenLogo } from './BrandLogos';
+import { MoraRepublicLogo, OxygenLogo, WhatsAppLogo } from './BrandLogos';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
+import { trackEvent } from '@/lib/analytics';
 
 export function Footer() {
   return (
@@ -27,11 +28,40 @@ export function Footer() {
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Live Chat / Cek Area</span>
                 </button>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'footer_primary_whatsapp',
+                      channel: 'whatsapp',
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-emerald-900/30 hover:bg-[#0E6030] transition-colors"
+                >
+                  <WhatsAppLogo framed className="h-4 w-4" />
+                  <span>{SITE_CONFIG.contactPhoneDisplay}</span>
+                </a>
               </div>
               <p className="mt-2.5 text-xs text-slate-300">
-                Konsultasi paket, cek titik ODP di alamat Anda, dan pendaftaran pasang baru
-                dilayani instan melalui <strong className="text-white">Live Chat</strong> tim{' '}
-                {SITE_CONFIG.contactPersonName} (Online • Respon Cepat).
+                Konsultasi paket, cek titik ODP di alamat Anda, dan daftar pasang baru via{' '}
+                <strong className="text-white">Live Chat</strong> atau kontak resmi WhatsApp{' '}
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'footer_text_backlink',
+                      channel: 'whatsapp',
+                    })
+                  }
+                  className="font-bold text-emerald-300 hover:underline"
+                >
+                  {SITE_CONFIG.contactPhoneDisplay}
+                </a>{' '}
+                ({SITE_CONFIG.contactPersonName}).
               </p>
             </div>
 
@@ -140,6 +170,23 @@ export function Footer() {
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Live Chat Sales</span>
                 </button>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      source: 'footer_column_whatsapp',
+                      channel: 'whatsapp',
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                >
+                  <WhatsAppLogo className="h-4 w-4" />
+                  <span>HP/WA: {SITE_CONFIG.contactPhoneDisplay}</span>
+                </a>
               </li>
             </ul>
           </div>

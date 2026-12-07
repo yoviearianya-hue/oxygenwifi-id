@@ -13,6 +13,8 @@ export const HOT_NEWS_CATEGORIES = [
   'Promo & Penawaran',
   'Panduan WiFi',
   'Info Layanan',
+  'Penggunaan Internet',
+  'Panduan Provider',
 ] as const;
 
 export type HotNewsCategory = (typeof HOT_NEWS_CATEGORIES)[number];
@@ -614,6 +616,428 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         href: '/paket/stream',
         label: 'Lihat Katalog Stream 75–400 Mbps Perumahan',
         description: 'Bandingkan paket dual-band 100 Mbps (Rp 199rb) & 200 Mbps (Rp 242rb).',
+      },
+    ],
+  },
+  {
+    id: 'hn-005',
+    slug: 'hitung-kebutuhan-kecepatan-internet-keluarga',
+    title: 'Cara Menghitung Kebutuhan Kecepatan Internet Keluarga untuk Streaming 4K, WFH, dan Gaming',
+    category: 'Penggunaan Internet',
+    publishedDate: '2026-12-07',
+    updatedDate: '2026-12-07',
+    readTime: '7 menit baca',
+    excerpt:
+      'Bingung menentukan apakah rumah Anda cukup 50–75 Mbps, butuh 100 Mbps, atau harus naik ke 200 Mbps? Pelajari porsi bandwidth per aktivitas, beda kecepatan unduh vs ping/latency, dan simulasi praktis untuk seluruh anggota keluarga.',
+    targetKeyword: 'kebutuhan kecepatan wifi rumah',
+    secondaryKeywords: [
+      'cara menghitung bandwidth rumah',
+      'kecepatan wifi untuk streaming 4k dan wfh',
+      'perbedaan download speed dan ping gaming',
+    ],
+    metaTitle:
+      'Cara Menghitung Kebutuhan Kecepatan Internet Keluarga (4K, WFH & Gaming) | OxygenWiFi.id',
+    metaDescription:
+      'Panduan orisinal menghitung kebutuhan kecepatan WiFi rumah berdasarkan aktivitas browsing, rapat online, streaming 4K, dan game online. Pahami beda Mbps vs ping/latency.',
+    author: 'Tim Editorial OxygenWiFi.id',
+    coverImage: '/images/oxygen/news-1.webp',
+    coverWidth: 720,
+    coverHeight: 402,
+    coverAlt: 'Ilustrasi perhitungan kebutuhan kecepatan WiFi rumah untuk streaming, kerja, dan gaming',
+    isFeatured: false,
+    tawkContextLabel: 'Hot News: Konsultasi Kecepatan WiFi Keluarga',
+    contentSections: [
+      {
+        id: 'mengapa-tidak-cukup-tebak-jumlah-orang',
+        heading: 'Mengapa Menghitung Berdasarkan Jumlah Penghuni Saja Sering Meleset?',
+        paragraphs: [
+          'Kebiasaan paling umum saat orang memasang internet rumah pertama kali adalah menebak angka Mbps hanya dari jumlah kepala di dalam rumah. Padahal, dua keluarga yang sama-sama berisi empat orang bisa memiliki pola trafik yang bertolak belakang. Rumah yang penghuninya baru pulang malam untuk membuka pesan singkat dan menonton tayangan berita jelas berbeda bebannya dibandingkan keluarga dengan dua pekerja remote, satu anak kuliah daring, televisi ruang tamu beresolusi 4K, dan tiga kamera pengawas aktif nonstop.',
+          'Kesalahan menaksir ke bawah membuat layar rapat tersendat tepat ketika presentasi penting berlangsung. Sebaliknya, memilih paket paling mahal tanpa melihat profil pemakaian membuat anggaran bulanan membengkak percuma. Kuncinya sederhana: hitung beban serentak pada jam paling ramai di rumah Anda—biasanya pukul 19.00 hingga 22.00 WIB atau pagi hari saat jam kerja WFH.',
+        ],
+        callout: {
+          label: 'Aturan Emas Perhitungan',
+          text: 'Jangan menjumlahkan semua gawai yang tersimpan di laci. Fokuslah hanya pada perangkat yang benar-benar bertukar data di detik yang sama, lalu tambahkan ruang cadangan (overhead) sebesar 20% hingga 35% agar koneksi tidak sesak saat ada lonjakan trafik mendadak.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'bedah-bandwidth-per-aktivitas',
+        heading: 'Bedah Porsi Bandwidth Tiap Aktivitas Harian',
+        paragraphs: [
+          'Setiap jenis kegiatan digital mengonsumsi jalur unduh (download) dan unggah (upload) dalam takaran yang berbeda. Memahami angka dasarnya membantu Anda membaca ke mana sebenarnya kapasitas internet keluarga mengalir setiap hari.',
+        ],
+        table: {
+          caption: 'Estimasi konsumsi bandwidth riil per perangkat aktif pada satu waktu',
+          headers: ['Jenis Aktivitas', 'Kebutuhan Download', 'Kebutuhan Upload', 'Catatan Kinerja'],
+          rows: [
+            ['Browsing, e-commerce, chat & musik', '2 – 5 Mbps', '1 – 2 Mbps', 'Trafik terputus-putus (bursty), sangat ringan'],
+            ['Media sosial video pendek (Reels/TikTok)', '5 – 8 Mbps', '1 – 2 Mbps', 'Pre-load video bisa menyedot lonjakan sesaat'],
+            ['Meeting online HD (Zoom/Meet/Teams)', '4 – 8 Mbps', '4 – 6 Mbps', 'Kualitas suara & share screen bergantung upload'],
+            ['Streaming video Full HD (1080p)', '6 – 10 Mbps', '1 Mbps', 'Stabil dengan buffer beberapa detik ke depan'],
+            ['Streaming film 4K HDR / Dolby Vision', '20 – 25 Mbps', '1 – 2 Mbps', 'Wajib headroom lega bila 2 TV menyala bersamaan'],
+            ['Main game online kompetitif', '3 – 6 Mbps', '1 – 3 Mbps', 'Lebih sensitif terhadap ping & jitter daripada Mbps'],
+            ['Unduh patch/update game konsol & PC', '50 – 150+ Mbps', '2 – 5 Mbps', 'Menyerap hampir seluruh sisa pita bila tanpa limit'],
+            ['Kamera CCTV cloud Full HD (per unit)', '1 – 2 Mbps', '2 – 4 Mbps', 'Upload konstan 24 jam ke server/aplikasi HP'],
+          ],
+        },
+        subsections: [
+          {
+            heading: 'Contoh Skenario Keluarga 4 Orang di Jam Sibuk Malam',
+            paragraphs: [
+              'Bayangkan ruang keluarga sedang memutar film 4K (25 Mbps), ayah menyelesaikan rapat daring dengan kamera menyala (6 Mbps down / 6 Mbps up), anak bermain game online di kamar (5 Mbps), dua ponsel lain berselancar video pendek (12 Mbps), serta dua kamera CCTV merekam ke cloud (8 Mbps upload). Total beban aktif download mencapai 48 Mbps dan upload menyentuh 17 Mbps.',
+              'Jika Anda menambahkan cadangan 25%–35% untuk meredam fluktuasi nirkabel dan tembok rumah, kebutuhan nyamannya berada di kisaran 60–65 Mbps. Artinya, jalur 30 Mbps pasti tersengal, sedangkan tier 75 Mbps hingga 100 Mbps memberi ruang lapang. Anda bisa mempraktikkan angka perangkat rumah sendiri lewat [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]] yang menghitung otomatis lengkap dengan saran penempatan router.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'download-speed-vs-ping-latency',
+        heading: 'Jangan Tertukar: Perbedaan Download Speed vs Ping (Latency)',
+        paragraphs: [
+          'Banyak gamer dan pekerja remote mengeluh karakter gim bergerak patah-patah atau suara lawan bicara terlambat masuk, padahal paket di rumah sudah 100 Mbps. Penyebabnya hampir selalu kesalahpahaman antara lebar jalur (bandwidth/Mbps) dan waktu tempuh sinyal (latency/ping dalam satuan milidetik atau ms).',
+          'Bayangkan koneksi internet seperti jalan tol. Kecepatan download (Mbps) adalah jumlah lajur tol yang menentukan seberapa banyak kendaraan—atau seberapa besar berkas video—bisa melintas bersamaan. Sementara itu, ping (ms) adalah durasi satu mobil melaju dari rumah Anda ke server tujuan lalu kembali lagi. Menambah 10 lajur tol tidak serta-merta memendekkan jarak tempuh bila jalur rutenya memutar atau macet di gerbang keluar.',
+        ],
+        bulletPoints: [
+          'Ping di bawah 20 ms (server lokal/Singapura): terasa sangat responsif untuk gim kompetitif, panggilan video real-time, maupun remote desktop.',
+          'Jitter (fluktuasi ping): idealnya di bawah 5 ms. Ping yang melonjak-lonjak dari 15 ms ke 140 ms jauh lebih mengganggu daripada ping stabil di 35 ms.',
+          'Packet loss: hilangnya potongan data di tengah perjalanan—umumnya dipicu sinyal WiFi lemah terhalang tembok tebal atau kabel longgar, bukan semata paket kurang kencang.',
+          'Bufferbloat: saat satu anggota keluarga mengunggah file gigabita penuh di jalur yang upload-nya sempit, antrean router menumpuk dan ping gamer langsung melambung.',
+        ],
+      },
+      {
+        id: 'rumus-cepat-pilih-paket',
+        heading: 'Rumus Ringkas Menentukan Tier Paket yang Tepat',
+        paragraphs: [
+          'Setelah menjumlahkan konsumsi serentak ditambah margin overhead 20% (rumah satu lantai) atau 35% (rumah dua lantai berdinding bata/hebel), cocokkan hasilnya dengan kategori layanan yang tersedia di [[daftar paket internet OxygenWiFi.id|/paket]]:',
+        ],
+        bulletPoints: [
+          'Hasil hitungan ≤ 55 Mbps: paket pembuka Stream 75 Mbps (mulai Rp 185.000/bln untuk perumahan) sudah sangat ideal dan menyisakan cadangan untuk tamu atau update ponsel.',
+          'Hasil hitungan 56 – 85 Mbps: Stream 100 Mbps (Rp 199.000/bln) menawarkan rasio harga paling seimbang untuk WFH harian, kelas daring, dan streaming 4K tanpa antre.',
+          'Hasil hitungan 86 – 160 Mbps: pertimbangkan Stream 200 Mbps (Rp 242.000/bln) agar unduhan besar maupun dua TV 4K serentak tidak mengusik rapat kerja.',
+          'Hasil hitungan di atas 160 Mbps: opsi 300–400 Mbps cocok untuk keluarga besar, studio kreatif rumahan, atau pengguna NAS/server lokal.',
+        ],
+        subsections: [
+          {
+            heading: 'Uji Simulasi Sebelum Mendaftar',
+            paragraphs: [
+              'Daripada menghitung manual di kertas, buka halaman [[Kalkulator WiFi interaktif|/kalkulator-wifi]] dan geser jumlah smartphone, laptop WFH, Smart TV 4K, CCTV, serta konsol game di rumah Anda. Hasilnya langsung menampilkan perbandingan paket rumah tapak maupun apartemen prabayar beserta simulasi waktu unduh berkas besar. Setelah cocok, bandingkan rincian fiturnya di halaman [[Paket & Harga resmi|/paket]] atau tanyakan slot jaringan langsung lewat tombol Live Chat di bawah.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah bermain game online membutuhkan kecepatan internet di atas 200 Mbps?',
+        answer:
+          'Saat pertandingan berlangsung, sebagian besar game online hanya memakai 3–6 Mbps saja. Faktor yang jauh lebih menentukan kenyamanan bermain adalah ping rendah, jitter stabil, dan koneksi tanpa packet loss (disarankan memakai kabel LAN atau pita 5 GHz). Kecepatan tinggi seperti 100–200 Mbps lebih terasa manfaatnya ketika mengunduh update/patch game berukuran puluhan GB.',
+      },
+      {
+        question: 'Mengapa perhitungan kecepatan rumah 2 lantai perlu margin cadangan lebih besar?',
+        answer:
+          'Dak beton bertulang dan dinding bata atau hebel meredam kuat sinyal WiFi, terutama di pita 5 GHz. Margin cadangan sekitar +35%—dikombinasikan dengan penempatan router dekat tangga atau tambahan Access Point kabel LAN—membantu menjaga performa perangkat di lantai atas tetap lancar.',
+      },
+      {
+        question: 'Berapa kecepatan upload minimum agar rapat Zoom atau Google Meet tidak putus-putus?',
+        answer:
+          'Untuk satu laptop rapat video HD sambil berbagi layar, siapkan minimal 4–6 Mbps upload murni. Bila ada dua orang rapat bersamaan ditambah CCTV online, koneksi fiber dengan upload simetris 1:1 jauh lebih aman dibanding jalur berasio upload kecil.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Coba Kalkulator Kecepatan WiFi Sekarang',
+        description: 'Simulasikan jumlah perangkat & lantai rumah Anda secara real-time.',
+      },
+      {
+        href: '/paket',
+        label: 'Bandingkan Semua Paket & Harga OxygenWiFi.id',
+        description: 'Lihat katalog lengkap Perumahan Stream 75–400 Mbps & Apartemen Prabayar.',
+      },
+    ],
+  },
+  {
+    id: 'hn-006',
+    slug: 'tips-memilih-provider-wifi-rumah-anti-lemot',
+    title: '5 Hal Wajib Dicek Sebelum Berlangganan Provider Internet Fiber di Rumah',
+    category: 'Panduan Provider',
+    publishedDate: '2026-12-07',
+    updatedDate: '2026-12-07',
+    readTime: '7 menit baca',
+    excerpt:
+      'Harga promo murah di brosur belum tentu nyaman dipakai sepanjang tahun. Simak lima checklist teknis dan finansial sebelum memilih ISP rumah: full fiber optic, rasio upload simetris 1:1, bebas FUP, transparansi biaya, dan cek ODP.',
+    targetKeyword: 'tips memilih provider wifi rumah',
+    secondaryKeywords: [
+      'cara memilih isp rumah terbaik',
+      'internet fiber simetris 1 banding 1',
+      'cek odp sebelum pasang wifi',
+    ],
+    metaTitle:
+      '5 Hal Wajib Dicek Sebelum Berlangganan Provider Internet Fiber di Rumah | OxygenWiFi.id',
+    metaDescription:
+      'Checklist lengkap memilih provider WiFi rumah anti lemot: full fiber FTTH, upload-download simetris 1:1, tanpa FUP, biaya flat transparan, dan pengecekan slot ODP.',
+    author: 'Tim Editorial OxygenWiFi.id',
+    coverImage: '/images/banners/banner-oxygen-circle.webp',
+    coverWidth: 1280,
+    coverHeight: 714,
+    coverAlt: 'Checklist memilih penyedia layanan internet fiber optik rumah yang stabil dan transparan',
+    isFeatured: false,
+    tawkContextLabel: 'Hot News: Konsultasi Pilih Paket Fiber Rumah',
+    contentSections: [
+      {
+        id: 'jangan-hanya-tergiur-angka-brosur',
+        heading: 'Mengapa Angka "Up To" di Spanduk Saja Tidak Cukup Jadi Patokan?',
+        paragraphs: [
+          'Memilih penyedia internet rumah sering kali terasa seperti membeli kucing dalam karung apabila kita hanya membandingkan besar angka Mbps dan tulisan promo di baliho. Dua layanan yang sama-sama memasang label 100 Mbps bisa memberikan pengalaman harian yang jauh berbeda: satu terasa mulus untuk unggah materi kerja hingga akhir bulan, sedangkan yang lain tiba-tiba tersendat setiap malam minggu atau tagihannya melonjak tajam pada bulan keempat.',
+          'Agar tidak repot bongkar-pasang kabel maupun terkena denda pemutusan dini, lakukan audit singkat terhadap lima aspek mendasar berikut sebelum menekan tombol daftar pada penyedia layanan mana pun.',
+        ],
+      },
+      {
+        id: '1-teknologi-full-fiber-optic',
+        heading: '1. Pastikan Infrastruktur Benar-Benar Full Fiber Optic (FTTH)',
+        paragraphs: [
+          'Istilah "jaringan fiber" kadang dipakai secara longgar oleh sebagian operator yang masih menyambungkan kabel tembaga (coaxial/DSL) pada segmen terakhir dari tiang jalan menuju rumah pelanggan. Model hibrida tersebut rentan mengalami gangguan interferensi listrik, oksidasi konektor saat musim hujan, serta keterbatasan lebar pita unggah.',
+          'Pada arsitektur Fiber to the Home (FTTH) murni, serat kaca optik ditarik langsung dari pusat jaringan hingga masuk ke perangkat Optical Network Terminal (ONT) di dalam ruang rumah Anda. Karena data dikirim memakai pulsa cahaya, sinyal jauh lebih tahan terhadap cuaca lembap, sambaran induksi elektromagnetik, dan jarak tarik kabel yang lebih panjang tanpa degradasi kecepatan berarti.',
+        ],
+      },
+      {
+        id: '2-rasio-simetris-1-banding-1',
+        heading: '2. Cek Rasio Kecepatan Upload dan Download (Simetris 1:1)',
+        paragraphs: [
+          'Pola pemakaian internet tahun 2026 tidak lagi satu arah seperti sepuluh tahun lalu saat orang hanya membaca artikel atau menonton video resolusi rendah. Hari ini, hampir setiap penghuni rumah aktif mengirim data keluar: menyalakan kamera rapat online, mencadangkan ribuan foto ke cloud, mengirim file desain/video ke klien, live streaming jualan, sampai memantau CCTV jarak jauh.',
+          'Banyak paket rumahan konvensional memakai rasio asimetris (misalnya 1:5 atau 1:10)—artinya paket 100 Mbps hanya memberi kecepatan upload 10–20 Mbps. Bandingkan dengan jaringan simetris 1:1 di mana jalur unggah dan unduh sama-sama lega. Anda bahkan bisa melihat selisih durasi kirim file 1–60 GB secara nyata di simulator unggah pada halaman [[Kalkulator WiFi|/kalkulator-wifi]].',
+        ],
+        table: {
+          caption: 'Ilustrasi perbedaan durasi unggah berkas 10 GB pada paket 100 Mbps',
+          headers: ['Tipe Rasio Jaringan', 'Speed Download', 'Speed Upload', 'Estimasi Upload 10 GB'],
+          rows: [
+            ['Asimetris 1:10', '100 Mbps', '10 Mbps', '± 2 jam 13 menit'],
+            ['Asimetris 1:5', '100 Mbps', '20 Mbps', '± 1 jam 7 menit'],
+            ['Simetris 1:1 (Fiber Penuh)', '100 Mbps', '100 Mbps', '± 13 menit'],
+          ],
+        },
+      },
+      {
+        id: '3-bebas-batasan-fup',
+        heading: '3. Verifikasi Kebijakan Kuota: True Unlimited Tanpa FUP',
+        paragraphs: [
+          'Selalu tanyakan secara tertulis kepada sales: "Apakah paket ini memakai Fair Usage Policy (FUP)?" Jika ya, minta kejelasan pada angka berapa gigabita kecepatan mulai dipangkas dan turun menjadi berapa persen. Rumah tangga dengan satu Smart TV 4K dan dua laptop kerja rata-rata menghabiskan lebih dari 1 TB per bulan—angka yang sangat mudah menyentuh ambang batas FUP tingkat pertama.',
+          'Memilih layanan tanpa FUP seperti katalog resmi di halaman [[Paket Internet OxygenWiFi.id|/paket]] melindungi Anda dari keharusan membeli add-on "booster kecepatan" setiap menjelang akhir bulan.',
+        ],
+      },
+      {
+        id: '4-transparansi-biaya-bulanan-flat',
+        heading: '4. Periksa Kejelasan Biaya Bulanan Flat Tanpa Biaya Tersembunyi',
+        paragraphs: [
+          'Promo "diskon 50% untuk 3 bulan pertama" terlihat menggoda, tetapi hitung selalu total biaya selama 12 bulan penuh. Tanyakan komponen berikut sebelum menyetujui pendaftaran:',
+        ],
+        bulletPoints: [
+          'Apakah tarif yang ditawarkan bersifat flat/tetap atau otomatis naik ke harga normal setelah beberapa bulan?',
+          'Apakah biaya sewa modem ONT sudah termasuk di dalam tarif bulanan atau ditagihkan terpisah Rp 20–50 ribu/bulan?',
+          'Apakah harga brosur sudah termasuk pajak PPN 11% atau belum?',
+          'Berapa biaya instalasi awal dan apakah ada promo gratis pasang yang berlaku di lokasi Anda?',
+          'Bagaimana skema pengembalian dana apabila pembayaran sudah dilakukan namun instalasi batal karena kendala teknis lapangan?',
+        ],
+        callout: {
+          label: 'Contoh Transparansi Paket',
+          text: 'Di OxygenWiFi.id, segmen apartemen & close area prabayar (mulai Rp 297.000/bln) memaparkan tarif bersih all-in mencakup gratis instalasi (normal Rp 400.000), sewa ONT, dan PPN 11%—sementara segmen perumahan Stream (mulai Rp 185.000/bln) dilengkapi jaminan pengembalian dana 100% tanpa potongan bila instalasi tak dapat dilakukan (maks. 14 hari kerja).',
+          tone: 'sky',
+        },
+      },
+      {
+        id: '5-cek-jalur-odp-aktual',
+        heading: '5. Cek Ketersediaan Jalur & Slot ODP di Lingkungan Rumah',
+        paragraphs: [
+          'Optical Distribution Point (ODP) adalah kotak pembagi serat optik yang terpasang di tiang jalan atau shaft gedung apartemen. Meski tetangga satu kompleks sudah berlangganan ISP yang sama, tetap ada kemungkinan seluruh slot port pada ODP terdekat sedang terisi penuh atau jarak tarik kabel melebihi batas aman standar.',
+          'Mintalah tim sales mengecek alamat lengkap Anda (nama jalan, blok/nomor, RT/RW, atau nama tower apartemen) beserta patokan sekitar secara real-time melalui Live Chat resmi. Setelah alamat terkonfirmasi tercover, tentukan ukuran kecepatan paling pas menggunakan [[alat Kalkulator WiFi|/kalkulator-wifi]] lalu pilih paket yang sesuai di halaman [[katalog paket & harga|/paket]].',
+        ],
+        subsections: [
+          {
+            heading: 'Bonus Cek: Kualitas Layanan Pasca-Pemasangan',
+            paragraphs: [
+              'Tanyakan pula kanal dukungan resmi saat terjadi gangguan (misalnya lampu LOS modem berkedip merah akibat kabel tersenggol dahan pohon) serta apakah pembayaran tagihan menggunakan kanal terverifikasi seperti Virtual Account Bank, QRIS, e-wallet, atau gerai ritel atas nama perusahaan resmi—bukan rekening pribadi.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apa tanda sederhana bahwa instalasi di rumah benar-benar memakai kabel full fiber (FTTH)?',
+        answer:
+          'Pada FTTH murni, kabel drop optik tipis berwarna hitam masuk hingga ke kotak roset (OTP) di dinding, lalu disambungkan memakai kabel patchcord tipis (biasanya berwarna kuning dengan konektor biru/hijau SC) langsung ke perangkat modem ONT.',
+      },
+      {
+        question: 'Apakah semua rumah dalam satu kelurahan otomatis mendapat slot ODP?',
+        answer:
+          'Belum tentu. Cakupan fiber sangat spesifik hingga level ruas jalan, gang, atau blok kompleks karena bergantung pada keberadaan kotak ODP dan ketersediaan port kosong di radius tarik kabel standar. Oleh karena itu, verifikasi alamat lewat Live Chat sangat disarankan sebelum mendaftar.',
+      },
+      {
+        question: 'Mana lebih baik: paket promo murah 3 bulan lalu naik, atau tarif flat yang stabil?',
+        answer:
+          'Untuk pemakaian jangka panjang (1 tahun ke atas), tarif flat yang jelas umumnya lebih hemat dan memudahkan perencanaan anggaran rumah tangga dibanding promo jangka pendek yang melonjak tajam di bulan ke-4.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/paket',
+        label: 'Lihat Semua Paket Flat Tanpa FUP OxygenWiFi.id',
+        description: 'Bandingkan Stream Perumahan (mulai Rp 185rb) & Apartemen Prabayar (mulai Rp 297rb).',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Uji Simulator Upload Simetris 1:1 di Kalkulator WiFi',
+        description: 'Bandingkan waktu kirim file 1–60 GB & hitung kebutuhan Mbps rumah Anda.',
+      },
+    ],
+  },
+  {
+    id: 'hn-007',
+    slug: 'wifi-fiber-vs-tethering-kuota-seluler',
+    title: 'WiFi Fiber Optik vs Tethering Kuota Seluler: Mana Lebih Stabil dan Hemat untuk Pemakaian Harian?',
+    category: 'Penggunaan Internet',
+    publishedDate: '2026-12-07',
+    updatedDate: '2026-12-07',
+    readTime: '6 menit baca',
+    excerpt:
+      'Masih mengandalkan hotspot HP atau isi ulang kuota bulanan untuk sekeluarga? Bandingkan total pengeluaran 3–4 orang vs WiFi fiber mulai Rp 185.000/bulan, kestabilan saat hujan dan jam sibuk, serta dampaknya pada baterai ponsel.',
+    targetKeyword: 'wifi rumah vs kuota seluler',
+    secondaryKeywords: [
+      'hemat wifi rumah atau kuota hp',
+      'bahaya tethering hotspot hp terus menerus',
+      'perbandingan fiber optik dan 4g 5g',
+    ],
+    metaTitle:
+      'WiFi Fiber Optik vs Tethering Kuota Seluler: Mana Lebih Hemat & Stabil? | OxygenWiFi.id',
+    metaDescription:
+      'Perbandingan biaya bulanan kuota seluler keluarga (3–4 orang) vs WiFi fiber rumah mulai Rp 185.000/bulan, stabilitas saat cuaca buruk, dan efisiensi perangkat kerja.',
+    author: 'Tim Editorial OxygenWiFi.id',
+    coverImage: '/images/oxygen/news-2.webp',
+    coverWidth: 720,
+    coverHeight: 402,
+    coverAlt: 'Perbandingan biaya dan stabilitas WiFi fiber optik rumah dibanding tethering kuota seluler',
+    isFeatured: false,
+    tawkContextLabel: 'Hot News: Beralih dari Kuota Seluler ke WiFi Fiber',
+    contentSections: [
+      {
+        id: 'kebiasaan-hotspot-yang-terasa-murah',
+        heading: 'Mengapa Tethering HP Terlihat Murah di Awal, Tapi Boros Saat Dihitung Setahun?',
+        paragraphs: [
+          'Bagi seseorang yang baru pindah rumah atau baru mulai bekerja dari rumah, menyalakan fitur Personal Hotspot dari ponsel memang terasa paling praktis—tanpa perlu penjadwalan teknisi dan cukup isi ulang kuota lewat aplikasi. Namun persepsi hemat tersebut biasanya hanya bertahan ketika penggunanya sendirian dengan aktivitas ringan.',
+          'Begitu di dalam rumah tinggal tiga sampai empat anggota keluarga, pengeluaran kuota yang terpecah di masing-masing nomor HP sering tidak terasa besar karena dibeli terpisah di tanggal berbeda. Padahal jika seluruh struk top-up dikumpulkan dalam satu bulan, angkanya kerap melampaui biaya langganan satu jalur fiber optik tanpa batas.',
+        ],
+      },
+      {
+        id: 'perbandingan-biaya-bulanan-keluarga',
+        heading: 'Simulasi Pengeluaran Bulanan: Kuota Seluler 3–4 Orang vs WiFi Fiber Mulai Rp 185 Ribu',
+        paragraphs: [
+          'Mari buat hitungan konservatif untuk keluarga berisi empat orang (dua orang dewasa aktif bekerja/media sosial dan dua anak sekolah/kuliah) dengan skenario tanpa WiFi rumah dibandingkan memasang paket Stream 75 Mbps mulai Rp 185.000/bulan ditambah kuota mobilitas ringan di luar rumah:',
+        ],
+        table: {
+          caption: 'Estimasi komparasi belanja internet rumah tangga 4 orang (per bulan & per tahun)',
+          headers: ['Skenario Pemakaian', 'Rincian Belanja / Bulan', 'Total / Bulan', 'Total / 12 Bulan'],
+          rows: [
+            [
+              'Full Kuota Seluler (3 Orang)',
+              '3 × paket data besar ~Rp 115.000 (sering top-up ekstra)',
+              '± Rp 345.000',
+              '± Rp 4.140.000',
+            ],
+            [
+              'Full Kuota Seluler (4 Orang)',
+              '4 × paket data besar ~Rp 115.000 (belum termasuk TV/CCTV)',
+              '± Rp 460.000',
+              '± Rp 5.520.000',
+            ],
+            [
+              'WiFi Fiber 75 Mbps + Kuota Jalan (3 Orang)',
+              'Stream 75 Rp 185.000* + 3 × paket hemat ~Rp 30.000',
+              '± Rp 275.000*',
+              '± Rp 3.300.000*',
+            ],
+            [
+              'WiFi Fiber 75 Mbps + Kuota Jalan (4 Orang)',
+              'Stream 75 Rp 185.000* + 4 × paket hemat ~Rp 30.000',
+              '± Rp 305.000*',
+              '± Rp 3.660.000*',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Potensi Penghematan Nyata',
+          text: 'Dengan memindahkan beban streaming, rapat daring, update aplikasi, dan backup foto ke WiFi fiber di rumah, keluarga 4 orang berpotensi menghemat sekitar Rp 150.000+ per bulan (hampir Rp 1,8 juta/tahun)—sekaligus bebas kuota FUP. (*Tarif pokok paket Stream perumahan sebelum PPN 11% bila berlaku; cek daftar lengkap di halaman Paket & Harga.)',
+          tone: 'emerald',
+        },
+      },
+      {
+        id: 'stabilitas-cuaca-dan-jam-sibuk',
+        heading: 'Stabilitas Sinyal Saat Hujan Deras, Jam Sibuk, dan di Dalam Ruangan Beton',
+        paragraphs: [
+          'Koneksi seluler 4G/5G bekerja menggunakan gelombang radio terbuka dari menara pemancar (BTS) yang dipakai bersama oleh ratusan hingga ribuan pengguna di satu kawasan. Ketika hujan lebat turun, listrik di sekitar BTS padam, atau warga serentak mengakses streaming pada pukul 20.00 WIB, kapasitas menara terbagi drastis dan kecepatan ponsel langsung terjun bebas.',
+          'Selain itu, rumah berdinding beton tebal, kamar bagian belakang, maupun unit apartemen di lantai tinggi sering mengalami fenomena dead zone seluler. Jalur WiFi fiber optik mengantar sinyal melalui kabel serat kaca tertutup langsung ke modem ONT di dalam ruangan, sehingga jauh lebih kebal terhadap hujan, angin, maupun kepadatan menara seluler di luar gedung.',
+        ],
+        table: {
+          caption: 'Ringkasan teknis WiFi Fiber Optik vs Hotspot Tethering Seluler',
+          headers: ['Faktor Pembanding', 'WiFi Fiber Optik (FTTH)', 'Tethering Kuota Seluler'],
+          rows: [
+            ['Media Transmisi', 'Kabel serat optik tertutup (cahaya)', 'Gelombang radio terbuka ke BTS'],
+            ['Pengaruh Hujan & Tembok Luar', 'Hampir tidak terpengaruh', 'Sinyal mudah melemah (drop bar)'],
+            ['Stabilitas Jam Sibuk Malam', 'Konsisten sesuai profil paket', 'Fluktuatif akibat berbagi sel BTS'],
+            ['Batas Volume Data', 'True Unlimited tanpa FUP', 'Terbatas kuota GB / pembagian jam'],
+            ['Smart TV 4K & CCTV 24 Jam', 'Tetap online meski pemilik pergi', 'Mati begitu ponsel dibawa keluar rumah'],
+          ],
+        },
+      },
+      {
+        id: 'efisiensi-perangkat-kerja-dan-baterai',
+        heading: 'Dampak Tersembunyi Tethering pada Perangkat Kerja & Kesehatan Baterai HP',
+        paragraphs: [
+          'Biaya paling sering dilupakan dari kebiasaan memakai hotspot ponsel 6–8 jam sehari adalah percepatan keausan perangkat keras. Saat tethering menyala, chip modem seluler sekaligus chip WiFi ponsel bekerja keras memancarkan daya terus-menerus—membuat suhu bodi cepat panas.',
+        ],
+        bulletPoints: [
+          'Penurunan Battery Health lebih cepat: panas berlebih ditambah siklus isi daya berulang memperpendek umur baterai lithium-ion, sehingga biaya ganti baterai ponsel berpotensi muncul lebih cepat dari jadwal.',
+          'Rapat kerja terputus saat ada panggilan masuk: di sejumlah jaringan atau perangkat, telepon masuk mendadak dapat memindahkan jalur data sejenak dan memutus sesi Zoom/Google Meet maupun unggahan file penting di laptop.',
+          'Batas perangkat tersambung & fitur jaringan lokal: hotspot HP umumnya membatasi 5–8 perangkat, tanpa port kabel LAN Gigabit untuk PC kerja, printer jaringan, atau konsol game.',
+          'Rumah kehilangan akses saat HP dibawa keluar: kamera CCTV pengawas, smart lock, lampu pintar, dan tablet anak otomatis terputus begitu ponsel utama pergi ke kantor.',
+        ],
+        subsections: [
+          {
+            heading: 'Kapan Tethering Masih Masuk Akal? Kapan Wajib Pindah ke Fiber?',
+            paragraphs: [
+              'Tethering tetap sangat berguna sebagai koneksi cadangan (backup) saat Anda bekerja di luar kota, di kafe, atau saat bepergian. Namun untuk kebutuhan harian di rumah tapak maupun apartemen—apalagi bila ada lebih dari satu perangkat aktif—memasang WiFi fiber tetap jauh lebih rasional, stabil, dan ramah di kantong.',
+              'Ingin tahu berapa Mbps yang pas sebelum beralih? Coba simulasi gratis di [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]] lalu bandingkan pilihan paket perumahan (mulai Rp 185.000/bln) dan apartemen prabayar tanpa kontrak (mulai Rp 297.000/bln) pada halaman [[Paket & Harga OxygenWiFi.id|/paket]].',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Jika saya tinggal sendiri dan rutin WFH 5 hari seminggu, apakah tetap layak pasang WiFi fiber?',
+        answer:
+          'Layak, terutama dari sisi kestabilan rapat daring, kecepatan upload file kerja, dan menjaga kesehatan baterai ponsel agar tidak terus-menerus dipakai sebagai hotspot panas. Anda bisa memilih paket pembuka Stream 75 Mbps (Rp 185.000/bln untuk rumah) atau paket Apartemen Prabayar bulanan tanpa kontrak jika tinggal di apartemen.',
+      },
+      {
+        question: 'Setelah pasang WiFi di rumah, apakah saya tetap perlu membeli paket data seluler?',
+        answer:
+          'Ya, tetapi cukup paket kecil/hemat (sekitar Rp 25–35 ribu/bulan) untuk navigasi peta, pesan singkat, dan transaksi QRIS saat bepergian di luar rumah—tidak perlu lagi membeli kuota jumbo ratusan ribu setiap bulan.',
+      },
+      {
+        question: 'Apakah kecepatan hotspot 5G bisa menandingi WiFi fiber optik untuk pemakaian rumah?',
+        answer:
+          'Meskipun puncak unduhan 5G di ruang terbuka bisa cepat, jangkauan menaranya masih terbatas, sinyalnya mudah terhalang tembok rumah, konsumsi kuotanya sangat boros pada kecepatan tinggi, dan tetap membuat baterai HP cepat panas jika dipakai menampung banyak perangkat seharian.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/paket',
+        label: 'Lihat Pilihan Paket WiFi Fiber Mulai Rp 185rb/Bln',
+        description: 'Bandingkan paket Perumahan Stream & Apartemen Prabayar tanpa FUP.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Hitung Kebutuhan Bandwidth Keluarga Anda',
+        description: 'Cek rekomendasi Mbps paling hemat sesuai jumlah HP, laptop & TV di rumah.',
       },
     ],
   },

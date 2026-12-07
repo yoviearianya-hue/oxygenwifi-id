@@ -2,7 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { ArrowUp, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
+import { trackEvent } from '@/lib/analytics';
+import { WhatsAppLogo } from './BrandLogos';
 
 export function FloatingWidgets() {
   const [showToTop, setShowToTop] = useState(false);
@@ -35,6 +38,33 @@ export function FloatingWidgets() {
           <span className="text-[9px] font-bold tracking-wide uppercase">To Top</span>
         </button>
       </div>
+
+      {/* Direct WhatsApp Phone Backlink Pill */}
+      <a
+        href={SITE_CONFIG.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          trackEvent('click_whatsapp', {
+            source: 'floating_whatsapp_pill',
+            channel: 'whatsapp',
+          })
+        }
+        aria-label={`Chat WhatsApp ${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})`}
+        className="pointer-events-auto group flex items-center gap-2.5 rounded-full bg-[#12783C] hover:bg-[#0E6030] pl-2 pr-4 py-1.5 text-left text-white shadow-xl shadow-emerald-950/30 ring-1 ring-emerald-300/45 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+      >
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-xs group-hover:scale-105 transition-transform">
+          <WhatsAppLogo className="h-5 w-5" />
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-[11px] font-extrabold tracking-tight text-white whitespace-nowrap">
+            {SITE_CONFIG.contactPhoneDisplay}
+          </span>
+          <span className="text-[9.5px] font-semibold text-emerald-100 whitespace-nowrap">
+            WhatsApp • {SITE_CONFIG.contactPersonName}
+          </span>
+        </span>
+      </a>
 
       {/* Custom Floating Live Chat Pill Button (Tawk.to — OxygenWiFi.id Theme) */}
       <button
