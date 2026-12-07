@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { ArrowRight, BookOpen, Calculator } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
@@ -74,9 +75,37 @@ export default async function PaketOverviewPage({
         </div>
       </PageHeroBanner>
 
-      <div className="oxy-container mt-10">
+      <div className="oxy-container mt-10 space-y-8">
+        {/* Helper Banner -> /kalkulator-wifi */}
+        <section
+          aria-label="Panduan memilih kecepatan WiFi"
+          className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#0F172A] p-5 sm:p-7 text-white shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#C23B00] text-white shadow-md">
+              <Calculator className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                Bingung menentukan Mbps? Hitung di Kalkulator WiFi
+              </h2>
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Masukkan jumlah HP, laptop WFH, Smart TV 4K, CCTV, dan kondisi 1 atau 2 lantai
+                untuk mendapat rekomendasi kecepatan yang akurat.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/kalkulator-wifi"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#A63200] transition-colors"
+          >
+            <span>Buka Kalkulator WiFi</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </section>
+
         {/* Segment Filter Switch */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Link
               href="/paket"
@@ -119,6 +148,73 @@ export default async function PaketOverviewPage({
             <PackageCard key={pkg.id} pkg={pkg} />
           ))}
         </div>
+
+        {/* Contextual Hot News Guides for Stream 75 & Apartemen */}
+        <section
+          aria-labelledby="paket-guides-heading"
+          className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2
+              id="paket-guides-heading"
+              className="text-lg font-extrabold text-[#1A1D20] flex items-center gap-2"
+            >
+              <BookOpen className="h-5 w-5 text-[#C23B00]" aria-hidden="true" />
+              <span>Panduan &amp; Ulasan Paket Sebelum Berlangganan</span>
+            </h2>
+            <Link
+              href="/hot-news"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00] hover:underline"
+            >
+              <span>Semua Artikel Hot News</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Link
+              href="/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026"
+              className="group rounded-2xl bg-orange-50/60 border border-orange-200/80 p-4 hover:border-[#C23B00] transition-colors flex items-start justify-between gap-3"
+            >
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C23B00]">
+                  Ulasan Stream 75 Mbps
+                </span>
+                <div className="mt-1 text-sm font-extrabold text-[#1A1D20] group-hover:text-[#C23B00]">
+                  Rincian Promo WiFi 75 Mbps Rp 185 Ribu/Bulan &amp; Gratis Instalasi
+                </div>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Pelajari rincian biaya bulanan, kebijakan tanpa FUP, dan perbandingan hemat
+                  Stream 75 hingga 400 Mbps untuk perumahan.
+                </p>
+              </div>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 text-[#C23B00] mt-1"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href="/hot-news/solusi-wifi-apartemen-prabayar-tanpa-kontrak"
+              className="group rounded-2xl bg-sky-50/60 border border-sky-200/80 p-4 hover:border-sky-600 transition-colors flex items-start justify-between gap-3"
+            >
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">
+                  Ulasan Paket Apartemen
+                </span>
+                <div className="mt-1 text-sm font-extrabold text-[#1A1D20] group-hover:text-sky-700">
+                  Solusi WiFi Apartemen Prabayar Tanpa Kontrak Mulai Rp 297 Ribu
+                </div>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Simak fleksibilitas sistem prabayar all-in (instalasi, sewa ONT &amp; PPN 11%)
+                  untuk penyewa jangka pendek maupun opsi Yearly hemat 2 bulan.
+                </p>
+              </div>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 text-sky-700 mt-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

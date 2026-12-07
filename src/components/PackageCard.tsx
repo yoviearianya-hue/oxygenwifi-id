@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Cpu, MessageCircle, Zap } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2, Cpu, MessageCircle, Zap } from 'lucide-react';
 import type { PackageItem } from '@/types/cms';
 import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
 import { TawkChatButton } from './TawkChatButton';
@@ -89,7 +90,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         </ul>
       </div>
 
-      <div className="mt-7 pt-4 border-t border-slate-100">
+      <div className="mt-7 pt-4 border-t border-slate-100 space-y-2.5">
         <TawkChatButton
           trackingSource="package_card_select"
           trackingParams={{ package_id: pkg.id }}
@@ -99,6 +100,24 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Pilih Paket (Live Chat)</span>
         </TawkChatButton>
+        {pkg.category === 'stream' && pkg.speed_mbps === 75 && (
+          <Link
+            href="/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-orange-50/90 border border-orange-200/80 px-3 py-2 text-[11px] font-bold text-[#C23B00] hover:bg-orange-100/80 transition-colors text-center"
+          >
+            <span>Baca ulasan promo Stream 75 Mbps Rp 185rb</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </Link>
+        )}
+        {pkg.category === 'apartment_mall' && (
+          <Link
+            href="/hot-news/solusi-wifi-apartemen-prabayar-tanpa-kontrak"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-sky-50/90 border border-sky-200/80 px-3 py-2 text-[11px] font-bold text-sky-800 hover:bg-sky-100/80 transition-colors text-center"
+          >
+            <span>Panduan WiFi apartemen prabayar tanpa kontrak</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </article>
   );

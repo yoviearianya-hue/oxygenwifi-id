@@ -116,7 +116,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: 'Mengapa Paket Stream 75 Mbps Rp 185.000/Bulan Banyak Dicari Akhir Tahun?',
         paragraphs: [
           'Memasuki Desember 2026, mayoritas rumah tangga di kota besar sudah memiliki lebih dari lima perangkat yang terhubung ke internet secara bersamaan: ponsel anggota keluarga, satu atau dua laptop kerja hybrid, Smart TV ruang keluarga, hingga kamera CCTV online. Di kisaran harga di bawah Rp 200 ribu, banyak layanan sebelumnya hanya menawarkan kecepatan 20–30 Mbps—yang terasa sempit begitu ada rapat video dan tayangan streaming berjalan berbarengan.',
-          'Lewat program Stream 75 Mbps mulai Rp 185.000 per bulan untuk segmen perumahan (rumah tapak / open area), Anda memperoleh tarif setara sekitar Rp 2.467 per Mbps per bulan. Angka ini memberi ruang napas jauh lebih lapang untuk pemakaian harian tanpa harus langsung membayar tarif Rp 300 ribuan sejak bulan pertama.',
+          'Lewat program Stream 75 Mbps mulai Rp 185.000 per bulan untuk segmen perumahan (rumah tapak / open area), Anda memperoleh tarif setara sekitar Rp 2.467 per Mbps per bulan. Angka ini memberi ruang napas jauh lebih lapang untuk pemakaian harian tanpa harus langsung membayar tarif Rp 300 ribuan sejak bulan pertama—lengkapnya dapat Anda lihat di [[katalog paket dan harga resmi OxygenWiFi.id|/paket]].',
         ],
         callout: {
           label: 'Ringkasan Cepat',
@@ -132,7 +132,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         ],
         bulletPoints: [
           'Tarif pokok Stream 75 Mbps: Rp 185.000/bulan (harga promo segmen perumahan / open area, belum termasuk PPN 11% bila berlaku pada skema billing perumahan—pastikan total nett di Live Chat sebelum konfirmasi order).',
-          'Kebijakan kuota: Unlimited tanpa FUP (Fair Usage Policy), sehingga kecepatan tidak dipangkas otomatis di minggu ketiga atau akhir bulan.',
+          'Kebijakan kuota: Unlimited tanpa FUP (Fair Usage Policy), sehingga kecepatan tidak dipangkas otomatis di minggu ketiga atau akhir bulan—simak [[penjelasan perbedaan internet true unlimited dan FUP|/hot-news/beda-internet-true-unlimited-dan-fup]] untuk melihat simulasi kuota bulanan keluarga.',
           'Promo instalasi: Gratis biaya pasang sesuai ketentuan promo aktif & ketersediaan titik ODP standar di alamat rumah Anda.',
           'Perangkat ONT WiFi: Modem fiber optik sudah disediakan selama berlangganan aktif, lengkap dengan pita WiFi dual-band (2,4 GHz dan 5 GHz).',
           'Jaminan pengembalian dana: Apabila registrasi & pembayaran sudah dilakukan namun instalasi tidak dapat dieksekusi karena kendala teknis lapangan, dana dikembalikan 100% tanpa potongan (estimasi proses maks. 14 hari kerja).',
@@ -167,7 +167,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Kapan 75 Mbps Sudah Pas, Kapan Perlu Naik Kelas?',
             paragraphs: [
-              'Pilih Stream 75 Mbps jika aktivitas puncak di rumah biasanya terdiri dari 1–2 rapat Zoom/Meet HD, 1 streaming TV Full HD/4K, beberapa ponsel browsing/media sosial, dan 1–2 kamera CCTV online. Namun bila sering terjadi unduhan update game berukuran puluhan GB bersamaan dengan dua panggilan video kerja, menambah Rp 14.000 untuk Stream 100 Mbps adalah peningkatan paling hemat di seluruh katalog.',
+              'Pilih Stream 75 Mbps jika aktivitas puncak di rumah biasanya terdiri dari 1–2 rapat Zoom/Meet HD, 1 streaming TV Full HD/4K, beberapa ponsel browsing/media sosial, dan 1–2 kamera CCTV online. Namun bila sering terjadi unduhan update game berukuran puluhan GB bersamaan dengan dua panggilan video kerja, menambah Rp 14.000 untuk Stream 100 Mbps adalah peningkatan paling hemat di seluruh katalog. Jika masih ragu menakar jumlah gawai, ikuti [[panduan menghitung kebutuhan kecepatan internet keluarga|/hot-news/hitung-kebutuhan-kecepatan-internet-keluarga]] sebelum memilih tier.',
             ],
           },
         ],
@@ -260,7 +260,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'cara-kerja-sistem-prabayar',
         heading: 'Bagaimana Cara Kerja Paket Apartemen Prabayar Oxygen.id?',
         paragraphs: [
-          'Berbeda dari tagihan pascabayar yang menumpuk otomatis saat lupa berhenti, skema prabayar bekerja transparan: Anda membayar di muka untuk masa aktif yang dibutuhkan—baik per bulan maupun sekaligus 1 tahun (Yearly) bagi penghuni jangka panjang yang ingin lebih hemat.',
+          'Berbeda dari tagihan pascabayar yang menumpuk otomatis saat lupa berhenti, skema prabayar bekerja transparan: Anda membayar di muka untuk masa aktif yang dibutuhkan—baik per bulan maupun sekaligus 1 tahun (Yearly) bagi penghuni jangka panjang yang ingin lebih hemat. Bagi penghuni rumah tapak yang mencari tarif perumahan, bandingkan pula dengan [[ulasan promo WiFi 75 Mbps Rp 185 ribu per bulan|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]].',
         ],
         bulletPoints: [
           'Tanpa ikatan kontrak 1 tahun pada opsi pembayaran bulanan (cocok untuk sewa jangka pendek atau masa transisi).',
@@ -278,7 +278,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'pilihan-harga-bulanan-vs-yearly',
         heading: 'Daftar Harga Bulanan vs Yearly (Hemat 2 Bulan)',
         paragraphs: [
-          'Bila masa sewa Anda fleksibel (di bawah 10 bulan), paket bulanan adalah pilihan paling aman. Sebaliknya, jika Anda pemilik unit atau menyewa minimal setahun penuh, paket Yearly memotong total biaya setara gratis 2 bulan dibanding bayar bulanan 12 kali.',
+          'Bila masa sewa Anda fleksibel (di bawah 10 bulan), paket bulanan adalah pilihan paling aman. Sebaliknya, jika Anda pemilik unit atau menyewa minimal setahun penuh, paket Yearly memotong total biaya setara gratis 2 bulan dibanding bayar bulanan 12 kali. Seluruh variasi kecepatan dan segmen hunian terangkum di [[daftar lengkap paket internet OxygenWiFi.id|/paket]].',
         ],
         table: {
           caption: 'Perbandingan paket resmi Internet Only Apartemen & Close Area (all-in PPN 11%, ONT, gratis instalasi)',
@@ -313,7 +313,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: '3. Pilih Kecepatan Sesuai Tipe Unit',
             paragraphs: [
-              'Untuk unit Studio atau 1BR dengan 1–2 penghuni, 75 Mbps sudah sangat responsif. Sementara untuk unit 2BR–3BR yang dihuni keluarga atau dua pekerja remote yang rutin mengunggah file besar, 100 Mbps atau 150 Mbps memberi kestabilan lebih optimal.',
+              'Untuk unit Studio atau 1BR dengan 1–2 penghuni, 75 Mbps sudah sangat responsif. Sementara untuk unit 2BR–3BR yang dihuni keluarga atau dua pekerja remote yang rutin mengunggah file besar, 100 Mbps atau 150 Mbps memberi kestabilan lebih optimal. Pastikan juga Anda meninjau [[lima hal wajib dicek sebelum memilih provider internet fiber|/hot-news/tips-memilih-provider-wifi-rumah-anti-lemot]] agar tidak keliru soal rasio upload dan kejelasan tarif.',
             ],
           },
         ],
@@ -398,7 +398,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'tabel-perbandingan-true-unlimited-vs-fup',
         heading: 'Perbandingan Langsung: True Unlimited vs Unlimited Ber-FUP',
         paragraphs: [
-          'Berikut perbedaan mendasar antara paket fiber optik true unlimited (tanpa FUP) seperti lini Stream OxygenWiFi.id dibandingkan paket yang memberlakukan kuota batas wajar bertingkat:',
+          'Berikut perbedaan mendasar antara paket fiber optik true unlimited (tanpa FUP) seperti lini Stream pada [[pilihan paket internet OxygenWiFi.id|/paket]] dibandingkan paket yang memberlakukan kuota batas wajar bertingkat:',
         ],
         table: {
           caption: 'Komparasi karakteristik paket True Unlimited vs paket dengan Fair Usage Policy (FUP)',
@@ -416,7 +416,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'berapa-banyak-kuota-rumah-tangga',
         heading: 'Seberapa Cepat Keluarga Modern Menghabiskan 1.000 GB (1 TB) Sebulan?',
         paragraphs: [
-          'Dulu, angka 1 TB terdengar sangat besar. Namun di tahun 2026—ketika resolusi video default Smart TV sudah 4K HDR, ukuran game konsol/PC rutin menembus 80–150 GB, dan foto/video ponsel otomatis di-backup ke cloud—batas 1 TB ternyata bisa terlewati tanpa disadari.',
+          'Dulu, angka 1 TB terdengar sangat besar. Namun di tahun 2026—ketika resolusi video default Smart TV sudah 4K HDR, ukuran game konsol/PC rutin menembus 80–150 GB, dan foto/video ponsel otomatis di-backup ke cloud—batas 1 TB ternyata bisa terlewati tanpa disadari. Itulah sebabnya dalam [[perbandingan WiFi fiber optik melawan tethering kuota seluler|/hot-news/wifi-fiber-vs-tethering-kuota-seluler]], pemakaian hotspot HP untuk satu keluarga cenderung jauh lebih cepat boros.',
         ],
         table: {
           caption: 'Simulasi konservatif pemakaian data rumah tangga 4 orang dalam 30 hari',
@@ -446,7 +446,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Keuntungan Tambahan Jaringan Fiber Tanpa FUP untuk WFH',
             paragraphs: [
-              'Pekerja jarak jauh, desainer grafis, editor video, maupun pemilik toko online yang rutin melakukan live streaming sangat bergantung pada kecepatan upload yang konsisten. Pada paket true unlimited berbasis FTTH, Anda tidak perlu lagi memantau meteran kuota setiap tanggal tua atau mematikan resolusi 4K Smart TV demi menjaga bandwidth kerja besok pagi.',
+              'Pekerja jarak jauh, desainer grafis, editor video, maupun pemilik toko online yang rutin melakukan live streaming sangat bergantung pada kecepatan upload yang konsisten. Pada paket true unlimited berbasis FTTH, Anda tidak perlu lagi memantau meteran kuota setiap tanggal tua atau mematikan resolusi 4K Smart TV demi menjaga bandwidth kerja besok pagi—mulai dari [[rincian promo Stream 75 Mbps Rp 185 ribu Desember 2026|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]].',
             ],
           },
         ],
@@ -519,7 +519,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: 'Mengapa Sinyal WiFi Cepat Hilang di Rumah 2 Lantai di Indonesia?',
         paragraphs: [
           'Mayoritas rumah bertingkat di Indonesia dibangun menggunakan dak beton bertulang besi, bata merah, atau bata ringan (hebel) yang dilapisi plester dan acian semen. Berbeda dari rumah berpartisi gypsum/kayu di luar negeri, kombinasi beton + besi tulangan bertindak seperti perisai yang menyerap dan memantulkan gelombang radio WiFi secara drastis.',
-          'Karena itu, menaikkan paket dari 75 Mbps ke 300 Mbps tidak akan otomatis menyembuhkan sinyal 1 bar di kamar lantai atas apabila hanya mengandalkan satu modem ONT yang diletakkan di sudut ruang tamu lantai 1.',
+          'Karena itu, menaikkan paket dari 75 Mbps ke 300 Mbps tidak akan otomatis menyembuhkan sinyal 1 bar di kamar lantai atas apabila hanya mengandalkan satu modem ONT yang diletakkan di sudut ruang tamu lantai 1. Sebelum meng-upgrade layanan, pahami dulu [[cara menghitung kebutuhan kecepatan internet keluarga|/hot-news/hitung-kebutuhan-kecepatan-internet-keluarga]] agar kapasitas jalur dan sebaran sinyal seimbang.',
         ],
       },
       {
@@ -578,7 +578,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Estimasi Saat Pemasangan Baru',
             paragraphs: [
-              'Bila Anda baru berencana memasang internet fiber di rumah 2 lantai, informasikan posisi ruang kerja & kamar utama saat teknisi datang. Memasang ONT di titik tengah dekat tangga sejak hari pertama jauh lebih rapi daripada harus memindahkan kabel fiber di kemudian hari.',
+              'Bila Anda baru berencana memasang internet fiber di rumah 2 lantai, informasikan posisi ruang kerja & kamar utama saat teknisi datang. Memasang ONT di titik tengah dekat tangga sejak hari pertama jauh lebih rapi daripada harus memindahkan kabel fiber di kemudian hari. Sebelum mendaftar, tinjau juga [[checklist memilih provider internet fiber anti lemot|/hot-news/tips-memilih-provider-wifi-rumah-anti-lemot]] dan simulasikan margin +35% untuk bangunan bertingkat lewat [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]].',
             ],
           },
         ],
@@ -711,9 +711,9 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           'Setelah menjumlahkan konsumsi serentak ditambah margin overhead 20% (rumah satu lantai) atau 35% (rumah dua lantai berdinding bata/hebel), cocokkan hasilnya dengan kategori layanan yang tersedia di [[daftar paket internet OxygenWiFi.id|/paket]]:',
         ],
         bulletPoints: [
-          'Hasil hitungan ≤ 55 Mbps: paket pembuka Stream 75 Mbps (mulai Rp 185.000/bln untuk perumahan) sudah sangat ideal dan menyisakan cadangan untuk tamu atau update ponsel.',
+          'Hasil hitungan ≤ 55 Mbps: paket pembuka Stream 75 Mbps (simak [[ulasan promo WiFi 75 Mbps Rp 185 ribu Desember 2026|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]]) sudah sangat ideal untuk perumahan dan menyisakan cadangan untuk tamu atau update ponsel.',
           'Hasil hitungan 56 – 85 Mbps: Stream 100 Mbps (Rp 199.000/bln) menawarkan rasio harga paling seimbang untuk WFH harian, kelas daring, dan streaming 4K tanpa antre.',
-          'Hasil hitungan 86 – 160 Mbps: pertimbangkan Stream 200 Mbps (Rp 242.000/bln) agar unduhan besar maupun dua TV 4K serentak tidak mengusik rapat kerja.',
+          'Hasil hitungan 86 – 160 Mbps: pertimbangkan Stream 200 Mbps (Rp 242.000/bln) agar unduhan besar maupun dua TV 4K serentak tidak mengusik rapat kerja—dan untuk rumah bertingkat, terapkan [[panduan optimasi sinyal WiFi rumah 2 lantai|/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai]] supaya kecepatan penuh tetap terasa di lantai atas.',
           'Hasil hitungan di atas 160 Mbps: opsi 300–400 Mbps cocok untuk keluarga besar, studio kreatif rumahan, atau pengguna NAS/server lokal.',
         ],
         subsections: [
@@ -822,7 +822,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: '3. Verifikasi Kebijakan Kuota: True Unlimited Tanpa FUP',
         paragraphs: [
           'Selalu tanyakan secara tertulis kepada sales: "Apakah paket ini memakai Fair Usage Policy (FUP)?" Jika ya, minta kejelasan pada angka berapa gigabita kecepatan mulai dipangkas dan turun menjadi berapa persen. Rumah tangga dengan satu Smart TV 4K dan dua laptop kerja rata-rata menghabiskan lebih dari 1 TB per bulan—angka yang sangat mudah menyentuh ambang batas FUP tingkat pertama.',
-          'Memilih layanan tanpa FUP seperti katalog resmi di halaman [[Paket Internet OxygenWiFi.id|/paket]] melindungi Anda dari keharusan membeli add-on "booster kecepatan" setiap menjelang akhir bulan.',
+          'Memilih layanan tanpa FUP seperti katalog resmi di halaman [[Paket Internet OxygenWiFi.id|/paket]] melindungi Anda dari keharusan membeli add-on "booster kecepatan" setiap menjelang akhir bulan. Pelajari simulasi lengkap pemakaian 1,3 TB per bulan pada [[ulasan perbedaan internet true unlimited vs FUP|/hot-news/beda-internet-true-unlimited-dan-fup]].',
         ],
       },
       {
@@ -849,7 +849,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: '5. Cek Ketersediaan Jalur & Slot ODP di Lingkungan Rumah',
         paragraphs: [
           'Optical Distribution Point (ODP) adalah kotak pembagi serat optik yang terpasang di tiang jalan atau shaft gedung apartemen. Meski tetangga satu kompleks sudah berlangganan ISP yang sama, tetap ada kemungkinan seluruh slot port pada ODP terdekat sedang terisi penuh atau jarak tarik kabel melebihi batas aman standar.',
-          'Mintalah tim sales mengecek alamat lengkap Anda (nama jalan, blok/nomor, RT/RW, atau nama tower apartemen) beserta patokan sekitar secara real-time melalui Live Chat resmi. Setelah alamat terkonfirmasi tercover, tentukan ukuran kecepatan paling pas menggunakan [[alat Kalkulator WiFi|/kalkulator-wifi]] lalu pilih paket yang sesuai di halaman [[katalog paket & harga|/paket]].',
+          'Mintalah tim sales mengecek alamat lengkap Anda (nama jalan, blok/nomor, RT/RW, atau nama tower apartemen) beserta patokan sekitar secara real-time melalui Live Chat resmi. Jika Anda tinggal di gedung apartemen dengan masa sewa fleksibel, cek juga [[solusi WiFi apartemen prabayar tanpa kontrak tahunan|/hot-news/solusi-wifi-apartemen-prabayar-tanpa-kontrak]]. Setelah alamat terkonfirmasi tercover, tentukan ukuran kecepatan paling pas menggunakan [[alat Kalkulator WiFi|/kalkulator-wifi]] lalu pilih paket yang sesuai di halaman [[katalog paket & harga|/paket]].',
         ],
         subsections: [
           {
@@ -931,7 +931,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'perbandingan-biaya-bulanan-keluarga',
         heading: 'Simulasi Pengeluaran Bulanan: Kuota Seluler 3–4 Orang vs WiFi Fiber Mulai Rp 185 Ribu',
         paragraphs: [
-          'Mari buat hitungan konservatif untuk keluarga berisi empat orang (dua orang dewasa aktif bekerja/media sosial dan dua anak sekolah/kuliah) dengan skenario tanpa WiFi rumah dibandingkan memasang paket Stream 75 Mbps mulai Rp 185.000/bulan ditambah kuota mobilitas ringan di luar rumah:',
+          'Mari buat hitungan konservatif untuk keluarga berisi empat orang (dua orang dewasa aktif bekerja/media sosial dan dua anak sekolah/kuliah) dengan skenario tanpa WiFi rumah dibandingkan memasang [[promo WiFi 75 Mbps Rp 185 ribu per bulan|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]] ditambah kuota mobilitas ringan di luar rumah:',
         ],
         table: {
           caption: 'Estimasi komparasi belanja internet rumah tangga 4 orang (per bulan & per tahun)',
@@ -974,7 +974,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: 'Stabilitas Sinyal Saat Hujan Deras, Jam Sibuk, dan di Dalam Ruangan Beton',
         paragraphs: [
           'Koneksi seluler 4G/5G bekerja menggunakan gelombang radio terbuka dari menara pemancar (BTS) yang dipakai bersama oleh ratusan hingga ribuan pengguna di satu kawasan. Ketika hujan lebat turun, listrik di sekitar BTS padam, atau warga serentak mengakses streaming pada pukul 20.00 WIB, kapasitas menara terbagi drastis dan kecepatan ponsel langsung terjun bebas.',
-          'Selain itu, rumah berdinding beton tebal, kamar bagian belakang, maupun unit apartemen di lantai tinggi sering mengalami fenomena dead zone seluler. Jalur WiFi fiber optik mengantar sinyal melalui kabel serat kaca tertutup langsung ke modem ONT di dalam ruangan, sehingga jauh lebih kebal terhadap hujan, angin, maupun kepadatan menara seluler di luar gedung.',
+          'Selain itu, rumah berdinding beton tebal, kamar bagian belakang, maupun unit apartemen di lantai tinggi sering mengalami fenomena dead zone seluler. Jalur WiFi fiber optik mengantar sinyal melalui kabel serat kaca tertutup langsung ke modem ONT di dalam ruangan, sehingga jauh lebih kebal terhadap hujan, angin, maupun kepadatan menara seluler di luar gedung—sekaligus bebas kuota batas wajar seperti dijelaskan dalam [[perbedaan internet true unlimited dan paket ber-FUP|/hot-news/beda-internet-true-unlimited-dan-fup]].',
         ],
         table: {
           caption: 'Ringkasan teknis WiFi Fiber Optik vs Hotspot Tethering Seluler',

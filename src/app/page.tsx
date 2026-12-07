@@ -70,7 +70,7 @@ export default async function HomePage() {
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
   const latestNews = cms.news.slice(0, 3);
   const allHotNews = getAllHotNews();
-  const hotNewsList = allHotNews.slice(0, 4);
+  const hotNewsList = allHotNews.slice(0, 3);
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const activePackages = cms.packages.filter((p) => p.status === 'active');
@@ -589,21 +589,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6B. Hot News Terbaru (Artikel Orisinal & Panduan WiFi) */}
+      {/* 6B. Hot News & Panduan Terbaru (3 Artikel Terbaru + Direct Hub Links) */}
       <section className="py-16 bg-white border-t border-slate-200/70">
         <div className="oxy-container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
                 <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-                Hot News Terbaru
+                Hot News &amp; Panduan
               </span>
               <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-[#1A1D20]">
-                Update Promo &amp; Panduan WiFi Pilihan
+                Hot News &amp; Panduan Terbaru
               </h2>
               <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                Ulasan praktis seputar promo Stream 75 Mbps, apartemen prabayar tanpa kontrak,
-                beda internet tanpa FUP, hingga tips router rumah 2 lantai.
+                Ulasan praktis seputar promo Stream 75 Mbps, perhitungan kebutuhan bandwidth
+                keluarga, checklist memilih provider fiber, hingga apartemen prabayar tanpa kontrak.
               </p>
             </div>
             <Link
@@ -615,7 +615,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {hotNewsList.map((hn) => (
               <article
                 key={hn.id}
@@ -650,7 +650,7 @@ export default async function HomePage() {
                         {hn.readTime}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-sm sm:text-[15px] font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#C23B00] transition-colors line-clamp-2">
+                    <h3 className="mt-2 text-base font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#C23B00] transition-colors line-clamp-2">
                       <Link href={`/hot-news/${hn.slug}`}>{hn.title}</Link>
                     </h3>
                     <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -665,13 +665,35 @@ export default async function HomePage() {
                       href={`/hot-news/${hn.slug}`}
                       className="inline-flex items-center gap-1 font-extrabold text-[#C23B00]"
                     >
-                      <span>Baca</span>
+                      <span>Baca Artikel</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F5F7FA] border border-slate-200 px-5 py-4">
+            <p className="text-xs sm:text-sm font-semibold text-slate-700">
+              Siap memilih kecepatan internet fiber yang pas untuk rumah atau apartemen Anda?
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/paket"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C23B00] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
+              >
+                <span>Lihat Daftar Paket &amp; Harga</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/kalkulator-wifi"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-extrabold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
+              >
+                <span>Hitung di Kalkulator WiFi</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

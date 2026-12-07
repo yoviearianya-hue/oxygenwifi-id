@@ -463,7 +463,9 @@ export default async function HotNewsDetailPage({
                           >
                             {sec.callout.label}
                           </div>
-                          <p className="text-xs sm:text-sm leading-relaxed">{sec.callout.text}</p>
+                          <p className="text-xs sm:text-sm leading-relaxed">
+                            {renderInlineLinks(sec.callout.text)}
+                          </p>
                         </div>
                       )}
 
@@ -774,7 +776,7 @@ export default async function HotNewsDetailPage({
                   id="related-hot-news-heading"
                   className="mt-2 text-2xl font-extrabold text-[#1A1D20]"
                 >
-                  Artikel Hot News Terkait
+                  Baca Juga / Artikel Terkait
                 </h2>
               </div>
               <Link

@@ -1020,6 +1020,24 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
               </p>
               <div className="space-y-2">
                 <Link
+                  href="/paket"
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-[#C23B00]/50 bg-orange-50/80 p-3 hover:border-[#C23B00] hover:bg-orange-50 transition-all"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Wifi className="h-4 w-4 text-[#C23B00] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-extrabold text-[#1A1D20] group-hover:text-[#C23B00] transition-colors">
+                        Lihat detail paket Oxygen yang sesuai
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                        Bandingkan seluruh pilihan kecepatan Stream 75–400 Mbps &amp; Apartemen Prabayar tanpa FUP.
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#C23B00] mt-0.5" aria-hidden="true" />
+                </Link>
+
+                <Link
                   href="/promo-wifi-oxygen-185-ribu"
                   className={`group flex items-start justify-between gap-3 rounded-xl border p-3 transition-all ${
                     segment === 'rumah' && recommendation.tierMbps === 50
@@ -1116,8 +1134,24 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
                           tag: 'Prioritas 2 Lantai',
                           title: 'Cara Optimalkan Sinyal WiFi Rumah 2 Lantai (2,4 GHz vs 5 GHz)',
                         },
+                        {
+                          href: '/hot-news/hitung-kebutuhan-kecepatan-internet-keluarga',
+                          tag: 'Panduan Bandwidth',
+                          title: 'Cara Menghitung Kebutuhan Kecepatan Internet Keluarga (4K, WFH & Gaming)',
+                        },
                       ]
-                    : []),
+                    : [
+                        {
+                          href: '/hot-news/hitung-kebutuhan-kecepatan-internet-keluarga',
+                          tag: 'Panduan Bandwidth',
+                          title: 'Cara Menghitung Kebutuhan Kecepatan Internet Keluarga (4K, WFH & Gaming)',
+                        },
+                        {
+                          href: '/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai',
+                          tag: 'Tips Router Dual-Band',
+                          title: 'Cara Optimalkan Sinyal WiFi Rumah 2 Lantai (2,4 GHz vs 5 GHz)',
+                        },
+                      ]),
                   ...(segment === 'apartemen'
                     ? [
                         {
@@ -1141,18 +1175,7 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
                     tag: 'Panduan WiFi',
                     title: 'Beda Internet True Unlimited vs FUP di Akhir Bulan',
                   },
-                  ...(floors === 1
-                    ? [
-                        {
-                          href: '/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai',
-                          tag: 'Tips Router',
-                          title: 'Optimasi Posisi Router Dual-Band 2,4 GHz & 5 GHz',
-                        },
-                      ]
-                    : []),
-                ]
-                  .slice(0, 3)
-                  .map((item) => (
+                ].map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
