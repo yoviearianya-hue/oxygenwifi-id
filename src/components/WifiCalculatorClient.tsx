@@ -12,6 +12,7 @@ import {
   Clock,
   Copy,
   Download,
+  Flame,
   Gamepad2,
   Home,
   Laptop,
@@ -1089,6 +1090,88 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
                   </div>
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-700 mt-0.5" aria-hidden="true" />
                 </button>
+              </div>
+            </div>
+
+            {/* Contextual Hot News Articles matching calculation */}
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1A1D20] flex items-center gap-1.5">
+                  <Flame className="h-3.5 w-3.5 text-[#C23B00]" aria-hidden="true" />
+                  <span>Panduan Hot News Relevan</span>
+                </h3>
+                <Link
+                  href="/hot-news"
+                  className="text-[11px] font-extrabold text-[#C23B00] hover:underline"
+                >
+                  Semua
+                </Link>
+              </div>
+              <div className="space-y-2">
+                {[
+                  ...(floors === 2
+                    ? [
+                        {
+                          href: '/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai',
+                          tag: 'Prioritas 2 Lantai',
+                          title: 'Cara Optimalkan Sinyal WiFi Rumah 2 Lantai (2,4 GHz vs 5 GHz)',
+                        },
+                      ]
+                    : []),
+                  ...(segment === 'apartemen'
+                    ? [
+                        {
+                          href: '/hot-news/solusi-wifi-apartemen-prabayar-tanpa-kontrak',
+                          tag: 'Info Apartemen',
+                          title: 'Solusi WiFi Apartemen Prabayar Tanpa Kontrak Mulai Rp 297rb',
+                        },
+                      ]
+                    : [
+                        {
+                          href: '/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026',
+                          tag:
+                            recommendation.tierMbps === 50
+                              ? 'Pas untuk 50–75 Mbps'
+                              : 'Promo Desember 2026',
+                          title: 'Rincian Promo WiFi 75 Mbps Rp 185 Ribu/Bulan & Gratis Instalasi',
+                        },
+                      ]),
+                  {
+                    href: '/hot-news/beda-internet-true-unlimited-dan-fup',
+                    tag: 'Panduan WiFi',
+                    title: 'Beda Internet True Unlimited vs FUP di Akhir Bulan',
+                  },
+                  ...(floors === 1
+                    ? [
+                        {
+                          href: '/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai',
+                          tag: 'Tips Router',
+                          title: 'Optimasi Posisi Router Dual-Band 2,4 GHz & 5 GHz',
+                        },
+                      ]
+                    : []),
+                ]
+                  .slice(0, 3)
+                  .map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-start justify-between gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 hover:border-[#C23B00] hover:bg-orange-50/40 transition-colors"
+                    >
+                      <div>
+                        <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#C23B00]">
+                          {item.tag}
+                        </span>
+                        <div className="text-xs font-bold text-[#1A1D20] group-hover:text-[#C23B00] leading-snug mt-0.5">
+                          {item.title}
+                        </div>
+                      </div>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-[#C23B00] mt-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
               </div>
             </div>
 

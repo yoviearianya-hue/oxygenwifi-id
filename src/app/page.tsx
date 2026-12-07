@@ -6,7 +6,9 @@ import {
   Building2,
   CheckCircle2,
   ChevronDown,
+  Clock,
   CreditCard,
+  Flame,
   HelpCircle,
   MessageCircle,
   Newspaper,
@@ -14,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
+import { formatHotNewsDate, getAllHotNews } from '@/data/hotNews';
 import { HOME_FAQS, toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import {
   SITE_CONFIG,
@@ -66,6 +69,7 @@ export default async function HomePage() {
     )
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
   const latestNews = cms.news.slice(0, 3);
+  const hotNewsList = getAllHotNews();
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const activePackages = cms.packages.filter((p) => p.status === 'active');
@@ -580,6 +584,93 @@ export default async function HomePage() {
                 <p className="text-xs text-slate-500">Ajak tetangga &amp; dapat potongan Rp 100.000</p>
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6B. Hot News Terbaru (Artikel Orisinal & Panduan WiFi) */}
+      <section className="py-16 bg-white border-t border-slate-200/70">
+        <div className="oxy-container">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
+                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                Hot News Terbaru
+              </span>
+              <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-[#1A1D20]">
+                Update Promo &amp; Panduan WiFi Pilihan
+              </h2>
+              <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+                Ulasan praktis seputar promo Stream 75 Mbps, apartemen prabayar tanpa kontrak,
+                beda internet tanpa FUP, hingga tips router rumah 2 lantai.
+              </p>
+            </div>
+            <Link
+              href="/hot-news"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
+            >
+              <span>Lihat Semua Hot News</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {hotNewsList.map((hn) => (
+              <article
+                key={hn.id}
+                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200/90 overflow-hidden shadow-xs hover:border-[#FF5500] hover:bg-white hover:shadow-xl transition-all flex flex-col"
+              >
+                <Link
+                  href={`/hot-news/${hn.slug}`}
+                  className="relative aspect-[16/9] overflow-hidden bg-slate-900 block"
+                >
+                  <img
+                    src={hn.coverImage}
+                    alt={hn.coverAlt}
+                    width={hn.coverWidth}
+                    height={hn.coverHeight}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  {hn.isFeatured && (
+                    <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-[#C23B00] px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-sm">
+                      <Flame className="h-3 w-3" aria-hidden="true" />
+                      Featured
+                    </span>
+                  )}
+                </Link>
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                      <span className="font-extrabold text-[#C23B00]">{hn.category}</span>
+                      <span className="inline-flex items-center gap-1 text-slate-500 font-semibold">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {hn.readTime}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-sm sm:text-[15px] font-extrabold text-[#1A1D20] leading-snug group-hover:text-[#C23B00] transition-colors line-clamp-2">
+                      <Link href={`/hot-news/${hn.slug}`}>{hn.title}</Link>
+                    </h3>
+                    <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                      {hn.excerpt}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-500 font-medium">
+                      {formatHotNewsDate(hn.publishedDate)}
+                    </span>
+                    <Link
+                      href={`/hot-news/${hn.slug}`}
+                      className="inline-flex items-center gap-1 font-extrabold text-[#C23B00]"
+                    >
+                      <span>Baca</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

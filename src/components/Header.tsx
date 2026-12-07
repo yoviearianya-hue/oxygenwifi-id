@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   Building2,
   ChevronDown,
+  Flame,
   HelpCircle,
   Home,
   Menu,
@@ -300,8 +301,20 @@ export function Header() {
             </Link>
 
             <Link
+              href="/hot-news"
+              className={`inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
+                pathname.startsWith('/hot-news')
+                  ? 'text-[#C23B00] bg-orange-50/70'
+                  : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
+              }`}
+            >
+              <Flame className="h-3.5 w-3.5 text-[#FF5500]" aria-hidden="true" />
+              <span>Hot News</span>
+            </Link>
+
+            <Link
               href="/news"
-              className={`px-3 xl:px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
+              className={`px-2.5 xl:px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
                 pathname.startsWith('/news')
                   ? 'text-[#C23B00] bg-orange-50/70'
                   : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
@@ -502,6 +515,18 @@ export function Header() {
                 }`}
               >
                 Kalkulator WiFi
+              </Link>
+
+              <Link
+                href="/hot-news"
+                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3.5 text-sm font-bold transition-colors ${
+                  pathname.startsWith('/hot-news')
+                    ? 'border-[#C23B00]/40 bg-orange-50/70 text-[#C23B00]'
+                    : 'border-slate-200 text-slate-900 hover:bg-orange-50/50'
+                }`}
+              >
+                <Flame className="h-4 w-4 text-[#FF5500]" aria-hidden="true" />
+                <span>Hot News</span>
               </Link>
 
               <Link

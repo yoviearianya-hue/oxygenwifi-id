@@ -161,6 +161,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/hot-news"
+                  className="text-orange-300 hover:text-[#FF6B24] font-semibold transition-colors"
+                >
+                  Hot News &amp; Panduan WiFi
+                </Link>
+              </li>
+              <li>
                 <Link href="/news" className="hover:text-[#FF6B24] transition-colors">
                   News
                 </Link>
