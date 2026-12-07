@@ -931,7 +931,7 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
               {/* Required CTAs — ZERO WhatsApp number */}
               <div className="mt-5 flex flex-col gap-2.5">
                 <Link
-                  href="/#cek-area"
+                  href="/cek-area-oxygen"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -1000,6 +1000,87 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
                     </button>
                   )}
                 </div>
+              </div>
+            </div>
+
+            {/* Contextual Internal Links based on live calculation */}
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1A1D20]">
+                  Pilihan Paket &amp; Cek Area Terkait
+                </h3>
+                <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-extrabold text-[#C23B00]">
+                  {recommendation.tierMbps} Mbps
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Berdasarkan estimasi <strong className="text-slate-900">{calculation.totalRequiredMbps} Mbps</strong>{' '}
+                ({floors === 2 ? '2 lantai' : '1 lantai'}), lanjutkan ke halaman yang paling sesuai:
+              </p>
+              <div className="space-y-2">
+                <Link
+                  href="/promo-wifi-oxygen-185-ribu"
+                  className={`group flex items-start justify-between gap-3 rounded-xl border p-3 transition-all ${
+                    segment === 'rumah' && recommendation.tierMbps === 50
+                      ? 'border-[#C23B00] bg-orange-50/70'
+                      : 'border-slate-200 bg-slate-50/70 hover:border-[#C23B00] hover:bg-orange-50/40'
+                  }`}
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Home className="h-4 w-4 text-[#C23B00] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-extrabold text-[#1A1D20] group-hover:text-[#C23B00] transition-colors">
+                        Promo Stream 75 Mbps — Mulai Rp 185.000/bln
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                        {recommendation.tierMbps === 50
+                          ? 'Pas untuk kebutuhan ≤50 Mbps dengan ruang cadangan lega, bebas FUP & gratis instalasi*.'
+                          : 'Lihat rincian promo perumahan tanpa FUP dan tabel upgrade ke Stream 100–400 Mbps.'}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#C23B00] mt-0.5" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  href="/wifi-apartemen-prabayar-oxygen"
+                  className={`group flex items-start justify-between gap-3 rounded-xl border p-3 transition-all ${
+                    segment === 'apartemen'
+                      ? 'border-sky-600 bg-sky-50/80'
+                      : 'border-slate-200 bg-slate-50/70 hover:border-sky-600 hover:bg-sky-50/40'
+                  }`}
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Building2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-extrabold text-[#1A1D20] group-hover:text-sky-700 transition-colors">
+                        WiFi Apartemen Prabayar — Mulai Rp 297.000/bln
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                        Tinggal di apartemen Jakarta? Tanpa kontrak 1 tahun, sudah termasuk ONT, instalasi &amp; PPN 11%.
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-700 mt-0.5" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  href="/cek-area-oxygen"
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 hover:border-emerald-600 hover:bg-emerald-50/40 transition-all"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-extrabold text-[#1A1D20] group-hover:text-emerald-700 transition-colors">
+                        Cek Jangkauan Area Oxygen (Jaksel, Bekasi, Tangerang &amp; Bogor)
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                        Cari kecamatan/kelurahan (Tebet, Pancoran, Mampang, Kalibata) atau nama gedung apartemen Anda.
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-700 mt-0.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 

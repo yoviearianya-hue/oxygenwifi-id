@@ -25,9 +25,8 @@ import { HeroCarousel } from '@/components/HeroCarousel';
 import { CoreProductShowcase } from '@/components/CoreProductShowcase';
 import { ValuePropositions } from '@/components/ValuePropositions';
 import { PromoHighlightSection } from '@/components/PromoHighlightSection';
-import { MoraRepublicLogo, WhatsAppLogo } from '@/components/BrandLogos';
+import { MoraRepublicLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
-import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -255,7 +254,7 @@ export default async function HomePage() {
                   </ul>
                 </div>
 
-                <div className="mt-5 flex flex-col gap-2">
+                <div className="mt-5">
                   <TawkChatButton
                     trackingSource="home_stream_pasang"
                     trackingParams={{ package_id: pkg.id }}
@@ -263,17 +262,8 @@ export default async function HomePage() {
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#C23B00] py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Live Chat / Daftar</span>
+                    <span>Pilih Paket • Live Chat</span>
                   </TawkChatButton>
-                  <WhatsAppCtaLink
-                    message={`Halo ${SITE_CONFIG.contactPersonName}, saya ingin daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}/bln).`}
-                    trackingSource="home_stream_ctwa"
-                    trackingParams={{ package_id: pkg.id, package_name: pkg.name }}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-[11px] font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
-                  >
-                    <WhatsAppLogo className="h-4 w-4" />
-                    <span>WhatsApp Yovi</span>
-                  </WhatsAppCtaLink>
                 </div>
               </div>
             ))}
@@ -319,23 +309,16 @@ export default async function HomePage() {
               </div>
               <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-bold text-emerald-300">
-                  Langganan via {SITE_CONFIG.contactPersonName} • {SITE_CONFIG.contactPhoneDisplay}
+                  Sales Resmi {SITE_CONFIG.contactPersonName} • Online
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <TawkChatButton
                     trackingSource="home_guarantee_chat"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#C23B00] px-4 py-2 text-xs font-extrabold text-white shadow-md hover:bg-[#A63200] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#C23B00] px-5 py-2 text-xs font-extrabold text-white shadow-md hover:bg-[#A63200] transition-colors"
                   >
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Live Chat</span>
+                    <span>Tanya via Live Chat</span>
                   </TawkChatButton>
-                  <WhatsAppCtaLink
-                    trackingSource="home_guarantee_ctwa"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#12783C] px-4 py-2 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
-                  >
-                    <WhatsAppLogo framed className="h-3.5 w-3.5" />
-                    <span>WhatsApp</span>
-                  </WhatsAppCtaLink>
                 </div>
               </div>
             </div>
@@ -391,14 +374,13 @@ export default async function HomePage() {
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>Daftar via Live Chat</span>
                   </TawkChatButton>
-                  <WhatsAppCtaLink
-                    message="Halo Yovi Oxygen, saya ingin daftar paket Internet Apartemen / Close Area (Sistem Prabayar)."
-                    trackingSource="home_apt_flyer_ctwa"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
+                  <Link
+                    href="/wifi-apartemen-prabayar-oxygen"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2 text-xs font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                   >
-                    <WhatsAppLogo framed className="h-4 w-4" />
-                    <span>WhatsApp Yovi Langsung</span>
-                  </WhatsAppCtaLink>
+                    <span>Info Apartemen Tanpa Kontrak</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
 
@@ -423,7 +405,7 @@ export default async function HomePage() {
                           </div>
                           <div className="text-[11px] font-semibold text-slate-500">/bulan</div>
                         </div>
-                        <div className="mt-3 flex flex-col gap-1.5">
+                        <div className="mt-3">
                           <TawkChatButton
                             trackingSource="home_apt_monthly_pasang"
                             trackingParams={{ package_id: pkg.id }}
@@ -431,17 +413,8 @@ export default async function HomePage() {
                             className="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#C23B00] py-2 text-[11px] font-extrabold text-white hover:bg-[#A63200] transition-colors"
                           >
                             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Live Chat</span>
+                            <span>Pilih • Live Chat</span>
                           </TawkChatButton>
-                          <WhatsAppCtaLink
-                            message={`Halo ${SITE_CONFIG.contactPersonName}, saya ingin daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}/bln).`}
-                            trackingSource="home_apt_monthly_ctwa"
-                            trackingParams={{ package_id: pkg.id, package_name: pkg.name }}
-                            className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 py-1.5 text-[10px] font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
-                          >
-                            <WhatsAppLogo className="h-3.5 w-3.5" />
-                            <span>WhatsApp</span>
-                          </WhatsAppCtaLink>
                         </div>
                       </div>
                     ))}
@@ -468,7 +441,7 @@ export default async function HomePage() {
                           </div>
                           <div className="text-[11px] font-semibold text-slate-500">/tahun</div>
                         </div>
-                        <div className="mt-3 flex flex-col gap-1.5">
+                        <div className="mt-3">
                           <TawkChatButton
                             trackingSource="home_apt_yearly_pilih"
                             trackingParams={{ package_id: pkg.id }}
@@ -478,15 +451,6 @@ export default async function HomePage() {
                             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Yearly • Live Chat</span>
                           </TawkChatButton>
-                          <WhatsAppCtaLink
-                            message={`Halo ${SITE_CONFIG.contactPersonName}, saya ingin daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}/tahun).`}
-                            trackingSource="home_apt_yearly_ctwa"
-                            trackingParams={{ package_id: pkg.id, package_name: pkg.name }}
-                            className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 py-1.5 text-[10px] font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white transition-colors"
-                          >
-                            <WhatsAppLogo className="h-3.5 w-3.5" />
-                            <span>WhatsApp</span>
-                          </WhatsAppCtaLink>
                         </div>
                       </div>
                     ))}
@@ -558,21 +522,21 @@ export default async function HomePage() {
                 className="w-full h-auto object-cover"
               />
             </Link>
-            <WhatsAppCtaLink
-              trackingSource="home_3d_card_ctwa"
-              aria-label="Berlangganan Sekarang — Chat WhatsApp Langsung Yovi Oxygen"
+            <TawkChatButton
+              trackingSource="home_3d_card_live_chat"
+              aria-label="Berlangganan Sekarang — Buka Live Chat Sales Yovi Oxygen"
               className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
             >
               <img
                 src="/images/oxygen/card-whatsapp.webp"
-                alt="Berlangganan Sekarang — Chat Via WhatsApp Yovi Oxygen"
+                alt="Berlangganan Sekarang — Live Chat Sales OxygenWiFi.id"
                 width={640}
                 height={340}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
-            </WhatsAppCtaLink>
+            </TawkChatButton>
           </div>
 
           {/* Utility Action Strip */}

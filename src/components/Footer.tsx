@@ -3,21 +3,20 @@
 import React from 'react';
 import Link from 'next/link';
 import { MapPin, MessageCircle } from 'lucide-react';
-import { MoraRepublicLogo, OxygenLogo, WhatsAppLogo } from './BrandLogos';
+import { MoraRepublicLogo, OxygenLogo } from './BrandLogos';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
-import { trackEvent } from '@/lib/analytics';
 
 export function Footer() {
   return (
     <footer className="bg-[#0F172A] text-slate-300 border-t border-white/10">
       <div className="oxy-container py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Kolom 1 — Live Chat, CTWA WhatsApp Langsung & Identitas Perusahaan */}
+          {/* Kolom 1 — Live Chat Sales & Identitas Perusahaan */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-orange-300">
-                Live Chat &amp; WhatsApp Langsung • {SITE_CONFIG.contactPersonName}
+                Live Chat Sales &amp; Cek Area • {SITE_CONFIG.contactPersonName}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2.5">
                 <button
@@ -26,28 +25,20 @@ export function Footer() {
                   className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-orange-700/30 hover:bg-[#A63200] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Live Chat / Cek Area</span>
+                  <span>Live Chat / Daftar Sekarang</span>
                 </button>
-                <a
-                  href={SITE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('click_whatsapp', {
-                      source: 'footer_primary_ctwa',
-                      channel: 'ctwa',
-                    })
-                  }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-emerald-900/30 hover:bg-[#0E6030] transition-colors"
+                <Link
+                  href="/cek-area-oxygen"
+                  className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-white/20 transition-colors"
                 >
-                  <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>WhatsApp • {SITE_CONFIG.contactPhoneDisplay}</span>
-                </a>
+                  <MapPin className="h-4 w-4 text-orange-300" aria-hidden="true" />
+                  <span>Cek Jangkauan Area</span>
+                </Link>
               </div>
               <p className="mt-2.5 text-xs text-slate-300">
-                Pilih <strong className="text-white">Live Chat</strong> untuk bantuan instan di
-                website, atau <strong className="text-emerald-300">WhatsApp langsung</strong> ke{' '}
-                {SITE_CONFIG.contactPersonName} ({SITE_CONFIG.contactPhoneDisplay}).
+                Konsultasi paket, cek titik ODP di alamat Anda, dan pendaftaran pasang baru
+                dilayani instan melalui <strong className="text-white">Live Chat</strong> tim{' '}
+                {SITE_CONFIG.contactPersonName} (Online • Respon Cepat).
               </p>
             </div>
 
@@ -71,6 +62,22 @@ export function Footer() {
               Paket &amp; Harga
             </h3>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  href="/promo-wifi-oxygen-185-ribu"
+                  className="hover:text-[#FF6B24] transition-colors"
+                >
+                  Promo Stream 75 (Rp 185rb)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/wifi-apartemen-prabayar-oxygen"
+                  className="hover:text-[#FF6B24] transition-colors"
+                >
+                  Apartemen Prabayar (Rp 297rb)
+                </Link>
+              </li>
               <li>
                 <Link href="/paket/stream" className="hover:text-[#FF6B24] transition-colors">
                   Perumahan (Stream 75–400)
@@ -125,6 +132,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/cek-area-oxygen"
+                  className="hover:text-[#FF6B24] transition-colors"
+                >
+                  Cek Area Oxygen
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/kalkulator-wifi"
                   className="hover:text-[#FF6B24] transition-colors"
                 >
@@ -140,23 +155,6 @@ export function Footer() {
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Live Chat Sales</span>
                 </button>
-              </li>
-              <li>
-                <a
-                  href={SITE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('click_whatsapp', {
-                      source: 'footer_column_ctwa',
-                      channel: 'ctwa',
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
-                >
-                  <WhatsAppLogo className="h-4 w-4" />
-                  <span>WhatsApp Yovi Oxygen</span>
-                </a>
               </li>
             </ul>
           </div>

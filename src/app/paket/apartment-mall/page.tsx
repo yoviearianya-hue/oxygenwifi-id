@@ -7,10 +7,7 @@ import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard, buildPackageJsonLd } from '@/components/PackageCard';
 import { ApartmentDirectoryClient } from '@/components/ApartmentDirectoryClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
-import { WhatsAppLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
-import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
-import { SITE_CONFIG } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -110,14 +107,12 @@ export default async function ApartmentMallPage() {
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Daftar via Live Chat</span>
               </TawkChatButton>
-              <WhatsAppCtaLink
-                message="Halo Yovi Oxygen, saya ingin daftar / konsultasi paket Internet Apartemen / Close Area (Sistem Prabayar)."
-                trackingSource="apartment_page_ctwa"
-                className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[#0E6030] transition-colors"
+              <Link
+                href="/wifi-apartemen-prabayar-oxygen"
+                className="inline-flex items-center justify-center rounded-full border border-sky-300 bg-sky-50 px-5 py-3 text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors"
               >
-                <WhatsAppLogo framed className="h-4 w-4" />
-                <span>WhatsApp {SITE_CONFIG.contactPersonName}</span>
-              </WhatsAppCtaLink>
+                Panduan Prabayar Rp 297rb
+              </Link>
               <Link
                 href="/berlangganan?segment=apartemen&package=apt-stream-100"
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"

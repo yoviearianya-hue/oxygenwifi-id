@@ -3,10 +3,8 @@ import type { Metadata } from 'next';
 import { BookOpen, Clock, MessageCircle } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { WhatsAppLogo } from '@/components/BrandLogos';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { TawkChatButton } from '@/components/TawkChatButton';
-import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,8 +74,8 @@ export default async function TipsTutorialPage() {
           <div>
             <h2 className="text-lg font-extrabold">Masih Mengalami Kendala Teknis?</h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-              Hubungi langsung {SITE_CONFIG.contactPersonName} via WhatsApp resmi kami di{' '}
-              {SITE_CONFIG.contactPhoneDisplay} untuk bantuan cepat.
+              Hubungi langsung tim {SITE_CONFIG.contactPersonName} melalui Live Chat untuk bantuan
+              teknis cepat.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -86,16 +84,8 @@ export default async function TipsTutorialPage() {
               className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Live Chat</span>
+              <span>Buka Live Chat</span>
             </TawkChatButton>
-            <WhatsAppCtaLink
-              message="Halo Yovi Oxygen, saya butuh bantuan teknis terkait perangkat Modem ONT WiFi OxygenWiFi.id."
-              trackingSource="tips_tutorial_ctwa"
-              className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-            >
-              <WhatsAppLogo framed className="h-4 w-4" />
-              <span>WhatsApp {SITE_CONFIG.contactPersonName}</span>
-            </WhatsAppCtaLink>
           </div>
         </div>
       </div>

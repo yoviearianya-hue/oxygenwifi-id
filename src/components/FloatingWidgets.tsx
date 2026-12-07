@@ -2,10 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ArrowUp, MessageCircle } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
-import { trackEvent } from '@/lib/analytics';
-import { WhatsAppLogo } from './BrandLogos';
 
 export function FloatingWidgets() {
   const [showToTop, setShowToTop] = useState(false);
@@ -39,38 +36,11 @@ export function FloatingWidgets() {
         </button>
       </div>
 
-      {/* CTWA — Chat Langsung ke WhatsApp Resmi */}
-      <a
-        href={SITE_CONFIG.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() =>
-          trackEvent('click_whatsapp', {
-            source: 'floating_ctwa_button',
-            channel: 'ctwa',
-          })
-        }
-        aria-label={`Chat WhatsApp Langsung ${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})`}
-        className="pointer-events-auto group flex items-center gap-2.5 rounded-full bg-[#12783C] hover:bg-[#0E6030] pl-2 pr-4 py-2 text-left text-white shadow-xl shadow-emerald-950/30 ring-1 ring-emerald-300/45 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-      >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-xs group-hover:scale-105 transition-transform">
-          <WhatsAppLogo className="h-6 w-6" />
-        </span>
-        <span className="flex flex-col leading-tight">
-          <span className="text-xs font-extrabold tracking-tight text-white whitespace-nowrap">
-            WhatsApp Langsung
-          </span>
-          <span className="mt-0.5 text-[10px] font-semibold text-emerald-100 whitespace-nowrap">
-            {SITE_CONFIG.contactPhoneDisplay} • {SITE_CONFIG.contactPersonName}
-          </span>
-        </span>
-      </a>
-
       {/* Custom Floating Live Chat Pill Button (Tawk.to — OxygenWiFi.id Theme) */}
       <button
         type="button"
         onClick={() => openTawkChat('floating_live_chat_button')}
-        aria-label="Live Chat Sales / Cek Area — Online OxygenWiFi.id"
+        aria-label="Chat Sales / Cek Area — Online OxygenWiFi.id"
         className="pointer-events-auto cursor-pointer group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] pl-2 pr-4 py-2 text-left text-white shadow-2xl shadow-slate-950/40 ring-1 ring-[#FF5500]/60 hover:ring-[#FF6B24] hover:-translate-y-0.5 hover:shadow-orange-600/30 active:scale-[0.98] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B24]"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF6B24] to-[#C23B00] text-white shadow-md shadow-orange-700/40 group-hover:scale-105 transition-transform">
@@ -79,14 +49,14 @@ export function FloatingWidgets() {
 
         <span className="flex flex-col leading-tight">
           <span className="text-xs font-extrabold tracking-tight text-white whitespace-nowrap">
-            Live Chat / Cek Area
+            Chat Sales / Cek Area
           </span>
           <span className="mt-0.5 inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span>Online • Web Chat</span>
+            <span>Online • Live Chat</span>
           </span>
         </span>
       </button>

@@ -17,8 +17,8 @@ import {
 import type { HeroSlide } from '@/types/cms';
 import { VideoCoverMedia } from './VideoCoverMedia';
 import { trackEvent } from '@/lib/analytics';
-import { OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
-import { SITE_CONFIG, toWebpSrc } from '@/lib/site-config';
+import { OxygenPoweredLogo } from './BrandLogos';
+import { toWebpSrc } from '@/lib/site-config';
 import { isWhatsAppHref, openTawkChat } from '@/lib/tawk';
 
 interface HeroCarouselProps {
@@ -214,23 +214,15 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   className="cursor-pointer inline-flex items-center gap-1.5 font-extrabold text-[#C23B00] hover:text-[#A63200] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Live Chat di Website</span>
+                  <span>Konsultasi &amp; Daftar via Live Chat</span>
                 </button>
-                <a
-                  href={SITE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('click_whatsapp', {
-                      source: 'hero_quick_finder_ctwa',
-                      channel: 'ctwa',
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 font-extrabold text-emerald-700 hover:text-[#0E6030] transition-colors"
+                <Link
+                  href="/cek-area-oxygen"
+                  className="inline-flex items-center gap-1 font-extrabold text-slate-700 hover:text-[#C23B00] transition-colors"
                 >
-                  <WhatsAppLogo className="h-4 w-4" />
-                  <span>WhatsApp Langsung ({SITE_CONFIG.contactPhoneDisplay})</span>
-                </a>
+                  <span>Cek Area Jabodetabek</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </form>
           </div>
@@ -286,25 +278,8 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                     </p>
 
                     <div className="mt-5 flex items-center justify-between gap-3">
-                      {isWhatsAppHref(currentSlide.cta_href) ? (
-                        <a
-                          href={currentSlide.cta_href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() =>
-                            trackEvent('click_whatsapp', {
-                              source: 'hero_slide_ctwa',
-                              channel: 'ctwa',
-                              slide_id: currentSlide.id,
-                            })
-                          }
-                          className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-emerald-700/25 hover:bg-[#0E6030] transition-colors"
-                        >
-                          <WhatsAppLogo framed className="h-3.5 w-3.5" />
-                          <span>{currentSlide.cta_label}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
-                      ) : /daftar|cek\s*area|pasang/i.test(currentSlide.cta_label) ? (
+                      {isWhatsAppHref(currentSlide.cta_href) ||
+                      /daftar|cek\s*area|pasang|whatsapp|chat/i.test(currentSlide.cta_label) ? (
                         <button
                           type="button"
                           onClick={() =>
@@ -315,7 +290,11 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                           className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-orange-700/25 hover:bg-[#A63200] transition-colors"
                         >
                           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{currentSlide.cta_label}</span>
+                          <span>
+                            {isWhatsAppHref(currentSlide.cta_href)
+                              ? 'Chat Sales (Live Chat)'
+                              : currentSlide.cta_label}
+                          </span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       ) : currentSlide.cta_href.startsWith('http') ? (

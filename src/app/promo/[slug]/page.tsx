@@ -7,9 +7,8 @@ import { readCmsStore } from '@/lib/cms-store';
 import { sanitizeBasicHtml, toSafeUrl } from '@/lib/security';
 import { toWebpSrc } from '@/lib/site-config';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
-import { OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
+import { OxygenPoweredLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
-import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -190,26 +189,13 @@ export default async function PromoDetailPage({
                   <TawkChatButton
                     trackingSource="promo_detail_klaim_daftar"
                     trackingParams={{ promo_slug: promo.slug }}
+                    packageName={`Promo: ${promo.title}`}
                     className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>Klaim via Live Chat</span>
                   </TawkChatButton>
                 )}
-                <WhatsAppCtaLink
-                  href={isWhatsAppCta ? safeCtaUrl : undefined}
-                  message={
-                    isWhatsAppCta
-                      ? undefined
-                      : `Halo Yovi Oxygen, saya ingin daftar / klaim promo ${promo.title}.`
-                  }
-                  trackingSource="promo_detail_ctwa"
-                  trackingParams={{ promo_slug: promo.slug }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-                >
-                  <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>WhatsApp Yovi</span>
-                </WhatsAppCtaLink>
               </div>
             </div>
           </div>

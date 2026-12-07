@@ -8,16 +8,16 @@ import {
   ChevronDown,
   HelpCircle,
   Home,
+  MapPin,
   Menu,
   MessageCircle,
   Sparkles,
   Wifi,
   X,
 } from 'lucide-react';
-import { OxygenLogo, OxygenPoweredLogo, WhatsAppLogo } from './BrandLogos';
+import { OxygenLogo, OxygenPoweredLogo } from './BrandLogos';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { openTawkChat } from '@/lib/tawk';
-import { trackEvent } from '@/lib/analytics';
 
 interface PaketNavItem {
   href: string;
@@ -26,23 +26,29 @@ interface PaketNavItem {
   icon: React.ComponentType<{ className?: string }>;
   accent: string;
   openChat?: boolean;
-  external?: boolean;
 }
 
 const PAKET_ITEMS: PaketNavItem[] = [
   {
-    href: '/paket/stream',
-    title: 'Paket Perumahan (Stream 75–400 Mbps)',
-    subtitle: 'WiFi Rumah Super Cepat mulai Rp 185.000/bln (Tanpa FUP)',
-    icon: Home,
-    accent: 'text-[#FF5500] bg-orange-50',
+    href: '/promo-wifi-oxygen-185-ribu',
+    title: 'Promo Stream 75 Mbps (Rp 185rb/bln)',
+    subtitle: 'WiFi rumah tanpa FUP, gratis instalasi* & perbandingan paket',
+    icon: Sparkles,
+    accent: 'text-[#C23B00] bg-orange-50',
   },
   {
-    href: '/paket/apartment-mall',
-    title: 'Apartemen & Close Area (Prabayar)',
-    subtitle: 'Bulanan Rp 297rb–540rb & Yearly Rp 2,97jt–5,4jt',
+    href: '/wifi-apartemen-prabayar-oxygen',
+    title: 'WiFi Apartemen Prabayar (Rp 297rb/bln)',
+    subtitle: 'Tanpa kontrak 1 tahun • Gratis instalasi, ONT & PPN 11%',
     icon: Building2,
     accent: 'text-sky-600 bg-sky-50',
+  },
+  {
+    href: '/paket/stream',
+    title: 'Paket Perumahan (Stream 75–400 Mbps)',
+    subtitle: 'Katalog lengkap WiFi rumah fiber optik simetris',
+    icon: Home,
+    accent: 'text-[#FF5500] bg-orange-50',
   },
   {
     href: '/paket',
@@ -52,20 +58,19 @@ const PAKET_ITEMS: PaketNavItem[] = [
     accent: 'text-emerald-600 bg-emerald-50',
   },
   {
+    href: '/cek-area-oxygen',
+    title: 'Cek Jangkauan Area Oxygen',
+    subtitle: 'Cari kecamatan & apartemen di Jaksel, Bekasi, Tangerang, Bogor',
+    icon: MapPin,
+    accent: 'text-indigo-600 bg-indigo-50',
+  },
+  {
     href: '#live-chat',
     title: 'Tanya Area & Daftar (Live Chat)',
-    subtitle: 'Web Chat langsung dengan tim sales — Online',
+    subtitle: 'Chat langsung dengan tim sales — Online',
     icon: MessageCircle,
     accent: 'text-[#C23B00] bg-orange-50',
     openChat: true,
-  },
-  {
-    href: SITE_CONFIG.whatsappUrl,
-    title: 'Chat Langsung WhatsApp (Yovi)',
-    subtitle: `CTWA resmi ${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})`,
-    icon: WhatsAppLogo,
-    accent: 'text-emerald-700 bg-emerald-50',
-    external: true,
   },
 ];
 
@@ -144,29 +149,21 @@ export function Header() {
             </Link>
           </div>
           <div className="flex items-center gap-2">
+            <Link
+              href="/cek-area-oxygen"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-slate-100 hover:bg-white/20 transition-colors font-semibold"
+            >
+              <MapPin className="h-3.5 w-3.5 text-orange-300" aria-hidden="true" />
+              <span>Cek Area</span>
+            </Link>
             <button
               type="button"
               onClick={() => openTawkChat('header_top_utility_bar')}
               className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#FF5500]/20 border border-[#FF6B24]/45 px-2.5 py-0.5 text-orange-200 hover:bg-[#C23B00] hover:text-white transition-colors font-semibold"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Live Chat</span>
+              <span>Live Chat • Online</span>
             </button>
-            <a
-              href={SITE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent('click_whatsapp', { source: 'header_top_utility_bar', channel: 'ctwa' })
-              }
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 px-2.5 py-0.5 text-emerald-300 hover:bg-[#12783C] hover:text-white transition-colors font-semibold"
-            >
-              <WhatsAppLogo className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">
-                WhatsApp • {SITE_CONFIG.contactPhoneDisplay}
-              </span>
-              <span className="sm:hidden">WA</span>
-            </a>
           </div>
         </div>
       </div>
@@ -247,23 +244,6 @@ export function Header() {
                           >
                             {inner}
                           </button>
-                        ) : item.external ? (
-                          <a
-                            key={item.title}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => {
-                              setOpenDropdown(null);
-                              trackEvent('click_whatsapp', {
-                                source: 'header_dropdown',
-                                channel: 'ctwa',
-                              });
-                            }}
-                            className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-emerald-50/70 transition-colors"
-                          >
-                            {inner}
-                          </a>
                         ) : (
                           <Link
                             key={item.href}
@@ -420,8 +400,15 @@ export function Header() {
             </div>
           </nav>
 
-          {/* Desktop Right Action Buttons: Live Chat (Tawk.to) & CTWA WhatsApp */}
+          {/* Desktop Right Action Buttons: Cek Area & Live Chat (Tawk.to) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/cek-area-oxygen"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
+            >
+              <MapPin className="h-4 w-4 text-[#C23B00]" aria-hidden="true" />
+              <span>Cek Area</span>
+            </Link>
             <button
               type="button"
               onClick={() => openTawkChat('header_pasang_sekarang')}
@@ -430,43 +417,25 @@ export function Header() {
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Live Chat</span>
             </button>
-            <a
-              href={SITE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent('click_whatsapp', { source: 'header_cta', channel: 'ctwa' })
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-emerald-700/20 hover:bg-[#0E6030] active:scale-[0.98] transition-all"
-            >
-              <WhatsAppLogo framed className="h-4 w-4" />
-              <span>WhatsApp</span>
-            </a>
           </div>
 
           {/* Mobile Menu Trigger */}
           <div className="flex lg:hidden items-center gap-1.5">
+            <Link
+              href="/cek-area-oxygen"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
+            >
+              <MapPin className="h-3.5 w-3.5 text-[#C23B00]" aria-hidden="true" />
+              <span>Area</span>
+            </Link>
             <button
               type="button"
               onClick={() => openTawkChat('header_mobile_cta')}
-              className="cursor-pointer inline-flex items-center gap-1 rounded-full bg-[#C23B00] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#A63200] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-1 rounded-full bg-[#C23B00] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#A63200] transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Chat</span>
+              <span>Live Chat</span>
             </button>
-            <a
-              href={SITE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent('click_whatsapp', { source: 'header_mobile_cta', channel: 'ctwa' })
-              }
-              aria-label="WhatsApp Langsung Yovi Oxygen"
-              className="inline-flex items-center gap-1 rounded-full bg-[#12783C] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#0E6030] transition-colors"
-            >
-              <WhatsAppLogo framed className="h-3.5 w-3.5" />
-              <span>WA</span>
-            </a>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -531,24 +500,6 @@ export function Header() {
                           <div className="text-sm font-bold text-[#C23B00]">{item.title}</div>
                           <div className="text-xs text-slate-500">{item.subtitle}</div>
                         </button>
-                      ) : item.external ? (
-                        <a
-                          key={item.title}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => {
-                            setMobileOpen(false);
-                            trackEvent('click_whatsapp', {
-                              source: 'header_mobile_dropdown',
-                              channel: 'ctwa',
-                            });
-                          }}
-                          className="block px-4 py-3 hover:bg-emerald-50/60"
-                        >
-                          <div className="text-sm font-bold text-emerald-700">{item.title}</div>
-                          <div className="text-xs text-slate-500">{item.subtitle}</div>
-                        </a>
                       ) : (
                         <Link
                           key={item.href}
@@ -650,22 +601,13 @@ export function Header() {
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Live Chat</span>
                 </button>
-                <a
-                  href={SITE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    trackEvent('click_whatsapp', {
-                      source: 'header_mobile_drawer_cta',
-                      channel: 'ctwa',
-                    });
-                  }}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#12783C] py-3 text-center text-sm font-bold text-white hover:bg-[#0E6030] transition-colors"
+                <Link
+                  href="/cek-area-oxygen"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white py-3 text-center text-sm font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                 >
-                  <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
+                  <MapPin className="h-4 w-4 text-[#C23B00]" aria-hidden="true" />
+                  <span>Cek Area</span>
+                </Link>
               </div>
 
               <div className="mt-3 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600">

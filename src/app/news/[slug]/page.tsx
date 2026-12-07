@@ -7,9 +7,7 @@ import { readCmsStore } from '@/lib/cms-store';
 import { SITE_CONFIG, toWebpSrc } from '@/lib/site-config';
 import { toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
-import { WhatsAppLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
-import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -152,19 +150,11 @@ export default async function NewsDetailPage({
                 <TawkChatButton
                   trackingSource="news_detail_daftar"
                   trackingParams={{ article_slug: article.slug }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C23B00] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#A63200] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Live Chat / Daftar</span>
+                  <span>Live Chat / Daftar Sekarang</span>
                 </TawkChatButton>
-                <WhatsAppCtaLink
-                  trackingSource="news_detail_ctwa"
-                  trackingParams={{ article_slug: article.slug }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#12783C] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-                >
-                  <WhatsAppLogo framed className="h-4 w-4" />
-                  <span>WhatsApp Yovi</span>
-                </WhatsAppCtaLink>
               </div>
             </div>
           </div>

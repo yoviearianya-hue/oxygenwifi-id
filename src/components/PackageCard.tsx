@@ -1,10 +1,9 @@
 import React from 'react';
-import { CheckCircle2, Cpu, MessageCircle, Zap } from 'lucide-react';
+import Link from 'next/link';
+import { CheckCircle2, Cpu, MapPin, MessageCircle, Zap } from 'lucide-react';
 import type { PackageItem } from '@/types/cms';
 import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
-import { WhatsAppLogo } from './BrandLogos';
 import { TawkChatButton } from './TawkChatButton';
-import { WhatsAppCtaLink } from './WhatsAppCtaLink';
 
 export function PackageCard({ pkg }: { pkg: PackageItem }) {
   const discountPercent =
@@ -101,15 +100,13 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Pilih Paket (Live Chat)</span>
         </TawkChatButton>
-        <WhatsAppCtaLink
-          message={`Halo ${SITE_CONFIG.contactPersonName}, saya ingin cek area & daftar paket ${pkg.name} (${formatIdr(pkg.price_idr)}${formatBillingCycle(pkg.billing_cycle)}).`}
-          trackingSource="package_card_ctwa"
-          trackingParams={{ package_id: pkg.id, package_name: pkg.name }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 py-2.5 text-xs font-extrabold text-emerald-800 hover:bg-[#12783C] hover:text-white hover:border-[#12783C] transition-colors"
+        <Link
+          href="/cek-area-oxygen"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-50 border border-slate-200 py-2.5 text-xs font-bold text-slate-700 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
         >
-          <WhatsAppLogo className="h-4 w-4" />
-          <span>Chat WhatsApp Langsung</span>
-        </WhatsAppCtaLink>
+          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Cek Jangkauan Area</span>
+        </Link>
       </div>
     </article>
   );

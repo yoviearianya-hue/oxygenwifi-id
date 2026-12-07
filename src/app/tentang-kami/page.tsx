@@ -3,10 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Building2, CheckCircle2, MapPin, MessageCircle, ShieldCheck, Sparkles, Wifi } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { MoraRepublicLogo, OxygenPoweredLogo, WhatsAppLogo } from '@/components/BrandLogos';
+import { MoraRepublicLogo, OxygenPoweredLogo } from '@/components/BrandLogos';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { TawkChatButton } from '@/components/TawkChatButton';
-import { WhatsAppCtaLink } from '@/components/WhatsAppCtaLink';
 
 export const metadata: Metadata = {
   title: 'Tentang Kami — Profil OxygenWiFi.id & MoraRepublic',
@@ -92,22 +91,14 @@ export default function TentangKamiPage() {
                 Kepatuhan Privasi Data UU PDP RI
               </li>
             </ul>
-            <div className="mt-2 flex flex-col gap-2">
+            <div className="mt-2">
               <TawkChatButton
                 trackingSource="tentang_kami_chat"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C23B00] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Live Chat Sales</span>
+                <span>Live Chat Sales ({SITE_CONFIG.contactPersonName})</span>
               </TawkChatButton>
-              <WhatsAppCtaLink
-                message="Halo Yovi Oxygen, saya ingin mengetahui informasi layanan & paket WiFi OxygenWiFi.id."
-                trackingSource="tentang_kami_ctwa"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#12783C] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-              >
-                <WhatsAppLogo framed className="h-4 w-4" />
-                <span>WhatsApp {SITE_CONFIG.contactPersonName}</span>
-              </WhatsAppCtaLink>
             </div>
           </div>
         </section>
