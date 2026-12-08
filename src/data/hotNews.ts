@@ -74,6 +74,7 @@ export interface HotNewsArticle {
   metaTitle: string;
   metaDescription: string;
   author: string;
+  publisherName?: string;
   coverImage: string;
   coverWidth: number;
   coverHeight: number;
@@ -108,7 +109,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverWidth: 1280,
     coverHeight: 714,
     coverAlt: 'Ilustrasi promo WiFi fiber optik rumah Stream 75 Mbps mulai Rp 185.000 per bulan',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Hot News: Promo Stream 75 Mbps (Rp 185rb/bln)',
     contentSections: [
       {
@@ -1038,6 +1039,345 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         href: '/kalkulator-wifi',
         label: 'Hitung Kebutuhan Bandwidth Keluarga Anda',
         description: 'Cek rekomendasi Mbps paling hemat sesuai jumlah HP, laptop & TV di rumah.',
+      },
+    ],
+  },
+  {
+    id: 'hn-008',
+    slug: 'wifi-7-2026-vs-paket-internet-fup',
+    title:
+      'Pakai Router Wi-Fi 7 di 2026 Tapi Koneksi Tetap Melambat? Ini Efek FUP yang Sering Terlewat',
+    category: 'Panduan WiFi',
+    publishedDate: '2026-12-08',
+    updatedDate: '2026-12-08',
+    readTime: '6 menit baca',
+    excerpt:
+      'Sudah upgrade ke router Wi-Fi 7 dengan Multi-Link Operation (MLO) dan kanal 320 MHz, tapi streaming dan Zoom tetap tersendat di minggu ke-3? Pahami bedanya jalur LAN lokal vs efek pemangkasan FUP di sisi WAN.',
+    targetKeyword: 'wifi 7 2026 vs fup internet rumah',
+    secondaryKeywords: [
+      'multi-link operation wifi 7',
+      'kenapa router wifi 7 tetap lemot',
+      'dampak fup rumah banyak perangkat',
+    ],
+    metaTitle: 'Wi-Fi 7 2026 Tetap Lemot? Efek FUP | Oxygen WiFi ID',
+    metaDescription:
+      'Router Wi-Fi 7 cuma mempercepat jaringan lokal. Pahami efek throttling FUP di minggu ke-3 pada rumah 8+ perangkat & cara memilih fiber tanpa FUP.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/hero-fiber.webp',
+    coverWidth: 1280,
+    coverHeight: 714,
+    coverAlt: 'Ilustrasi router Wi-Fi 7 modern dan perbandingan jalur fiber optik tanpa FUP',
+    isFeatured: true,
+    tawkContextLabel: 'Hot News: Konsultasi Fiber Tanpa FUP untuk Router Wi-Fi 7',
+    contentSections: [
+      {
+        id: 'tren-perangkat-wifi-7-di-2026',
+        heading: 'Gelombang Perangkat Wi-Fi 7 di 2026: MLO dan Kanal 320 MHz Makin Merakyat',
+        paragraphs: [
+          'Sepanjang 2026, chipset Wi-Fi 7 (IEEE 802.11be) tidak lagi terbatas pada laptop workstation kelas atas. Ponsel kelas menengah-atas, ultrabook kerja terbaru, hingga perangkat handheld gaming keluaran tahun ini sudah membawa dukungan fitur kunci seperti Multi-Link Operation (MLO), modulasi 4K-QAM, serta pelebaran kanal hingga 320 MHz pada spektrum tertentu.',
+          'Di lapangan, banyak pemilik rumah yang mengeluh WiFi terasa melambat langsung memutuskan membeli router Wi-Fi 7 seharga jutaan rupiah dengan harapan masalah beres seketika. Secara teknis, MLO memang membuat perangkat klien mampu menggabungkan pita frekuensi secara bersamaan sehingga transfer data lokal antar-perangkat (misalnya dari laptop ke NAS atau ke TV ruang keluarga) melesat jauh lebih rendah latensinya.',
+        ],
+      },
+      {
+        id: 'router-kencang-tidak-memperbesar-pipa-wan',
+        heading: 'Router Cepat Hanya Memperlebar Jalur Lokal, Bukan Menambah Kapasitas WAN',
+        paragraphs: [
+          'Di sinilah jebakan yang paling sering saya temui saat mengecek jaringan rumah pelanggan: mereka mengira angka "BE9300" atau "5.8 Gbps" di dus router akan otomatis mendongkrak kecepatan browsing ke internet. Faktanya, router Wi-Fi 7 hanya mengoptimalkan segmen udara di dalam rumah—antara gawai Anda menuju perangkat ONT/router.',
+          'Begitu paket data keluar dari port WAN ONT menuju jaringan operator (OLT), seluruh trafik tunduk pada profil bandwidth dan aturan Fair Usage Policy (FUP) dari penyedia layanan. Jika paket langganan Anda menerapkan kuota batas wajar bulanan—katakanlah 700 GB atau 1.000 GB—maka saat pemakaian keluarga menembus angka itu pada minggu ketiga atau keempat, server radius operator langsung menurunkan kecepatan (throttling) di sisi hulu. Sekencang apa pun router Wi-Fi 7 di meja Anda, ia tidak bisa menyedot bandwidth yang memang sedang dicekik dari pusat.',
+        ],
+        callout: {
+          label: 'Diagnosa Cepat Teknisi Lapangan',
+          text: 'Cara termudah membuktikan bottleneck berasal dari FUP atau router: colokkan laptop langsung ke port LAN 1 ONT memakai kabel Cat6 lalu jalankan speedtest di jam sepi (06.00 WIB). Bila hasil kabel juga mentok datar di 20–30 Mbps pada minggu ke-3/4, masalahnya bukan di router Wi-Fi Anda, melainkan profil FUP di sisi WAN.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'dampak-fup-pada-rumah-8-perangkat',
+        heading: 'Dampak Nyata Penurunan FUP pada Rumah dengan 8+ Perangkat Aktif',
+        paragraphs: [
+          'Untuk memetakan kebutuhan secara objektif, Anda sebaiknya terlebih dulu [[hitung kebutuhan bandwidth gabungan perangkat di rumah|/kalkulator-wifi]] sebelum memutuskan ganti router atau naik paket. Di bawah ini adalah gambaran dampak praktis yang terjadi pada rumah berisi 8+ perangkat serentak (2 laptop WFH, 1 Smart TV 4K, 1 konsol gaming, 2 CCTV cloud, dan 3 smartphone) ketika paket 100 Mbps terkena throttling FUP tahap pertama dan kedua:',
+        ],
+        table: {
+          caption: 'Simulasi dampak throttling FUP terhadap aktivitas serentak rumah 8+ perangkat',
+          headers: ['Kondisi Jalur (Paket 100 Mbps)', 'Speed Riil Efektif', 'WFH (2 Zoom HD)', 'Streaming 4K & CCTV', 'Gaming Online'],
+          rows: [
+            [
+              'Minggu 1–2 (Belum Kena FUP / Tanpa FUP)',
+              '90 – 100 Mbps',
+              'Lancar, audio & share screen jernih',
+              '4K HDR mulus + 2 CCTV stabil',
+              'Ping stabil tanpa lonjakan antrean',
+            ],
+            [
+              'Minggu 3 (Kena FUP Tahap 1 — Turun ~50%)',
+              '40 – 50 Mbps',
+              'Mulai terasa berat saat TV 4K aktif',
+              'TV 4K turun resolusi otomatis ke 1080p',
+              'Ping melonjak tiap ada upload CCTV/HP',
+            ],
+            [
+              'Minggu 4 (Kena FUP Tahap 2 — Turun ~75%)',
+              '15 – 25 Mbps',
+              'Kamera buram, suara patah-patah',
+              'Sering buffering, rekaman cloud delay',
+              'Lag & packet loss tinggi saat dipakai bareng',
+            ],
+          ],
+        },
+        subsections: [
+          {
+            heading: 'Sinergi Ideal: Perangkat Lokal Rapi + Jalur Fiber Bebas FUP',
+            paragraphs: [
+              'Investasi router Wi-Fi 6 atau Wi-Fi 7 baru benar-benar terasa nilainya apabila dipasangkan dengan jalur optik hulu yang tidak membatasi volume data bulanan. Bagi rumah tangga dengan banyak perangkat modern, memeriksa [[pilihan paket fiber optik tanpa batasan kuota FUP|/paket]] jauh lebih menentukan kestabilan harian dibanding sekadar mengejar spesifikasi antena router termahal.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah ganti ke router Wi-Fi 7 bisa menembus pembatasan kecepatan FUP dari ISP?',
+        answer:
+          'Tidak bisa. Pembatasan FUP diterapkan di sistem jaringan pusat penyedia layanan (sisi WAN). Router Wi-Fi 7 hanya meningkatkan kecepatan dan efisiensi komunikasi lokal antara gawai Anda dengan router di dalam rumah.',
+      },
+      {
+        question: 'Kapan sebenarnya rumah tangga perlu membeli router Wi-Fi 7 di 2026?',
+        answer:
+          'Upgrade ke Wi-Fi 7 masuk akal bila Anda sudah berlangganan fiber tanpa FUP minimal 200–400 Mbps, memiliki banyak laptop/HP generasi Wi-Fi 7, atau rutin memindahkan file besar secara lokal ke server NAS/PC kerja di dalam rumah.',
+      },
+      {
+        question: 'Bagaimana membedakan sinyal WiFi penuh tapi lambat karena FUP vs interferensi kanal?',
+        answer:
+          'Uji menggunakan kabel LAN langsung ke ONT. Jika lewat kabel kecepatannya penuh 100 Mbps sedangkan lewat WiFi lambat, berarti ada kendala interferensi atau posisi router. Jika lewat kabel pun kecepatannya tetap tertahan rendah di paruh akhir bulan, indikasi kuatnya adalah pemangkasan FUP.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kebutuhan Kecepatan WiFi',
+        description: 'Hitung beban riil 8+ perangkat rumah sebelum menentukan tier Mbps.',
+      },
+      {
+        href: '/paket',
+        label: 'Paket Fiber Optik Tanpa FUP OxygenWiFi.id',
+        description: 'Lihat opsi Stream 75–400 Mbps & Apartemen Prabayar bebas batas kuota.',
+      },
+    ],
+  },
+  {
+    id: 'hn-009',
+    slug: 'simulasi-biaya-internet-rumah-setahun-penuh',
+    title: 'Hitung-Hitungan Biaya WiFi Rumah Setahun: Harga Promo Brosur vs Tagihan Nett',
+    category: 'Panduan Provider',
+    publishedDate: '2026-12-08',
+    updatedDate: '2026-12-08',
+    readTime: '6 menit baca',
+    excerpt:
+      'Harga promo di brosur sering terlihat miring di 3 bulan pertama, tapi berapa tagihan nett selama 12 bulan penuh? Bedah komponen TCO WiFi rumah: biaya pasang, PPN 11%, sewa ONT, dan lonjakan tarif pasca-promo.',
+    targetKeyword: 'simulasi biaya wifi rumah setahun',
+    secondaryKeywords: [
+      'hitung tco internet rumah 12 bulan',
+      'harga promo wifi vs tagihan nett ppn',
+      'biaya sewa modem ont dan instalasi',
+    ],
+    metaTitle: 'Biaya WiFi Rumah Setahun: Promo vs Nett | Oxygen WiFi',
+    metaDescription:
+      'Simulasi TCO biaya WiFi rumah 12 bulan: instalasi, PPN 11%, sewa ONT, dan lonjakan tarif usai promo 3-6 bulan dibanding paket flat bulanan.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/banners/banner-stream-400.webp',
+    coverWidth: 1280,
+    coverHeight: 714,
+    coverAlt: 'Ilustrasi simulasi perbandingan total biaya internet rumah selama 12 bulan',
+    isFeatured: false,
+    tawkContextLabel: 'Hot News: Tanya Total Tagihan Nett & Promo Paket',
+    contentSections: [
+      {
+        id: 'mengapa-harus-hitung-tco-12-bulan',
+        heading: 'Mengapa Melihat Angka Brosur Bulan Pertama Saja Sering Menyesatkan?',
+        paragraphs: [
+          'Hampir setiap pekan di lapangan, saya mendengar cerita pelanggan baru yang baru menyadari tagihan internet bulan keempatnya melonjak 40–60% dibanding angka besar yang tertera di spanduk. Bukan selalu karena penipuan, melainkan karena pembaca tidak menghitung Total Cost of Ownership (TCO) selama 12 bulan penuh sebelum menandatangani formulir registrasi.',
+          'Dalam layanan fiber optik residensial, ada empat pos biaya yang membentuk tagihan nett sebenarnya: tarif dasar bulanan, pajak pertambahan nilai (PPN 11%), biaya sewa perangkat modem ONT (apakah sudah termasuk atau ditagihkan terpisah), serta biaya instalasi awal di bulan pertama. Sebelum mendaftar, biasakan membaca [[rincian biaya instalasi dan ketentuan perangkat ONT|/faq-pemasangan]] agar tidak ada komponen yang luput dari anggaran.',
+        ],
+      },
+      {
+        id: 'empat-komponen-pembentuk-tagihan-nett',
+        heading: 'Empat Komponen yang Wajib Masuk Kalkulasi Anggaran WiFi Anda',
+        paragraphs: [
+          'Saat membandingkan dua penawaran ISP dengan kecepatan sekelas (misalnya sama-sama 75–100 Mbps), gunakan empat daftar periksa berikut untuk menyetarakan perbandingannya secara adil:',
+        ],
+        bulletPoints: [
+          'Biaya instalasi awal (OTC): sebagian layanan membebankan Rp 250.000–Rp 500.000 di tagihan perdana, sementara program promo tertentu menggratiskan biaya pasang sesuai ketentuan area aktif.',
+          'Status PPN 11%: perhatikan tanda bintang kecil di brosur. Tarif pokok Rp 185.000 sebelum PPN berarti sekitar Rp 205.350 setelah PPN 11%; sedangkan paket prabayar tertentu (seperti paket apartemen mulai Rp 297.000) sudah mencantumkan harga bersih all-in termasuk PPN.',
+          'Biaya sewa perangkat ONT: pastikan modem dual-band sudah dipinjamkan selama masa berlangganan tanpa tambahan biaya sewa bulanan tersembunyi.',
+          'Durasi masa promo: apakah tarif berlaku flat selama periode berlangganan, atau hanya diskon pengenalan 3–6 bulan pertama lalu kembali ke harga normal yang jauh lebih mahal?',
+        ],
+      },
+      {
+        id: 'tabel-simulasi-tco-12-bulan',
+        heading: 'Simulasi Perbandingan 12 Bulan: Promo Berjangka vs Tarif Flat Bulanan',
+        paragraphs: [
+          'Tabel berikut menggambarkan ilustrasi riil (asumsi PPN 11% diterapkan pada seluruh tarif belum-pajak) antara skenario "Promo Berjangka 3 Bulan" yang kerap dipakai di pasar versus tarif flat perumahan Stream 75 Mbps (Rp 185.000 pokok) dan Stream 100 Mbps (Rp 199.000 pokok) dengan promo gratis instalasi:',
+        ],
+        table: {
+          caption: 'Ilustrasi Total Cost of Ownership (TCO) langganan WiFi rumah selama 12 bulan penuh',
+          headers: ['Komponen Biaya', 'Ilustrasi Promo Berjangka (3 Bln)', 'Stream 75 Flat (Estimasi Nett)', 'Stream 100 Flat (Estimasi Nett)'],
+          rows: [
+            ['Biaya Instalasi Awal', 'Rp 300.000 (sering kena PPN)', 'Rp 0 (promo gratis pasang*)', 'Rp 0 (promo gratis pasang*)'],
+            ['Bulan 1–3 (Tarif + PPN 11%)', '3 × Rp 188.700 = Rp 566.100', '3 × Rp 205.350 = Rp 616.050', '3 × Rp 220.890 = Rp 662.670'],
+            ['Bulan 4–12 (Tarif + PPN 11%)', '9 × Rp 333.000 = Rp 2.997.000', '9 × Rp 205.350 = Rp 1.848.150', '9 × Rp 220.890 = Rp 1.988.010'],
+            ['Sewa Modem ONT (12 Bln)', 'Sering terpisah / termasuk', 'Termasuk (Rp 0 tambahan)', 'Termasuk (Rp 0 tambahan)'],
+            ['Estimasi Total 12 Bulan', '± Rp 3.863.100 / tahun', '± Rp 2.464.200 / tahun', '± Rp 2.650.680 / tahun'],
+            ['Rata-Rata Riil per Bulan', '± Rp 321.925 / bulan', '± Rp 205.350 / bulan', '± Rp 220.890 / bulan'],
+          ],
+        },
+        callout: {
+          label: 'Pelajaran Utama dari Tabel TCO',
+          text: 'Promo berjangka yang terlihat Rp 15 ribu lebih murah di tiga bulan awal ternyata bisa menguras hingga Rp 1,2–1,4 juta lebih mahal dalam satu tahun penuh begitu tarif normal dan biaya instalasi dihitung. Selalu cek rata-rata nett 12 bulan, bukan angka bulan pertama.',
+          tone: 'sky',
+        },
+        subsections: [
+          {
+            heading: 'Cara Memverifikasi Total Tagihan Sebelum Aktivasi',
+            paragraphs: [
+              'Sebelum teknisi dijadwalkan datang, bandingkan segmen rumah tapak dan apartemen secara langsung melalui [[daftar harga paket WiFi rumah terbaru|/paket]]. Lalu tanyakan rincian total transfer pertama—termasuk pajak dan status promo instalasi untuk alamat Anda—via Live Chat agar semua angka tercatat transparan sejak awal.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah biaya admin pembayaran bank atau minimarket masuk dalam tagihan bulanan?',
+        answer:
+          'Biaya admin transaksi (biasanya Rp 2.500–Rp 5.000 tergantung kanal Virtual Account, QRIS, e-wallet, atau gerai ritel) ditentukan oleh penyedia kanal pembayaran masing-masing, di luar nominal invoice layanan internet.',
+      },
+      {
+        question: 'Kenapa harga paket perumahan dan apartemen bisa berbeda struktur PPN-nya?',
+        answer:
+          'Pada katalog OxygenWiFi.id, paket Apartemen & Close Area Sistem Prabayar (mulai Rp 297.000/bln) sudah disajikan all-in mencakup gratis instalasi (normal Rp 400.000), sewa ONT, dan PPN 11%. Untuk segmen perumahan Stream, konfirmasikan total nett plus PPN 11% dan promo gratis instalasi aktif bersama admin Live Chat sebelum pembayaran.',
+      },
+      {
+        question: 'Bagaimana jika pembayaran awal sudah masuk tetapi pemasangan tidak bisa dilakukan?',
+        answer:
+          'Bila instalasi batal karena kendala teknis lapangan atau ketiadaan slot ODP, tersedia jaminan pengembalian dana 100% tanpa potongan dengan estimasi proses maksimal 14 hari kerja.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/paket',
+        label: 'Daftar Harga Paket WiFi Rumah & Apartemen',
+        description: 'Bandingkan tarif Stream 75–400 Mbps & Apartemen Prabayar secara transparan.',
+      },
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ Pemasangan, Instalasi & Perangkat ONT',
+        description: 'Cek ketentuan teknis pemasangan, jaminan refund, dan cara bayar resmi.',
+      },
+    ],
+  },
+  {
+    id: 'hn-010',
+    slug: 'panduan-izin-pasang-wifi-apartemen-jakarta',
+    title:
+      'Panduan Izin Pasang WiFi di Apartemen & Kost: Kenapa Beda Gedung Beda Aturan Jalur Kabel?',
+    category: 'Info Layanan',
+    publishedDate: '2026-12-08',
+    updatedDate: '2026-12-08',
+    readTime: '6 menit baca',
+    excerpt:
+      'Kenapa pasang WiFi di satu apartemen selesai dalam sehari, sedangkan di gedung sebelahnya butuh surat izin Building Management? Pahami beda jalur FTTH terbuka vs kelolaan BM, dokumen IKT, dan risiko kontrak 12 bulan.',
+    targetKeyword: 'izin pasang wifi apartemen dan kost',
+    secondaryKeywords: [
+      'surat izin kerja teknisi apartemen ikt',
+      'aturan building management pasang internet',
+      'wifi apartemen tanpa penalti putus kontrak',
+    ],
+    metaTitle: 'Izin Pasang WiFi Apartemen & Kost | Oxygen WiFi ID',
+    metaDescription:
+      'Panduan teknis jalur fiber terbuka vs kelolaan Building Management (BM), syarat IKT, dan risiko penalti kontrak pasang WiFi di apartemen & kost.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/oxygen/news-3.webp',
+    coverWidth: 720,
+    coverHeight: 402,
+    coverAlt: 'Ilustrasi panduan izin pemasangan WiFi fiber optik di gedung apartemen dan kost',
+    isFeatured: false,
+    tawkContextLabel: 'Hot News: Cek Aturan Gedung & Pasang WiFi Apartemen',
+    contentSections: [
+      {
+        id: 'beda-jalur-ftth-terbuka-vs-kelolaan-bm',
+        heading: 'Beda Jalur FTTH Terbuka vs Infrastruktur Internal Kelolaan Building Management (BM)',
+        paragraphs: [
+          'Pengalaman memasang internet di rumah tapak berbeda jauh dengan gedung bertingkat. Di perumahan terbuka, teknisi tinggal menarik kabel drop optik dari tiang ODP di depan jalan menuju plafon rumah pelanggan. Sebaliknya, di apartemen dan gedung kost eksklusif, seluruh jalur utilitas vertikal (riser/shaft koridor) berada di bawah pengawasan ketat Building Management (BM) demi kerapian estetika, standar keselamatan kebakaran (fire-stop), dan kapasitas tray kabel.',
+          'Secara teknis lapangan, gedung hunian vertikal terbagi menjadi dua skema besar: gedung berjalur FTTH terbuka di mana beberapa ISP diizinkan menanam ODP lantai masing-masing, serta gedung "close area" yang jaringan in-building fiber-nya dikelola secara terpusat oleh pengelola gedung atau mitra infrastruktur internal. Perbedaan arsitektur inilah yang menyebabkan prosedur izin masuk, jadwal pengerjaan, hingga struktur biaya akses gedung bisa berbeda meski dua gedung berdiri bersebelahan di ruas jalan yang sama.',
+        ],
+        table: {
+          caption: 'Perbandingan teknis jalur pemasangan di hunian terbuka vs gedung kelolaan BM',
+          headers: ['Aspek Teknis', 'Jalur FTTH Terbuka', 'Jalur In-Building / Kelolaan BM'],
+          rows: [
+            ['Sumber Tarikan Kabel', 'Langsung dari ODP tiang / shaft ISP', 'Melalui jaringan riser/patch panel milik pengelola gedung'],
+            ['Perizinan Kerja', 'Cukup izin pemilik rumah / pengelola kost', 'Wajib Surat Izin Kerja Teknisi (IKT) dari kantor BM'],
+            ['Jam Kerja Teknisi', 'Lebih fleksibel (termasuk akhir pekan)', 'Umumnya dibatasi jam operasional BM (Senin–Sabtu kerja)'],
+            ['Pekerjaan Fisik di Unit', 'Tarik kabel baru ke titik ONT', 'Aktivasi cepat lewat port wall-socket/roset bila sudah siap'],
+          ],
+        },
+      },
+      {
+        id: 'dokumen-standar-dan-prosedur-ikt',
+        heading: 'Dokumen Standar yang Diminta Pengelola Gedung (IKT & Identitas Unit)',
+        paragraphs: [
+          'Agar teknisi tidak tertahan di pos sekuriti atau resepsionis lobi pada hari pemasangan, siapkan kelengkapan administrasi berikut satu hingga dua hari sebelum jadwal kunjungan. Anda juga dapat membaca [[syarat pemasangan WiFi untuk hunian sewa dan kost|/faq-pemasangan]] untuk mengecek persiapan dasar di sisi unit:',
+        ],
+        bulletPoints: [
+          'Surat Izin Kerja Teknisi (IKT / Working Permit): formulir resmi dari kantor pengelola gedung yang mencantumkan tanggal pengerjaan, nomor unit/tower, dan daftar nama teknisi beserta kartu identitas mereka.',
+          'Identitas penghuni & bukti hak huni: salinan KTP penghuni aktif; bagi penyewa unit, beberapa BM meminta salinan perjanjian sewa singkat atau surat kuasa/persetujuan tertulis dari pemilik unit (owner).',
+          'Status kewajiban iuran unit: sebagian pengelola gedung mensyaratkan tidak ada tunggakan IPL/service charge sebelum menerbitkan izin kerja teknis di dalam unit.',
+          'Aturan deposit kerja (bila diterapkan gedung): beberapa manajemen gedung menerapkan ketentuan uang jaminan pengerjaan sementara atau biaya akses pengelola yang sifatnya mengikuti kebijakan internal masing-masing gedung—pastikan konfirmasi dulu lewat tim Live Chat sebelum hari-H.',
+        ],
+        callout: {
+          label: 'Tips Praktis untuk Penghuni Kost',
+          text: 'Di rumah kost atau co-living, tanyakan terlebih dahulu kepada pemilik kost apakah tersedia jalur lubang kabel menuju kamar serta apakah kamar boleh menarik sambungan fiber pribadi terpisah dari WiFi bersama milik kost.',
+          tone: 'emerald',
+        },
+      },
+      {
+        id: 'risiko-kontrak-12-bulan-bagi-penyewa',
+        heading: 'Risiko Denda Putus Kontrak 12 Bulan Saat Pindah Unit & Solusi Prabayar',
+        paragraphs: [
+          'Kesalahan paling mahal yang sering dialami penyewa apartemen dan penghuni kost adalah mendaftar layanan pascabayar yang menyertakan klausul masa berlangganan minimum 12 bulan. Ketika kontrak sewa unit selesai di bulan ke-6 atau kantor memindahkan lokasi tugas ke kota lain, pelanggan terpaksa membayar denda pemutusan dini (early termination fee) atau menanggung sisa tagihan hingga akhir tahun.',
+          'Karena profil hunian sewa bersifat dinamis, memilih [[layanan WiFi apartemen prabayar tanpa kontrak tahunan|/apartemen-prabayar]] memberi keleluasaan jauh lebih tinggi. Dengan sistem bayar di muka per bulan (all-in mencakup gratis instalasi, sewa ONT, dan PPN 11%), Anda terbebas dari tagihan menumpuk maupun penalti kontrak saat jadwal pindah datang lebih cepat. Karena status cakupan tiap tower dan kebijakan BM dapat berubah sewaktu-waktu, selalu konfirmasikan nama gedung serta nomor tower Anda langsung melalui Live Chat sebelum mendaftar.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Mengapa pemasangan WiFi di apartemen tidak selalu bisa dilakukan hari Minggu atau malam hari?',
+        answer:
+          'Mayoritas Building Management (BM) membatasi aktivitas teknisi eksternal dan pembukaan ruang shaft utilitas hanya pada jam kerja operasional (umumnya Senin–Jumat atau Sabtu siang) demi menjaga keamanan serta kenyamanan penghuni gedung.',
+      },
+      {
+        question: 'Apakah penyewa unit apartemen boleh mendaftar WiFi atas nama sendiri?',
+        answer:
+          'Boleh. Penyewa dapat mendaftar menggunakan KTP pribadi, namun pada gedung tertentu pihak BM meminta surat persetujuan singkat atau salinan perjanjian sewa dari pemilik unit sebagai syarat penerbitan Izin Kerja Teknisi (IKT).',
+      },
+      {
+        question: 'Bagaimana cara mengecek apakah gedung apartemen atau kost saya sudah bisa dipasang hari ini?',
+        answer:
+          'Klik tombol Live Chat di bawah dan informasikan nama gedung, tower, lantai, atau alamat kost Anda. Tim sales akan memeriksa status infrastruktur dan prosedur BM terbaru secara real-time.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/apartemen-prabayar',
+        label: 'Layanan WiFi Apartemen Prabayar Tanpa Kontrak',
+        description: 'Cek tarif mulai Rp 297rb/bln all-in gratis instalasi, sewa ONT & PPN 11%.',
+      },
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ & Syarat Pemasangan WiFi',
+        description: 'Lihat panduan administrasi, jadwal teknisi, dan pengembalian dana.',
       },
     ],
   },

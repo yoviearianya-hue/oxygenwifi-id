@@ -157,7 +157,7 @@ export default async function ApartmentMallPage() {
           </div>
         </section>
 
-        <ApartmentDirectoryClient apartments={cms.apartments} />
+        <ApartmentDirectoryClient />
       </div>
     </div>
   );

@@ -121,7 +121,10 @@ export async function generateMetadata({
   const imageUrl = `${BASE_URL}${article.coverImage}`;
 
   return {
-    title: article.metaTitle,
+    title:
+      article.metaTitle.length <= 60
+        ? { absolute: article.metaTitle }
+        : article.metaTitle,
     description: article.metaDescription,
     keywords: [article.targetKeyword, ...(article.secondaryKeywords ?? [])],
     alternates: {
@@ -169,8 +172,13 @@ export default async function HotNewsDetailPage({
 
   const relatedArticles = getRelatedHotNews(article.slug, 3);
   const canonicalUrl = `${BASE_URL}/hot-news/${article.slug}`;
-  const publishedIso = toIsoDateWib(article.publishedDate);
-  const modifiedIso = toIsoDateWib(article.updatedDate ?? article.publishedDate);
+  const datePublishedValue = article.publisherName
+    ? article.publishedDate
+    : toIsoDateWib(article.publishedDate);
+  const dateModifiedValue = article.publisherName
+    ? (article.updatedDate ?? article.publishedDate)
+    : toIsoDateWib(article.updatedDate ?? article.publishedDate);
+  const publisherDisplayName = article.publisherName ?? SITE_CONFIG.legalCorporateName;
 
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -199,8 +207,8 @@ export default async function HotNewsDetailPage({
             height: article.coverHeight,
           },
         ],
-        datePublished: publishedIso,
-        dateModified: modifiedIso,
+        datePublished: datePublishedValue,
+        dateModified: dateModifiedValue,
         author: {
           '@type': 'Organization',
           name: article.author,
@@ -208,7 +216,7 @@ export default async function HotNewsDetailPage({
         },
         publisher: {
           '@type': 'Organization',
-          name: SITE_CONFIG.legalCorporateName,
+          name: publisherDisplayName,
           url: `${BASE_URL}/`,
           logo: {
             '@type': 'ImageObject',
@@ -627,7 +635,7 @@ export default async function HotNewsDetailPage({
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
                   >
                     <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-                    <span>Cek Area via Live Chat</span>
+                    <span>Tanya Ketersediaan Jaringan &amp; Promo via Live Chat</span>
                   </TawkChatButton>
                   <a
                     href={SITE_CONFIG.whatsappUrl}

@@ -19,6 +19,10 @@ import { toJsonLd } from '@/lib/structured-data';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { ApartmentDirectoryClient } from '@/components/ApartmentDirectoryClient';
+import {
+  TOTAL_APARTMENT_AREAS,
+  TOTAL_APARTMENT_CLUSTERS,
+} from '@/data/apartmentAreas';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,9 +73,9 @@ const APARTMENT_FAQS = [
       'Ya. Harga resmi paket Apartemen & Close Area Sistem Prabayar Oxygen.id (75 Mbps Rp 297rb, 100 Mbps Rp 350rb, 150 Mbps Rp 450rb, 200 Mbps Rp 540rb per bulan) sudah termasuk gratis biaya instalasi (normal Rp 400.000), sewa perangkat modem ONT WiFi, dan PPN 11% dengan harga tetap tidak berubah.',
   },
   {
-    question: 'Apartemen mana saja di Jakarta yang sudah terjangkau jaringan Oxygen.id?',
+    question: 'Area apartemen dan cluster mana saja yang tercakup layanan Oxygen.id?',
     answer:
-      'Beberapa gedung mitra populer di Jakarta antara lain Cervino Village (Tebet), Kalibata City Residence (Pancoran, Jakarta Selatan), Bassura City (Jatinegara, Jakarta Timur), Taman Anggrek Residences (Grogol, Jakarta Barat), dan Green Bay Pluit (Jakarta Utara)—serta apartemen lain di BSD, Bekasi, Bandung, dan Surabaya. Anda juga bisa mengecek gedung lain melalui Live Chat.',
+      'Cakupan mencakup berbagai gedung apartemen, pusat komersial, dan cluster close area seperti jaringan ITC, Capitol Park Residence, Niffaro Park, South Hills Kuningan, Kensington Kelapa Gading, Mansion Pasar Baru, Apartment Cervino, Kemang Village Residence, The Wave Apartment, Ciputra International, Grand Kamala Lagoon, Summarecon Bekasi, Grand Dhika City Jatiwarna, Metland, Sinar Mas Land (BSD City), Symphonia, M Town, Pondok Hijau Golf, Gading Serpong, Aeropolis, hingga Evenciio & Louvin Jatinangor. Konfirmasikan unit/tower Anda melalui Live Chat.',
   },
   {
     question: 'Bagaimana jika saya berencana tinggal penuh setahun, apakah ada opsi lebih hemat?',
@@ -87,16 +91,19 @@ const APARTMENT_FAQS = [
 
 const EXTRA_JAKARTA_AREAS = [
   {
-    region: 'Jakarta Selatan',
-    spots: 'Cervino Village (Tebet), Kalibata City Residence (Pancoran), area Rasuna/Setiabudi, Kemang, dan Mampang (verifikasi per tower via Live Chat).',
+    region: 'Jakarta & Pusat Komersial',
+    spots:
+      'Capitol Park Residence, South Hills Kuningan, Niffaro Park, Apartment Cervino, Kemang Village Residence, The Wave Apartment, Ciputra International, Kensington Kelapa Gading, Mansion Pasar Baru, Lanud Halim, serta jaringan ITC & Harco.',
   },
   {
-    region: 'Jakarta Timur & Pusat',
-    spots: 'Bassura City Apartment & Mall (Jatinegara), koridor MT Haryono – Cawang, serta apartemen mitra area Sudirman/Thamrin & Kemayoran.',
+    region: 'BSD City, Gading Serpong & Tangerang',
+    spots:
+      'Sinar Mas Land (D\'Branz, Casa De Parco, Saveria, Marigold, Foresta, Greenwich Park, The Eminent, The Icon, The Avani, Tabebuya, The Mozia, The Zora, Tanakayu, Savasa), Symphonia, M Town Signature/Residence, Pondok Hijau Golf, Springs, Gading Serpong, Scientia, dan Aeropolis.',
   },
   {
-    region: 'Jakarta Barat & Utara',
-    spots: 'Taman Anggrek Residences (Grogol Petamburan), Green Bay Pluit & Baywalk Mall (Penjaringan), serta area Kelapa Gading.',
+    region: 'Bekasi, Depok, Bogor & Sekitarnya',
+    spots:
+      'Summarecon Bekasi, Grand Kamala Lagoon, Grand Dhika City Jatiwarna, Metland, Griya Timur Indah Tambun Selatan, Apartement Dave, Evenciio Apartemen, Mall Boxies Bogor, Teras Country, dan Apartemen Louvin Jatinangor.',
   },
 ];
 
@@ -112,9 +119,6 @@ export default async function WifiApartemenPrabayarPage() {
     .filter((p) => p.billing_cycle === 'yearly')
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
 
-  const jakartaApartmentsCount = cms.apartments.filter((a) =>
-    a.city.toLowerCase().includes('jakarta')
-  ).length;
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 
   const schemaGraph = {
@@ -457,16 +461,17 @@ export default async function WifiApartemenPrabayarPage() {
           </div>
         </section>
 
-        {/* Jakarta Apartment Coverage Highlights */}
+        {/* Apartment & Close Area Coverage Highlights */}
         <section id="daftar-apartemen" className="scroll-mt-28 space-y-6">
           <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A1D20]">
-              Sebaran Apartemen Terjangkau di Jakarta ({jakartaApartmentsCount}+ Gedung Mitra Utama)
+              Sebaran Area &amp; Cluster Apartemen ({TOTAL_APARTMENT_AREAS} Area •{' '}
+              {TOTAL_APARTMENT_CLUSTERS} Cluster)
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-              Berikut ringkasan koridor gedung apartemen dan mixed-use yang umum dilayani jaringan
-              fiber Oxygen.id di DKI Jakarta. Gunakan direktori interaktif di bawah untuk memfilter
-              kota atau nama gedung Anda.
+              Berikut ringkasan kawasan apartemen, pusat komersial, dan cluster close area yang
+              dilayani jaringan fiber Oxygen.id. Gunakan pencarian interaktif di bawah untuk
+              memfilter Area maupun Cluster Anda.
             </p>
             <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
               {EXTRA_JAKARTA_AREAS.map((item) => (
@@ -481,7 +486,7 @@ export default async function WifiApartemenPrabayarPage() {
             </div>
           </div>
 
-          <ApartmentDirectoryClient apartments={cms.apartments} />
+          <ApartmentDirectoryClient />
         </section>
 
         {/* Cross-linking strip */}

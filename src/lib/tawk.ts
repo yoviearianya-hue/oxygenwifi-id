@@ -74,6 +74,17 @@ export function openTawkChat(
     return;
   }
 
+  // Fallback: scroll mulus ke tombol/widget chat di pojok bawah bila Tawk.to belum siap
+  const chatWidgetEl =
+    document.getElementById('live-chat-widget') ||
+    document.querySelector<HTMLElement>('[data-live-chat-widget="true"]');
+  if (chatWidgetEl) {
+    chatWidgetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    chatWidgetEl.focus?.({ preventScroll: true });
+  } else {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  }
+
   // Simpan paket terbaru & buka otomatis saat script async Tawk.to selesai dimuat
   if (trimmedPackage) {
     pendingPackageName = trimmedPackage;

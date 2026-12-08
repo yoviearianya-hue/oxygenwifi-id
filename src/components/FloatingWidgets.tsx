@@ -68,6 +68,8 @@ export function FloatingWidgets() {
 
       {/* Custom Floating Live Chat Pill Button (Tawk.to — OxygenWiFi.id Theme) */}
       <button
+        id="live-chat-widget"
+        data-live-chat-widget="true"
         type="button"
         onClick={() => openTawkChat('floating_live_chat_button')}
         aria-label="Chat Sales / Cek Area — Online OxygenWiFi.id"
