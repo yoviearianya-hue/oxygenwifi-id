@@ -1062,7 +1062,7 @@ export function WifiCalculatorClient({ packages }: WifiCalculatorClientProps) {
                 </Link>
 
                 <Link
-                  href="/wifi-apartemen-prabayar-oxygen"
+                  href="/apartemen-prabayar"
                   className={`group flex items-start justify-between gap-3 rounded-xl border p-3 transition-all ${
                     segment === 'apartemen'
                       ? 'border-sky-600 bg-sky-50/80'

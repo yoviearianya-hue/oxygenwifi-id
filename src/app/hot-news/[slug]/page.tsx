@@ -120,15 +120,22 @@ export async function generateMetadata({
   const modifiedIso = toIsoDateWib(article.updatedDate ?? article.publishedDate);
   const imageUrl = `${BASE_URL}${article.coverImage}`;
 
+  const hasBrandInTitle =
+    article.metaTitle.includes('OxygenWiFi') || article.metaTitle.includes('Oxygen WiFi');
+
   return {
     title:
-      article.metaTitle.length <= 60
+      hasBrandInTitle || article.metaTitle.length <= 60
         ? { absolute: article.metaTitle }
         : article.metaTitle,
     description: article.metaDescription,
     keywords: [article.targetKeyword, ...(article.secondaryKeywords ?? [])],
     alternates: {
       canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
     openGraph: {
       title: article.title,

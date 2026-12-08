@@ -1,4 +1,5 @@
 import React from 'react';
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -120,6 +121,10 @@ export default async function WifiApartemenPrabayarPage() {
     .sort((a, b) => a.speed_mbps - b.speed_mbps);
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+  const headerStore = await headers();
+  const reqPath = headerStore.get('x-pathname') || '';
+  const activePageUrl =
+    reqPath === '/apartemen-prabayar' ? `${baseUrl}/apartemen-prabayar` : PAGE_URL;
 
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -133,13 +138,13 @@ export default async function WifiApartemenPrabayarPage() {
             '@type': 'ListItem',
             position: 3,
             name: 'WiFi Apartemen Prabayar Oxygen',
-            item: PAGE_URL,
+            item: activePageUrl,
           },
         ],
       },
       {
         '@type': 'Service',
-        '@id': `${PAGE_URL}#service-apartemen-prabayar`,
+        '@id': `${activePageUrl}#service-apartemen-prabayar`,
         name: 'WiFi Apartemen Prabayar Oxygen.id (Mulai Rp 297.000/bulan)',
         serviceType: 'Prepaid In-Building Fiber Optic Internet',
         description:
@@ -159,7 +164,7 @@ export default async function WifiApartemenPrabayarPage() {
       },
       {
         '@type': 'FAQPage',
-        '@id': `${PAGE_URL}#faq`,
+        '@id': `${activePageUrl}#faq`,
         mainEntity: APARTMENT_FAQS.map((item) => ({
           '@type': 'Question',
           name: item.question,

@@ -14,6 +14,7 @@ import {
   Newspaper,
   ShieldCheck,
   Sparkles,
+  Wifi,
 } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { formatHotNewsDate, getAllHotNews } from '@/data/hotNews';
@@ -33,9 +34,25 @@ import { TawkChatButton } from '@/components/TawkChatButton';
 
 export const dynamic = 'force-dynamic';
 
+const HOME_CANONICAL_URL = `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/`;
+
 export const metadata: Metadata = {
-  title: SITE_CONFIG.seo.homeTitle,
+  title: {
+    absolute: SITE_CONFIG.seo.homeTitle,
+  },
   description: SITE_CONFIG.seo.homeDescription,
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: SITE_CONFIG.seo.homeTitle,
+    description: SITE_CONFIG.seo.homeDescription,
+    url: HOME_CANONICAL_URL,
+    siteName: SITE_CONFIG.brandName,
+    locale: 'id_ID',
+    type: 'website',
+  },
 };
 
 const REGISTRATION_FLOW = [
@@ -854,6 +871,120 @@ export default async function HomePage() {
                 Kebijakan Privasi (Privacy)
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+      {/* 9. Panduan & Layanan Internet Oxygen (Crawl Hub Sebelum Footer) */}
+      <section
+        aria-labelledby="crawl-hub-heading"
+        className="py-12 bg-[#F5F7FA] border-t border-slate-200/80"
+      >
+        <div className="oxy-container">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
+                Navigasi Cepat Layanan &amp; Edukasi
+              </p>
+              <h2
+                id="crawl-hub-heading"
+                className="mt-1 text-xl sm:text-2xl font-extrabold text-[#1A1D20]"
+              >
+                Panduan &amp; Layanan Internet Oxygen
+              </h2>
+            </div>
+            <Link
+              href="/kalkulator-wifi"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
+            >
+              <span>Hitung Kebutuhan Mbps di Kalkulator WiFi</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Link
+              href="/paket"
+              className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] hover:shadow-md transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2.5">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#C23B00]">
+                  <Wifi className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#1A1D20] group-hover:text-[#C23B00] leading-snug transition-colors">
+                  Daftar Harga Paket WiFi Rumah Unlimited
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Katalog lengkap paket perumahan Stream 75–400 Mbps 100% fiber optik tanpa FUP.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00]">
+                <span>Lihat Semua Paket</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/apartemen-prabayar"
+              className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-sky-600 hover:shadow-md transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2.5">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+                  <Building2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#1A1D20] group-hover:text-sky-700 leading-snug transition-colors">
+                  Paket WiFi Apartemen Prabayar Tanpa Kontrak
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Internet apartemen fleksibel mulai Rp 297rb/bln, gratis instalasi, ONT &amp; PPN 11%.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-sky-700">
+                <span>Cek Apartemen Prabayar</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/faq-pemasangan"
+              className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-emerald-600 hover:shadow-md transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2.5">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <HelpCircle className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#1A1D20] group-hover:text-emerald-700 leading-snug transition-colors">
+                  Syarat, Biaya Pasang &amp; Ketentuan Perangkat ONT
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Informasi lengkap proses registrasi, instalasi kabel fiber, hingga garansi pengembalian dana.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700">
+                <span>Baca FAQ Pemasangan</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/hot-news"
+              className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] hover:shadow-md transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2.5">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                  <Flame className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#1A1D20] group-hover:text-[#C23B00] leading-snug transition-colors">
+                  Artikel &amp; Tips Jaringan Fiber Optik 2026
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Panduan teknis Wi-Fi 7, efek FUP, hitung biaya setahun, dan tips sinyal rumah 2 lantai.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00]">
+                <span>Jelajahi Hot News</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

@@ -3,17 +3,49 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, BookOpen, Calculator } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 
 export const dynamic = 'force-dynamic';
+
+const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+const PAGE_URL = `${BASE_URL}/paket`;
 
 export const metadata: Metadata = {
   title: 'Semua Paket & Harga Internet Unlimited',
   description:
     'Daftar lengkap paket resmi OxygenWiFi.id: Perumahan Stream 75–400 Mbps mulai Rp 185rb/bln dan Apartemen / Close Area Prabayar mulai Rp 297rb/bln atau Yearly Rp 2,97jt/thn Bebas FUP.',
   alternates: {
-    canonical: '/paket',
+    canonical: PAGE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Semua Paket & Harga Internet Unlimited | OxygenWiFi.id',
+    description:
+      'Katalog lengkap paket WiFi rumah Stream 75–400 Mbps mulai Rp 185rb/bln dan paket apartemen prabayar mulai Rp 297rb/bln tanpa FUP.',
+    url: PAGE_URL,
+    siteName: SITE_CONFIG.brandName,
+    locale: 'id_ID',
+    type: 'website',
+    images: [
+      {
+        url: `${BASE_URL}/images/banners/banner-stream-400.jpg`,
+        width: 1280,
+        height: 714,
+        alt: 'Daftar Paket dan Harga OxygenWiFi.id',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Semua Paket & Harga Internet Unlimited | OxygenWiFi.id',
+    description:
+      'Paket WiFi rumah Stream 75–400 Mbps dan apartemen prabayar bebas FUP mulai Rp 185rb/bln.',
+    images: [`${BASE_URL}/images/banners/banner-stream-400.jpg`],
   },
 };
 

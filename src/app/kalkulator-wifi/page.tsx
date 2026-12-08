@@ -4,11 +4,13 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
+  Building2,
   Calculator,
   ChevronDown,
   HelpCircle,
   MapPin,
   MessageCircle,
+  Wifi,
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { readCmsStore } from '@/lib/cms-store';
@@ -33,6 +35,10 @@ export const metadata: Metadata = {
     'Hitung kebutuhan kecepatan WiFi rumah secara real-time berdasarkan jumlah HP, laptop WFH, TV 4K, CCTV, gaming, dan lantai bangunan. Lengkap dengan panduan 50–200 Mbps.',
   alternates: {
     canonical: PAGE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   openGraph: {
     title: 'Kalkulator Kecepatan WiFi Rumah (50, 100, atau 200 Mbps) | OxygenWiFi.id',
@@ -848,6 +854,101 @@ export default async function KalkulatorWifiPage() {
               </TawkChatButton>
             </div>
           </aside>
+
+          {/* Crawl Hub Footer Links — Direct Text Anchors ke /paket, /apartemen-prabayar, /faq-pemasangan */}
+          <section
+            aria-labelledby="kalkulator-crawl-hub-heading"
+            className="mt-10 pt-8 border-t border-slate-200 space-y-4"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
+                  Langkah Lanjutan Setelah Menghitung Kecepatan
+                </p>
+                <h2
+                  id="kalkulator-crawl-hub-heading"
+                  className="mt-1 text-lg sm:text-xl font-extrabold text-[#1A1D20]"
+                >
+                  Panduan &amp; Layanan Internet Oxygen Terkait
+                </h2>
+              </div>
+              <Link
+                href="/hot-news"
+                className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00] hover:underline"
+              >
+                <span>Artikel &amp; Tips Jaringan Fiber Optik 2026</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Link
+                href="/paket"
+                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 hover:border-[#C23B00] hover:bg-orange-50/40 transition-all flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#C23B00]">
+                    <Wifi className="h-4 w-4" aria-hidden="true" />
+                    <span>Paket WiFi Rumah</span>
+                  </div>
+                  <div className="text-sm font-extrabold text-[#1A1D20] group-hover:text-[#C23B00] leading-snug">
+                    Daftar Harga Paket WiFi Rumah Unlimited
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Bandingkan paket Stream 75–400 Mbps tanpa FUP sesuai hasil kalkulator Anda.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00]">
+                  <span>Buka Halaman Paket</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <Link
+                href="/apartemen-prabayar"
+                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 hover:border-sky-600 hover:bg-sky-50/40 transition-all flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-700">
+                    <Building2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Apartemen &amp; Close Area</span>
+                  </div>
+                  <div className="text-sm font-extrabold text-[#1A1D20] group-hover:text-sky-700 leading-snug">
+                    Paket WiFi Apartemen Prabayar Tanpa Kontrak
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Solusi prabayar mulai Rp 297rb/bln all-in instalasi, sewa ONT, dan PPN 11%.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-sky-700">
+                  <span>Lihat Paket Apartemen</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <Link
+                href="/faq-pemasangan"
+                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 hover:border-emerald-600 hover:bg-emerald-50/40 transition-all flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
+                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Panduan Instalasi</span>
+                  </div>
+                  <div className="text-sm font-extrabold text-[#1A1D20] group-hover:text-emerald-700 leading-snug">
+                    Syarat, Biaya Pasang &amp; Ketentuan Perangkat ONT
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Cek alur pemasangan fiber optik, syarat unit sewa, serta ketentuan perangkat modem ONT.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700">
+                  <span>Baca FAQ Pemasangan</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </div>
+          </section>
         </article>
       </div>
     </div>

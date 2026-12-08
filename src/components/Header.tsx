@@ -38,7 +38,7 @@ const PAKET_ITEMS: PaketNavItem[] = [
     accent: 'text-[#C23B00] bg-orange-50',
   },
   {
-    href: '/wifi-apartemen-prabayar-oxygen',
+    href: '/apartemen-prabayar',
     title: 'WiFi Apartemen Prabayar (Rp 297rb/bln)',
     subtitle: 'Tanpa kontrak 1 tahun • Gratis instalasi, ONT & PPN 11%',
     icon: Building2,
@@ -77,6 +77,11 @@ interface BantuanNavItem {
 
 const BANTUAN_ITEMS: BantuanNavItem[] = [
   {
+    href: '/faq-pemasangan',
+    title: 'FAQ Pemasangan & ONT',
+    subtitle: 'Syarat pasang, biaya instalasi & ketentuan perangkat ONT',
+  },
+  {
     href: '/tentang-kami',
     title: 'Tentang Kami',
     subtitle: 'Profil OxygenWiFi.id & MoraRepublic (PT Ekamas Mora Republik Tbk)',
@@ -93,7 +98,7 @@ const BANTUAN_ITEMS: BantuanNavItem[] = [
   },
   {
     href: '/bantuan/faq',
-    title: 'FAQ',
+    title: 'FAQ Lengkap Layanan',
     subtitle: 'Jawaban cepat seputar paket, registrasi & garansi',
   },
   {
@@ -136,10 +141,17 @@ export function Header() {
             </Link>
             <span className="hidden sm:inline text-slate-600 select-none">|</span>
             <Link
-              href="/paket/apartment-mall"
+              href="/apartemen-prabayar"
               className="hidden sm:inline hover:text-[#FF6B24] transition-colors font-medium"
             >
-              Apartemen &amp; Close Area
+              Apartemen Prabayar
+            </Link>
+            <span className="hidden md:inline text-slate-600 select-none">|</span>
+            <Link
+              href="/faq-pemasangan"
+              className="hidden md:inline hover:text-[#FF6B24] transition-colors font-medium"
+            >
+              FAQ Pemasangan
             </Link>
           </div>
           <div className="flex items-center gap-2">
@@ -190,15 +202,16 @@ export function Header() {
               className="relative"
               onMouseEnter={() => setOpenDropdown('paket')}
               onMouseLeave={() => setOpenDropdown(null)}
+              onFocus={() => setOpenDropdown('paket')}
             >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenDropdown(openDropdown === 'paket' ? null : 'paket')
-                }
+              <Link
+                href="/paket"
+                onClick={() => setOpenDropdown(null)}
                 aria-expanded={openDropdown === 'paket'}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                  pathname.startsWith('/paket') || openDropdown === 'paket'
+                  pathname.startsWith('/paket') ||
+                  pathname.startsWith('/apartemen-prabayar') ||
+                  openDropdown === 'paket'
                     ? 'text-[#C23B00] bg-orange-50/70'
                     : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
                 }`}
@@ -209,90 +222,97 @@ export function Header() {
                     openDropdown === 'paket' ? 'rotate-180' : ''
                   }`}
                 />
-              </button>
+              </Link>
 
-              {openDropdown === 'paket' && (
-                <div className="absolute left-0 top-full pt-2 w-[620px] z-50">
-                  <div className="rounded-2xl bg-white shadow-2xl border border-slate-200/90 p-5 grid grid-cols-12 gap-4">
-                    <div className="col-span-7 flex flex-col gap-1.5">
-                      <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        Pilihan Layanan OxygenWiFi.id
+              <div
+                className={`absolute left-0 top-full pt-2 w-[620px] z-50 transition-all duration-150 ${
+                  openDropdown === 'paket'
+                    ? 'opacity-100 visible pointer-events-auto translate-y-0'
+                    : 'opacity-0 invisible pointer-events-none -translate-y-1'
+                }`}
+              >
+                <div className="rounded-2xl bg-white shadow-2xl border border-slate-200/90 p-5 grid grid-cols-12 gap-4">
+                  <div className="col-span-7 flex flex-col gap-1.5">
+                    <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Pilihan Layanan OxygenWiFi.id
+                    </p>
+                    {PAKET_ITEMS.map((item) => {
+                      const Icon = item.icon;
+                      const inner = (
+                        <>
+                          <div
+                            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${item.accent}`}
+                          >
+                            <Icon className="h-4.5 w-4.5" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500] transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-slate-500">{item.subtitle}</div>
+                          </div>
+                        </>
+                      );
+                      return item.openChat ? (
+                        <button
+                          key={item.title}
+                          type="button"
+                          onClick={() => {
+                            setOpenDropdown(null);
+                            openTawkChat('header_dropdown', 'click_cek_area');
+                          }}
+                          className="cursor-pointer group flex items-start gap-3 rounded-xl p-2.5 text-left hover:bg-orange-50/70 transition-colors"
+                        >
+                          {inner}
+                        </button>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpenDropdown(null)}
+                          className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-orange-50/70 transition-colors"
+                        >
+                          {inner}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                  <div className="col-span-5 rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#FF5500]/90 p-4 text-white flex flex-col justify-between">
+                    <div>
+                      <div className="mb-3">
+                        <OxygenPoweredLogo surface="dark" />
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                        <Sparkles className="h-3 w-3 text-amber-300" />
+                        Promo Oxygen Circle
+                      </span>
+                      <h4 className="mt-3 text-base font-extrabold leading-snug">
+                        Stream 75–400 Mbps Mulai Rp 185rb/bln
+                      </h4>
+                      <p className="mt-1.5 text-xs text-slate-200 leading-relaxed">
+                        Plus potongan tagihan Rp 100.000 ajak tetangga lewat Oxygen Circle &amp;
+                        Jaminan Pengembalian Dana 100%!
                       </p>
-                      {PAKET_ITEMS.map((item) => {
-                        const Icon = item.icon;
-                        const inner = (
-                          <>
-                            <div
-                              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${item.accent}`}
-                            >
-                              <Icon className="h-4.5 w-4.5" />
-                            </div>
-                            <div>
-                              <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500] transition-colors">
-                                {item.title}
-                              </div>
-                              <div className="text-xs text-slate-500">{item.subtitle}</div>
-                            </div>
-                          </>
-                        );
-                        return item.openChat ? (
-                          <button
-                            key={item.title}
-                            type="button"
-                            onClick={() => {
-                              setOpenDropdown(null);
-                              openTawkChat('header_dropdown', 'click_cek_area');
-                            }}
-                            className="cursor-pointer group flex items-start gap-3 rounded-xl p-2.5 text-left hover:bg-orange-50/70 transition-colors"
-                          >
-                            {inner}
-                          </button>
-                        ) : (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className="group flex items-start gap-3 rounded-xl p-2.5 hover:bg-orange-50/70 transition-colors"
-                          >
-                            {inner}
-                          </Link>
-                        );
-                      })}
                     </div>
-                    <div className="col-span-5 rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#FF5500]/90 p-4 text-white flex flex-col justify-between">
-                      <div>
-                        <div className="mb-3">
-                          <OxygenPoweredLogo surface="dark" />
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase">
-                          <Sparkles className="h-3 w-3 text-amber-300" />
-                          Promo Oxygen Circle
-                        </span>
-                        <h4 className="mt-3 text-base font-extrabold leading-snug">
-                          Stream 75–400 Mbps Mulai Rp 185rb/bln
-                        </h4>
-                        <p className="mt-1.5 text-xs text-slate-200 leading-relaxed">
-                          Plus potongan tagihan Rp 100.000 ajak tetangga lewat Oxygen Circle &amp;
-                          Jaminan Pengembalian Dana 100%!
-                        </p>
-                      </div>
-                      <div className="mt-4 flex flex-col gap-2">
-                        <Link
-                          href="/promo/oxygen-circle-mgm"
-                          className="inline-flex items-center justify-center rounded-lg bg-[#FF5500] px-3 py-2 text-xs font-bold text-white hover:bg-[#E04800] transition-colors"
-                        >
-                          Lihat Promo Oxygen Circle
-                        </Link>
-                        <Link
-                          href="/paket"
-                          className="inline-flex items-center justify-center rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
-                        >
-                          Bandingkan Semua Paket
-                        </Link>
-                      </div>
+                    <div className="mt-4 flex flex-col gap-2">
+                      <Link
+                        href="/promo/oxygen-circle-mgm"
+                        onClick={() => setOpenDropdown(null)}
+                        className="inline-flex items-center justify-center rounded-lg bg-[#FF5500] px-3 py-2 text-xs font-bold text-white hover:bg-[#E04800] transition-colors"
+                      >
+                        Lihat Promo Oxygen Circle
+                      </Link>
+                      <Link
+                        href="/paket"
+                        onClick={() => setOpenDropdown(null)}
+                        className="inline-flex items-center justify-center rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+                      >
+                        Bandingkan Semua Paket
+                      </Link>
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
 
             <Link
@@ -356,15 +376,16 @@ export function Header() {
               className="relative"
               onMouseEnter={() => setOpenDropdown('bantuan')}
               onMouseLeave={() => setOpenDropdown(null)}
+              onFocus={() => setOpenDropdown('bantuan')}
             >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenDropdown(openDropdown === 'bantuan' ? null : 'bantuan')
-                }
+              <Link
+                href="/faq-pemasangan"
+                onClick={() => setOpenDropdown(null)}
                 aria-expanded={openDropdown === 'bantuan'}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                  pathname.startsWith('/bantuan') || openDropdown === 'bantuan'
+                  pathname.startsWith('/bantuan') ||
+                  pathname.startsWith('/faq-pemasangan') ||
+                  openDropdown === 'bantuan'
                     ? 'text-[#C23B00] bg-orange-50/70'
                     : 'text-slate-700 hover:text-[#FF5500] hover:bg-slate-50'
                 }`}
@@ -375,43 +396,48 @@ export function Header() {
                     openDropdown === 'bantuan' ? 'rotate-180' : ''
                   }`}
                 />
-              </button>
+              </Link>
 
-              {openDropdown === 'bantuan' && (
-                <div className="absolute left-0 top-full pt-2 w-[310px] z-50">
-                  <div className="rounded-2xl bg-white shadow-2xl border border-slate-200/90 p-3 flex flex-col gap-1">
-                    {BANTUAN_ITEMS.map((item) =>
-                      item.openChat ? (
-                        <button
-                          key={item.title}
-                          type="button"
-                          onClick={() => {
-                            setOpenDropdown(null);
-                            openTawkChat('header_hubungi_kami');
-                          }}
-                          className="cursor-pointer group rounded-xl p-3 text-left hover:bg-orange-50/70 transition-colors"
-                        >
-                          <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
-                            {item.title}
-                          </div>
-                          <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
-                        </button>
-                      ) : (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="group rounded-xl p-3 hover:bg-orange-50/70 transition-colors"
-                        >
-                          <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
-                            {item.title}
-                          </div>
-                          <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
-                        </Link>
-                      )
-                    )}
-                  </div>
+              <div
+                className={`absolute left-0 top-full pt-2 w-[320px] z-50 transition-all duration-150 ${
+                  openDropdown === 'bantuan'
+                    ? 'opacity-100 visible pointer-events-auto translate-y-0'
+                    : 'opacity-0 invisible pointer-events-none -translate-y-1'
+                }`}
+              >
+                <div className="rounded-2xl bg-white shadow-2xl border border-slate-200/90 p-3 flex flex-col gap-1">
+                  {BANTUAN_ITEMS.map((item) =>
+                    item.openChat ? (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          openTawkChat('header_hubungi_kami');
+                        }}
+                        className="cursor-pointer group rounded-xl p-3 text-left hover:bg-orange-50/70 transition-colors"
+                      >
+                        <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
+                      </button>
+                    ) : (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setOpenDropdown(null)}
+                        className="group rounded-xl p-3 hover:bg-orange-50/70 transition-colors"
+                      >
+                        <div className="text-sm font-bold text-slate-900 group-hover:text-[#FF5500]">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-slate-500 mt-0.5">{item.subtitle}</div>
+                      </Link>
+                    )
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           </nav>
 
@@ -646,16 +672,16 @@ export function Header() {
                   Cara Bayar
                 </Link>
                 <Link
-                  href="/business"
+                  href="/faq-pemasangan"
                   className="rounded-lg bg-slate-100 px-3 py-2.5 text-center hover:text-[#FF5500]"
                 >
-                  Oxygen.id Business
+                  FAQ Pemasangan
                 </Link>
                 <Link
-                  href="/paket/apartment-mall"
+                  href="/apartemen-prabayar"
                   className="rounded-lg bg-slate-100 px-3 py-2.5 text-center hover:text-[#FF5500]"
                 >
-                  Apartemen / Close Area
+                  Apartemen Prabayar
                 </Link>
               </div>
             </div>

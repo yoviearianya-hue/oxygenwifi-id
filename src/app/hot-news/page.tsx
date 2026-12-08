@@ -14,11 +14,17 @@ const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 const PAGE_URL = `${BASE_URL}/hot-news`;
 
 export const metadata: Metadata = {
-  title: 'Hot News — Promo Terbaru, Info Layanan & Panduan WiFi Rumah | OxygenWiFi.id',
+  title: {
+    absolute: 'Hot News — Promo Terbaru, Info Layanan & Panduan WiFi | OxygenWiFi.id',
+  },
   description:
     'Kumpulan berita promo WiFi Oxygen.id terbaru Desember 2026, ulasan paket Stream 75 Mbps Rp 185rb, apartemen prabayar tanpa kontrak, serta panduan teknis optimasi WiFi rumah.',
   alternates: {
     canonical: PAGE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   openGraph: {
     title: 'Hot News — Promo Terbaru & Panduan WiFi | OxygenWiFi.id',
@@ -137,7 +143,7 @@ export default function HotNewsPage() {
           </Link>
 
           <Link
-            href="/wifi-apartemen-prabayar-oxygen"
+            href="/apartemen-prabayar"
             className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-sky-600 hover:shadow-md transition-all flex items-center justify-between gap-3"
           >
             <div className="flex items-start gap-3">

@@ -95,7 +95,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/wifi-apartemen-prabayar-oxygen"
+                  href="/apartemen-prabayar"
                   className="hover:text-[#FF6B24] transition-colors"
                 >
                   Apartemen Prabayar (Rp 297rb)
@@ -237,8 +237,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/faq-pemasangan"
+                  className="hover:text-[#FF6B24] transition-colors"
+                >
+                  FAQ Pemasangan &amp; ONT
+                </Link>
+              </li>
+              <li>
                 <Link href="/bantuan/faq" className="hover:text-[#FF6B24] transition-colors">
-                  FAQ
+                  FAQ Layanan
                 </Link>
               </li>
               <li>
