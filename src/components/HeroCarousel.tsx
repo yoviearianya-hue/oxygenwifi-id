@@ -113,7 +113,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
             <div className="space-y-4">
               <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.12] text-white">
-                WiFi Rumah Super Cepat{' '}
+                Oxygen WiFi — Internet Rumah{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF7A18] to-[#FF5500]">
                   Unlimited Tanpa FUP
                 </span>

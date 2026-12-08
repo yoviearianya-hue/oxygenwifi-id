@@ -91,7 +91,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: 'Promo WiFi 75 Mbps Rp 185 Ribu/Bulan Desember 2026: Rincian Hemat, Tanpa FUP & Gratis Instalasi',
     category: 'Promo & Penawaran',
     publishedDate: '2026-12-07',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '6 menit baca',
     excerpt:
       'Bedah lengkap promo Stream 75 Mbps mulai Rp 185.000/bulan untuk rumah tapak di Desember 2026. Simak rincian biaya riil, kebijakan bebas FUP, syarat gratis instalasi, serta kapan sebaiknya naik ke 100 atau 200 Mbps.',
@@ -117,7 +117,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: 'Mengapa Paket Stream 75 Mbps Rp 185.000/Bulan Banyak Dicari Akhir Tahun?',
         paragraphs: [
           'Memasuki Desember 2026, mayoritas rumah tangga di kota besar sudah memiliki lebih dari lima perangkat yang terhubung ke internet secara bersamaan: ponsel anggota keluarga, satu atau dua laptop kerja hybrid, Smart TV ruang keluarga, hingga kamera CCTV online. Di kisaran harga di bawah Rp 200 ribu, banyak layanan sebelumnya hanya menawarkan kecepatan 20–30 Mbps—yang terasa sempit begitu ada rapat video dan tayangan streaming berjalan berbarengan.',
-          'Lewat program Stream 75 Mbps mulai Rp 185.000 per bulan untuk segmen perumahan (rumah tapak / open area), Anda memperoleh tarif setara sekitar Rp 2.467 per Mbps per bulan. Angka ini memberi ruang napas jauh lebih lapang untuk pemakaian harian tanpa harus langsung membayar tarif Rp 300 ribuan sejak bulan pertama—lengkapnya dapat Anda lihat di [[katalog paket dan harga resmi OxygenWiFi.id|/paket]].',
+          'Lewat program Stream 75 Mbps mulai Rp 185.000 per bulan untuk segmen perumahan (rumah tapak / open area), Anda memperoleh tarif setara sekitar Rp 2.467 per Mbps per bulan. Angka ini memberi ruang napas jauh lebih lapang untuk pemakaian harian tanpa harus langsung membayar tarif Rp 300 ribuan sejak bulan pertama—selengkapnya cek rincian [[promo oxygen internet|/paket]] untuk semua tier.',
         ],
         callout: {
           label: 'Ringkasan Cepat',
@@ -177,7 +177,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'tips-daftar-aman-dan-cepat',
         heading: 'Langkah Aman Sebelum Klaim Promo di Alamat Anda',
         paragraphs: [
-          'Karena promo perumahan mensyaratkan jarak kabel optik yang terjangkau dari kotak distribusi (ODP) terdekat, hindari menebak-nebak status jangkauan dari daftar umum yang mungkin belum terbarui. Cukup kirimkan nama jalan, nomor rumah, RT/RW, kelurahan, atau patokan lokasi lewat Live Chat resmi agar tim sales memeriksa slot port ODP secara aktual.',
+          'Karena promo perumahan mensyaratkan jarak kabel optik yang terjangkau dari kotak distribusi (ODP) terdekat, hindari menebak-nebak status jangkauan dari daftar umum yang mungkin belum terbarui. Cukup kirimkan nama jalan, nomor rumah, RT/RW, kelurahan, atau patokan lokasi lewat Live Chat resmi atau mulai alur [[daftar wifi oxygen|/]] agar tim sales memeriksa slot port ODP secara aktual.',
         ],
         bulletPoints: [
           'Siapkan alamat lengkap dan patokan terdekat (atau share deskripsi kompleks/blok).',
@@ -228,7 +228,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: 'Solusi WiFi Apartemen Prabayar Tanpa Kontrak: Fleksibel Mulai Rp 297 Ribu/Bulan All-In',
     category: 'Info Layanan',
     publishedDate: '2026-12-05',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '6 menit baca',
     excerpt:
       'Tinggal menyewa unit apartemen 3–6 bulan tapi enggan terikat kontrak WiFi 1 tahun dan denda penalti? Pelajari cara kerja paket Apartemen Prabayar mulai Rp 297.000/bulan yang sudah termasuk instalasi, ONT, dan PPN 11%.',
@@ -279,7 +279,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'pilihan-harga-bulanan-vs-yearly',
         heading: 'Daftar Harga Bulanan vs Yearly (Hemat 2 Bulan)',
         paragraphs: [
-          'Bila masa sewa Anda fleksibel (di bawah 10 bulan), paket bulanan adalah pilihan paling aman. Sebaliknya, jika Anda pemilik unit atau menyewa minimal setahun penuh, paket Yearly memotong total biaya setara gratis 2 bulan dibanding bayar bulanan 12 kali. Seluruh variasi kecepatan dan segmen hunian terangkum di [[daftar lengkap paket internet OxygenWiFi.id|/paket]].',
+          'Bila masa sewa Anda fleksibel (di bawah 10 bulan), paket bulanan adalah pilihan paling aman. Sebaliknya, jika Anda pemilik unit atau menyewa minimal setahun penuh, paket Yearly memotong total biaya setara gratis 2 bulan dibanding bayar bulanan 12 kali. Seluruh variasi kecepatan dan segmen hunian terangkum pada halaman [[tarif oxygen internet|/paket]].',
         ],
         table: {
           caption: 'Perbandingan paket resmi Internet Only Apartemen & Close Area (all-in PPN 11%, ONT, gratis instalasi)',
@@ -314,7 +314,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: '3. Pilih Kecepatan Sesuai Tipe Unit',
             paragraphs: [
-              'Untuk unit Studio atau 1BR dengan 1–2 penghuni, 75 Mbps sudah sangat responsif. Sementara untuk unit 2BR–3BR yang dihuni keluarga atau dua pekerja remote yang rutin mengunggah file besar, 100 Mbps atau 150 Mbps memberi kestabilan lebih optimal. Pastikan juga Anda meninjau [[lima hal wajib dicek sebelum memilih provider internet fiber|/hot-news/tips-memilih-provider-wifi-rumah-anti-lemot]] agar tidak keliru soal rasio upload dan kejelasan tarif.',
+              'Untuk unit Studio atau 1BR dengan 1–2 penghuni, 75 Mbps sudah sangat responsif. Sementara untuk unit 2BR–3BR yang dihuni keluarga atau dua pekerja remote yang rutin mengunggah file besar, 100 Mbps atau 150 Mbps memberi kestabilan lebih optimal. Pastikan juga Anda meninjau [[lima hal wajib dicek sebelum memilih provider internet fiber|/hot-news/tips-memilih-provider-wifi-rumah-anti-lemot]] serta membandingkan pilihan [[paket oxygen wifi|/]] sebelum menjadwalkan instalasi.',
             ],
           },
         ],
@@ -361,7 +361,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: 'Beda Internet True Unlimited vs FUP: Mengapa WiFi Sering Tiba-Tiba Lemot di Akhir Bulan?',
     category: 'Panduan WiFi',
     publishedDate: '2026-12-03',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '7 menit baca',
     excerpt:
       'Sama-sama berlabel "unlimited", tapi mengapa koneksi WiFi di rumah sering melambat drastis mulai tanggal 20? Pahami mekanisme Fair Usage Policy (FUP), throttling, dan simulasi kuota bulanan keluarga modern.',
@@ -399,7 +399,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'tabel-perbandingan-true-unlimited-vs-fup',
         heading: 'Perbandingan Langsung: True Unlimited vs Unlimited Ber-FUP',
         paragraphs: [
-          'Berikut perbedaan mendasar antara paket fiber optik true unlimited (tanpa FUP) seperti lini Stream pada [[pilihan paket internet OxygenWiFi.id|/paket]] dibandingkan paket yang memberlakukan kuota batas wajar bertingkat:',
+          'Berikut perbedaan mendasar antara paket fiber optik true unlimited (tanpa FUP) seperti lini Stream pada daftar [[harga paket oxygen wifi|/paket]] dibandingkan paket yang memberlakukan kuota batas wajar bertingkat:',
         ],
         table: {
           caption: 'Komparasi karakteristik paket True Unlimited vs paket dengan Fair Usage Policy (FUP)',
@@ -447,7 +447,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Keuntungan Tambahan Jaringan Fiber Tanpa FUP untuk WFH',
             paragraphs: [
-              'Pekerja jarak jauh, desainer grafis, editor video, maupun pemilik toko online yang rutin melakukan live streaming sangat bergantung pada kecepatan upload yang konsisten. Pada paket true unlimited berbasis FTTH, Anda tidak perlu lagi memantau meteran kuota setiap tanggal tua atau mematikan resolusi 4K Smart TV demi menjaga bandwidth kerja besok pagi—mulai dari [[rincian promo Stream 75 Mbps Rp 185 ribu Desember 2026|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]].',
+              'Pekerja jarak jauh, desainer grafis, editor video, maupun pemilik toko online yang rutin melakukan live streaming sangat bergantung pada kecepatan upload yang konsisten. Pada paket true unlimited berbasis FTTH, Anda tidak perlu lagi memantau meteran kuota setiap tanggal tua atau mematikan resolusi 4K Smart TV demi menjaga bandwidth kerja besok pagi—mulai dari [[rincian promo Stream 75 Mbps Rp 185 ribu Desember 2026|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]] hingga kemudahan [[daftar wifi oxygen|/]] secara online.',
             ],
           },
         ],
@@ -494,7 +494,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: 'Cara Optimalkan Sinyal WiFi Rumah 2 Lantai: Penempatan Router Dual-Band 2,4 GHz & 5 GHz',
     category: 'Panduan WiFi',
     publishedDate: '2026-12-01',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '7 menit baca',
     excerpt:
       'Langganan 100–200 Mbps tapi di kamar lantai 2 cuma dapat 1 bar? Pelajari trik penempatan router dual-band, beda karakter 2,4 GHz vs 5 GHz menembus dinding bata/hebel, dan kapan wajib pakai Access Point kabel LAN atau Mesh WiFi.',
@@ -527,7 +527,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'beda-24ghz-dan-5ghz',
         heading: 'Pahami Karakter Pita 2,4 GHz vs 5 GHz Sebelum Mengatur Perangkat',
         paragraphs: [
-          'Modem ONT modern umumnya memancarkan dua pita frekuensi sekaligus (Dual-Band). Kesalahan paling umum adalah membiarkan semua perangkat menumpuk di 2,4 GHz—atau memaksa 5 GHz menembus dua tembok bata dan dak beton.',
+          'Modem ONT modern umumnya memancarkan dua pita frekuensi sekaligus (Dual-Band). Kesalahan paling umum adalah membiarkan semua perangkat menumpuk di 2,4 GHz—atau memaksa 5 GHz menembus dua tembok bata dan dak beton—padahal pemilihan perangkat dan [[tarif oxygen internet|/paket]] yang sesuai jauh lebih efektif menjaga kecepatan merata.',
         ],
         table: {
           caption: 'Perbedaan praktis pita WiFi 2,4 GHz dan 5 GHz di lingkungan perumahan',
@@ -579,7 +579,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Estimasi Saat Pemasangan Baru',
             paragraphs: [
-              'Bila Anda baru berencana memasang internet fiber di rumah 2 lantai, informasikan posisi ruang kerja & kamar utama saat teknisi datang. Memasang ONT di titik tengah dekat tangga sejak hari pertama jauh lebih rapi daripada harus memindahkan kabel fiber di kemudian hari. Sebelum mendaftar, tinjau juga [[checklist memilih provider internet fiber anti lemot|/hot-news/tips-memilih-provider-wifi-rumah-anti-lemot]] dan simulasikan margin +35% untuk bangunan bertingkat lewat [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]].',
+              'Bila Anda baru berencana memasang internet fiber di rumah 2 lantai, informasikan posisi ruang kerja & kamar utama saat teknisi datang. Memasang ONT di titik tengah dekat tangga sejak hari pertama jauh lebih rapi daripada harus memindahkan kabel fiber di kemudian hari. Sebelum memilih [[paket oxygen wifi|/]], tinjau juga [[checklist memilih provider internet fiber anti lemot|/hot-news/tips-memilih-provider-wifi-rumah-anti-lemot]] dan simulasikan margin +35% untuk bangunan bertingkat lewat [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]].',
             ],
           },
         ],
@@ -626,7 +626,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: 'Cara Menghitung Kebutuhan Kecepatan Internet Keluarga untuk Streaming 4K, WFH, dan Gaming',
     category: 'Penggunaan Internet',
     publishedDate: '2026-12-07',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '7 menit baca',
     excerpt:
       'Bingung menentukan apakah rumah Anda cukup 50–75 Mbps, butuh 100 Mbps, atau harus naik ke 200 Mbps? Pelajari porsi bandwidth per aktivitas, beda kecepatan unduh vs ping/latency, dan simulasi praktis untuk seluruh anggota keluarga.',
@@ -709,7 +709,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'rumus-cepat-pilih-paket',
         heading: 'Rumus Ringkas Menentukan Tier Paket yang Tepat',
         paragraphs: [
-          'Setelah menjumlahkan konsumsi serentak ditambah margin overhead 20% (rumah satu lantai) atau 35% (rumah dua lantai berdinding bata/hebel), cocokkan hasilnya dengan kategori layanan yang tersedia di [[daftar paket internet OxygenWiFi.id|/paket]]:',
+          'Setelah menjumlahkan konsumsi serentak ditambah margin overhead 20% (rumah satu lantai) atau 35% (rumah dua lantai berdinding bata/hebel), cocokkan hasilnya dengan kategori layanan dan [[harga paket oxygen wifi|/paket]] yang tersedia:',
         ],
         bulletPoints: [
           'Hasil hitungan ≤ 55 Mbps: paket pembuka Stream 75 Mbps (simak [[ulasan promo WiFi 75 Mbps Rp 185 ribu Desember 2026|/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026]]) sudah sangat ideal untuk perumahan dan menyisakan cadangan untuk tamu atau update ponsel.',
@@ -721,7 +721,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Uji Simulasi Sebelum Mendaftar',
             paragraphs: [
-              'Daripada menghitung manual di kertas, buka halaman [[Kalkulator WiFi interaktif|/kalkulator-wifi]] dan geser jumlah smartphone, laptop WFH, Smart TV 4K, CCTV, serta konsol game di rumah Anda. Hasilnya langsung menampilkan perbandingan paket rumah tapak maupun apartemen prabayar beserta simulasi waktu unduh berkas besar. Setelah cocok, bandingkan rincian fiturnya di halaman [[Paket & Harga resmi|/paket]] atau tanyakan slot jaringan langsung lewat tombol Live Chat di bawah.',
+              'Daripada menghitung manual di kertas, buka halaman [[Kalkulator WiFi interaktif|/kalkulator-wifi]] dan geser jumlah smartphone, laptop WFH, Smart TV 4K, CCTV, serta konsol game di rumah Anda. Hasilnya langsung menampilkan perbandingan paket rumah tapak maupun apartemen prabayar beserta simulasi waktu unduh berkas besar. Setelah cocok, bandingkan rincian fiturnya di halaman [[Paket & Harga resmi|/paket]] atau lanjutkan [[daftar wifi oxygen|/]] langsung lewat kanal resmi kami.',
             ],
           },
         ],
@@ -763,7 +763,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: '5 Hal Wajib Dicek Sebelum Berlangganan Provider Internet Fiber di Rumah',
     category: 'Panduan Provider',
     publishedDate: '2026-12-07',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '7 menit baca',
     excerpt:
       'Harga promo murah di brosur belum tentu nyaman dipakai sepanjang tahun. Simak lima checklist teknis dan finansial sebelum memilih ISP rumah: full fiber optic, rasio upload simetris 1:1, bebas FUP, transparansi biaya, dan cek ODP.',
@@ -823,7 +823,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: '3. Verifikasi Kebijakan Kuota: True Unlimited Tanpa FUP',
         paragraphs: [
           'Selalu tanyakan secara tertulis kepada sales: "Apakah paket ini memakai Fair Usage Policy (FUP)?" Jika ya, minta kejelasan pada angka berapa gigabita kecepatan mulai dipangkas dan turun menjadi berapa persen. Rumah tangga dengan satu Smart TV 4K dan dua laptop kerja rata-rata menghabiskan lebih dari 1 TB per bulan—angka yang sangat mudah menyentuh ambang batas FUP tingkat pertama.',
-          'Memilih layanan tanpa FUP seperti katalog resmi di halaman [[Paket Internet OxygenWiFi.id|/paket]] melindungi Anda dari keharusan membeli add-on "booster kecepatan" setiap menjelang akhir bulan. Pelajari simulasi lengkap pemakaian 1,3 TB per bulan pada [[ulasan perbedaan internet true unlimited vs FUP|/hot-news/beda-internet-true-unlimited-dan-fup]].',
+          'Memilih layanan tanpa FUP dengan transparansi [[tarif oxygen internet|/paket]] melindungi Anda dari keharusan membeli add-on "booster kecepatan" setiap menjelang akhir bulan. Pelajari simulasi lengkap pemakaian 1,3 TB per bulan pada [[ulasan perbedaan internet true unlimited vs FUP|/hot-news/beda-internet-true-unlimited-dan-fup]].',
         ],
       },
       {
@@ -856,7 +856,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Bonus Cek: Kualitas Layanan Pasca-Pemasangan',
             paragraphs: [
-              'Tanyakan pula kanal dukungan resmi saat terjadi gangguan (misalnya lampu LOS modem berkedip merah akibat kabel tersenggol dahan pohon) serta apakah pembayaran tagihan menggunakan kanal terverifikasi seperti Virtual Account Bank, QRIS, e-wallet, atau gerai ritel atas nama perusahaan resmi—bukan rekening pribadi.',
+              'Tanyakan pula kanal dukungan resmi saat terjadi gangguan (misalnya lampu LOS modem berkedip merah akibat kabel tersenggol dahan pohon) serta apakah pembayaran tagihan menggunakan kanal terverifikasi seperti Virtual Account Bank, QRIS, e-wallet, atau gerai ritel atas nama perusahaan resmi—bukan rekening pribadi. Seluruh informasi resmi mengenai [[paket oxygen wifi|/]] dan jaminan pengembalian dana 100% tersedia transparan di portal utama kami.',
             ],
           },
         ],
@@ -898,7 +898,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     title: 'WiFi Fiber Optik vs Tethering Kuota Seluler: Mana Lebih Stabil dan Hemat untuk Pemakaian Harian?',
     category: 'Penggunaan Internet',
     publishedDate: '2026-12-07',
-    updatedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
     readTime: '6 menit baca',
     excerpt:
       'Masih mengandalkan hotspot HP atau isi ulang kuota bulanan untuk sekeluarga? Bandingkan total pengeluaran 3–4 orang vs WiFi fiber mulai Rp 185.000/bulan, kestabilan saat hujan dan jam sibuk, serta dampaknya pada baterai ponsel.',
@@ -1005,8 +1005,8 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Kapan Tethering Masih Masuk Akal? Kapan Wajib Pindah ke Fiber?',
             paragraphs: [
-              'Tethering tetap sangat berguna sebagai koneksi cadangan (backup) saat Anda bekerja di luar kota, di kafe, atau saat bepergian. Namun untuk kebutuhan harian di rumah tapak maupun apartemen—apalagi bila ada lebih dari satu perangkat aktif—memasang WiFi fiber tetap jauh lebih rasional, stabil, dan ramah di kantong.',
-              'Ingin tahu berapa Mbps yang pas sebelum beralih? Coba simulasi gratis di [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]] lalu bandingkan pilihan paket perumahan (mulai Rp 185.000/bln) dan apartemen prabayar tanpa kontrak (mulai Rp 297.000/bln) pada halaman [[Paket & Harga OxygenWiFi.id|/paket]].',
+              'Tethering tetap sangat berguna sebagai koneksi cadangan (backup) saat Anda bekerja di luar kota, di kafe, atau saat bepergian. Namun untuk kebutuhan harian di rumah tapak maupun apartemen—apalagi bila ada lebih dari satu perangkat aktif—beralih untuk [[daftar wifi oxygen|/]] berbasis fiber optik tetap jauh lebih rasional, stabil, dan ramah di kantong.',
+              'Ingin tahu berapa Mbps yang pas sebelum beralih? Coba simulasi gratis di [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]] lalu bandingkan pilihan paket perumahan (mulai Rp 185.000/bln) dan apartemen prabayar tanpa kontrak (mulai Rp 297.000/bln) melalui halaman [[promo oxygen internet|/paket]].',
             ],
           },
         ],
@@ -1129,7 +1129,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Sinergi Ideal: Perangkat Lokal Rapi + Jalur Fiber Bebas FUP',
             paragraphs: [
-              'Investasi router Wi-Fi 6 atau Wi-Fi 7 baru benar-benar terasa nilainya apabila dipasangkan dengan jalur optik hulu yang tidak membatasi volume data bulanan. Bagi rumah tangga dengan banyak perangkat modern, memeriksa [[pilihan paket fiber optik tanpa batasan kuota FUP|/paket]] jauh lebih menentukan kestabilan harian dibanding sekadar mengejar spesifikasi antena router termahal.',
+              'Investasi router Wi-Fi 6 atau Wi-Fi 7 baru benar-benar terasa nilainya apabila dipasangkan dengan jalur optik hulu yang tidak membatasi volume data bulanan. Bagi rumah tangga dengan banyak perangkat modern, memeriksa [[pilihan paket fiber optik tanpa batasan kuota FUP|/paket]] serta membandingkan [[oxygen wifi harga|/paket]] jauh lebih menentukan kestabilan harian dibanding sekadar mengejar spesifikasi antena router termahal. Pelajari pula ekosistem lengkap [[paket oxygen wifi|/]] di halaman utama sebelum menjadwalkan instalasi.',
             ],
           },
         ],
@@ -1218,7 +1218,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         id: 'tabel-simulasi-tco-12-bulan',
         heading: 'Simulasi Perbandingan 12 Bulan: Promo Berjangka vs Tarif Flat Bulanan',
         paragraphs: [
-          'Tabel berikut menggambarkan ilustrasi riil (asumsi PPN 11% diterapkan pada seluruh tarif belum-pajak) antara skenario "Promo Berjangka 3 Bulan" yang kerap dipakai di pasar versus tarif flat perumahan Stream 75 Mbps (Rp 185.000 pokok) dan Stream 100 Mbps (Rp 199.000 pokok) dengan promo gratis instalasi:',
+          'Tabel berikut menggambarkan ilustrasi riil (asumsi PPN 11% diterapkan pada seluruh tarif belum-pajak) antara skenario "Promo Berjangka 3 Bulan" yang kerap dipakai di pasar versus [[tarif oxygen internet|/paket]] flat perumahan Stream 75 Mbps (Rp 185.000 pokok) dan Stream 100 Mbps (Rp 199.000 pokok) dengan promo gratis instalasi:',
         ],
         table: {
           caption: 'Ilustrasi Total Cost of Ownership (TCO) langganan WiFi rumah selama 12 bulan penuh',
@@ -1241,7 +1241,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
           {
             heading: 'Cara Memverifikasi Total Tagihan Sebelum Aktivasi',
             paragraphs: [
-              'Sebelum teknisi dijadwalkan datang, bandingkan segmen rumah tapak dan apartemen secara langsung melalui [[daftar harga paket WiFi rumah terbaru|/paket]]. Lalu tanyakan rincian total transfer pertama—termasuk pajak dan status promo instalasi untuk alamat Anda—via Live Chat agar semua angka tercatat transparan sejak awal.',
+              'Sebelum teknisi dijadwalkan datang, bandingkan segmen rumah tapak dan apartemen secara langsung melalui [[daftar harga paket WiFi rumah terbaru|/paket]] atau akses portal utama untuk [[daftar wifi oxygen|/]]. Lalu tanyakan rincian total transfer pertama—termasuk pajak dan status promo instalasi untuk alamat Anda—via Live Chat agar semua angka tercatat transparan sejak awal.',
             ],
           },
         ],
@@ -1347,7 +1347,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
         heading: 'Risiko Denda Putus Kontrak 12 Bulan Saat Pindah Unit & Solusi Prabayar',
         paragraphs: [
           'Kesalahan paling mahal yang sering dialami penyewa apartemen dan penghuni kost adalah mendaftar layanan pascabayar yang menyertakan klausul masa berlangganan minimum 12 bulan. Ketika kontrak sewa unit selesai di bulan ke-6 atau kantor memindahkan lokasi tugas ke kota lain, pelanggan terpaksa membayar denda pemutusan dini (early termination fee) atau menanggung sisa tagihan hingga akhir tahun.',
-          'Karena profil hunian sewa bersifat dinamis, memilih [[layanan WiFi apartemen prabayar tanpa kontrak tahunan|/apartemen-prabayar]] memberi keleluasaan jauh lebih tinggi. Dengan sistem bayar di muka per bulan (all-in mencakup gratis instalasi, sewa ONT, dan PPN 11%), Anda terbebas dari tagihan menumpuk maupun penalti kontrak saat jadwal pindah datang lebih cepat. Karena status cakupan tiap tower dan kebijakan BM dapat berubah sewaktu-waktu, selalu konfirmasikan nama gedung serta nomor tower Anda langsung melalui Live Chat sebelum mendaftar.',
+          'Karena profil hunian sewa bersifat dinamis, memilih [[layanan WiFi apartemen prabayar tanpa kontrak tahunan|/apartemen-prabayar]] memberi keleluasaan jauh lebih tinggi. Anda juga dapat membandingkan [[harga paket oxygen wifi|/paket]] untuk segmen perumahan maupun melihat informasi utama [[paket oxygen wifi|/]] jika suatu saat berpindah ke rumah tapak. Dengan sistem bayar di muka per bulan (all-in mencakup gratis instalasi, sewa ONT, dan PPN 11%), Anda terbebas dari tagihan menumpuk maupun penalti kontrak saat jadwal pindah datang lebih cepat. Karena status cakupan tiap tower dan kebijakan BM dapat berubah sewaktu-waktu, selalu konfirmasikan nama gedung serta nomor tower Anda langsung melalui Live Chat sebelum mendaftar.',
         ],
       },
     ],

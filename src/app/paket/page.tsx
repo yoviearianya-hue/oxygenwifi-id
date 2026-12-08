@@ -1,11 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight, BookOpen, Calculator } from 'lucide-react';
+import { ArrowRight, BookOpen, Calculator, ChevronDown, HelpCircle } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { CoverageAreaSection } from '@/components/CoverageAreaSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,9 +15,11 @@ const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 const PAGE_URL = `${BASE_URL}/paket`;
 
 export const metadata: Metadata = {
-  title: 'Semua Paket & Harga Internet Unlimited',
+  title: {
+    absolute: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
+  },
   description:
-    'Daftar lengkap paket resmi OxygenWiFi.id: Perumahan Stream 75–400 Mbps mulai Rp 185rb/bln dan Apartemen / Close Area Prabayar mulai Rp 297rb/bln atau Yearly Rp 2,97jt/thn Bebas FUP.',
+    'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
   alternates: {
     canonical: PAGE_URL,
   },
@@ -24,9 +28,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'Semua Paket & Harga Internet Unlimited | OxygenWiFi.id',
+    title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
     description:
-      'Katalog lengkap paket WiFi rumah Stream 75–400 Mbps mulai Rp 185rb/bln dan paket apartemen prabayar mulai Rp 297rb/bln tanpa FUP.',
+      'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
     url: PAGE_URL,
     siteName: SITE_CONFIG.brandName,
     locale: 'id_ID',
@@ -36,15 +40,15 @@ export const metadata: Metadata = {
         url: `${BASE_URL}/images/banners/banner-stream-400.jpg`,
         width: 1280,
         height: 714,
-        alt: 'Daftar Paket dan Harga OxygenWiFi.id',
+        alt: 'Tarif dan Harga Paket Oxygen WiFi 2026',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Semua Paket & Harga Internet Unlimited | OxygenWiFi.id',
+    title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
     description:
-      'Paket WiFi rumah Stream 75–400 Mbps dan apartemen prabayar bebas FUP mulai Rp 185rb/bln.',
+      'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP plus promo pemasangan baru.',
     images: [`${BASE_URL}/images/banners/banner-stream-400.jpg`],
   },
 };
@@ -53,6 +57,29 @@ const TABS = [
   { key: 'all', label: 'Semua Paket', href: '/paket' },
   { key: 'stream', label: 'Perumahan (Stream 75–400)', href: '/paket/stream' },
   { key: 'apartment_mall', label: 'Apartemen & Close Area (Prabayar)', href: '/paket/apartment-mall' },
+];
+
+const PAKET_TRANSACTIONAL_FAQS = [
+  {
+    question: 'Berapa tarif dan harga paket Oxygen internet rumah terbaru?',
+    answer:
+      'Tarif resmi paket perumahan Oxygen WiFi (seri Stream 100% fiber optik unlimited tanpa FUP) dimulai dari Stream 75 Mbps Rp 185.000/bulan, Stream 100 Mbps Rp 199.000/bulan, Stream 150 Mbps Rp 227.000/bulan, Stream 200 Mbps Rp 242.000/bulan, hingga Stream 300–400 Mbps (Rp 292.000–Rp 378.000/bulan). Untuk hunian apartemen dan close area, tersedia paket prabayar tanpa kontrak mulai Rp 297.000/bulan (75 Mbps) hingga Rp 540.000/bulan (200 Mbps) all-in.',
+  },
+  {
+    question: 'Bagaimana cara daftar WiFi Oxygen dan alur pemasangannya?',
+    answer:
+      'Anda dapat daftar WiFi Oxygen secara online langsung lewat tombol Live Chat di website ini atau menghubungi tim sales resmi Yovi Oxygen (0817 9088 885) dengan menyebutkan alamat lengkap atau nama apartemen. Setelah slot port ODP terkonfirmasi tersedia secara real-time, proses dilanjutkan dengan registrasi data, penerbitan ID pelanggan resmi, pembayaran ke kanal pembayaran resmi perusahaan, dan penjadwalan teknisi hingga layanan WiFi aktif.',
+  },
+  {
+    question: 'Apa saja promo pasang baru Oxygen internet yang berlaku bulan ini?',
+    answer:
+      'Promo pasang baru Oxygen internet mencakup gratis biaya instalasi standar* untuk paket tertentu, peminjaman perangkat modem ONT WiFi Dual-Band, program ajak tetangga Oxygen Circle (MGM) dengan potongan tagihan Rp 100.000, opsi Apartemen Prabayar Yearly hemat setara 2 bulan langganan, serta Jaminan Pengembalian Dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan sesuai syarat dan ketentuan.',
+  },
+  {
+    question: 'Apakah layanan Oxygen WiFi tersedia di area Tendean Jakarta Selatan dan Bandung?',
+    answer:
+      'Ya, jaringan fiber optik Oxygen WiFi melayani area Jakarta Selatan termasuk koridor Mampang, Tendean, Tebet, Pancoran, Kuningan, serta wilayah DKI Jakarta lainnya, Bandung & Cimahi, dan Bodetabek (Bogor, Depok, Tangerang, Bekasi). Karena ketersediaan port ODP bergantung pada titik tiang atau jalur shaft di lokasi Anda, klik tombol Cek Ketersediaan ODP Alamat Anda agar tim sales memeriksa titik alamat secara real-time.',
+  },
 ];
 
 export default async function PaketOverviewPage({
@@ -75,8 +102,37 @@ export default async function PaketOverviewPage({
     return true;
   });
 
+  const paketSchemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tarif & Harga Paket Oxygen WiFi', item: PAGE_URL },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${PAGE_URL}#faq`,
+        mainEntity: PAKET_TRANSACTIONAL_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#F5F7FA] min-h-screen pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toJsonLd(paketSchemaGraph) }}
+      />
       <PageHeroBanner
         badgeText="Paket & Harga OxygenWiFi.id"
         title={
@@ -180,6 +236,59 @@ export default async function PaketOverviewPage({
             <PackageCard key={pkg.id} pkg={pkg} />
           ))}
         </div>
+
+        {/* Cakupan Area Layanan Oxygen WiFi (Jakarta Selatan / Tendean, DKI, Bandung & Cimahi, Bodetabek) */}
+        <CoverageAreaSection variant="full" trackingPrefix="paket" />
+
+        {/* FAQ Transaksional (selaras 1:1 dengan JSON-LD FAQPage Schema) */}
+        <section
+          id="faq-paket"
+          aria-labelledby="paket-faq-heading"
+          className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-xs space-y-5 scroll-mt-24"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
+                <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                FAQ Tarif, Daftar &amp; Cakupan Area
+              </span>
+              <h2
+                id="paket-faq-heading"
+                className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-[#1A1D20]"
+              >
+                Pertanyaan Umum Seputar Harga &amp; Pendaftaran Oxygen WiFi
+              </h2>
+            </div>
+            <Link
+              href="/faq-pemasangan"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
+            >
+              <span>Baca Panduan &amp; FAQ Pemasangan Lengkap</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="space-y-3">
+            {PAKET_TRANSACTIONAL_FAQS.map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx === 0}
+                className="group rounded-2xl bg-[#F5F7FA] border border-slate-200 overflow-hidden"
+              >
+                <summary className="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-4 text-sm sm:text-base font-extrabold text-[#1A1D20] hover:bg-slate-100/80 transition-colors">
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-[#C23B00]"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="px-5 pb-4 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* Contextual Hot News Guides for Stream 75 & Apartemen */}
         <section

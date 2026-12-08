@@ -31,6 +31,7 @@ import { ValuePropositions } from '@/components/ValuePropositions';
 import { PromoHighlightSection } from '@/components/PromoHighlightSection';
 import { MoraRepublicLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { CoverageAreaSection } from '@/components/CoverageAreaSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,6 +53,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.brandName,
     locale: 'id_ID',
     type: 'website',
+    images: [
+      {
+        url: `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/images/banners/hero-main-bg.jpg`,
+        width: 1280,
+        height: 714,
+        alt: 'Oxygen WiFi & Internet Rumah Unlimited Fiber Optik',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_CONFIG.seo.homeTitle,
+    description: SITE_CONFIG.seo.homeDescription,
+    images: [`${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/images/banners/hero-main-bg.jpg`],
   },
 };
 
@@ -874,6 +889,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      {/* 8B. Ringkasan Cakupan Area Jaringan Oxygen WiFi */}
+      <CoverageAreaSection variant="compact" trackingPrefix="home" />
+
       {/* 9. Panduan & Layanan Internet Oxygen (Crawl Hub Sebelum Footer) */}
       <section
         aria-labelledby="crawl-hub-heading"

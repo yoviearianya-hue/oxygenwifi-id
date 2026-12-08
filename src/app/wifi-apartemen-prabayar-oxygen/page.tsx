@@ -254,7 +254,14 @@ export default async function WifiApartemenPrabayarPage() {
                 Banyak penghuni apartemen di Jakarta menyewa unit 3, 6, atau 12 bulan dan sering
                 direpotkan oleh kontrak pascabayar ISP konvensional beserta denda pemutusan. Dengan{' '}
                 <strong>Apartemen Prabayar Oxygen.id</strong>, biaya di depan jelas, all-in tanpa
-                tagihan tambahan tersembunyi, dan tetap bebas FUP.
+                tagihan tambahan tersembunyi, dan tetap bebas FUP—bagian dari ekosistem{' '}
+                <Link
+                  href="/"
+                  className="font-bold text-[#C23B00] underline decoration-[#C23B00]/45 underline-offset-2 hover:text-[#A63200]"
+                >
+                  paket oxygen wifi
+                </Link>{' '}
+                100% fiber optik.
               </p>
             </div>
 
@@ -341,7 +348,14 @@ export default async function WifiApartemenPrabayarPage() {
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Mulai Rp 297.000/bulan — sudah termasuk gratis instalasi, sewa modem ONT WiFi, dan PPN
-              11%.
+              11%. Jika Anda juga mencari paket rumah tapak, bandingkan seluruh{' '}
+              <Link
+                href="/paket"
+                className="font-bold text-[#C23B00] underline decoration-[#C23B00]/45 underline-offset-2 hover:text-[#A63200]"
+              >
+                promo oxygen internet
+              </Link>{' '}
+              perumahan Stream 75–400 Mbps tanpa FUP.
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {monthlyPackages.map((pkg) => (

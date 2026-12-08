@@ -16,9 +16,9 @@ export const SITE_CONFIG = {
     'Cervino Village, Jl. KH Abdullah Syafei No.27 , Tebet Jakarta Selatan, Indonesia - 12820',
   copyright: '© 2026 OxygenWiFi.id — Powered by MoraRepublic. All rights reserved.',
   seo: {
-    homeTitle: 'OxygenWiFi.id: WiFi Rumah Super Cepat & Apartemen Prabayar Unlimited',
+    homeTitle: 'Oxygen WiFi & Internet Rumah Unlimited | Daftar Resmi 2026',
     homeDescription:
-      'WiFi Rumah Unlimited Tanpa FUP OxygenWiFi.id: paket Stream 75–400 Mbps mulai Rp 185.000/bulan & Apartemen Prabayar mulai Rp 297.000/bulan. 100% Fiber Optic.',
+      'Pasang Oxygen WiFi & internet rumah fiber optik unlimited tanpa FUP. Cek tarif paket terbaru, promo gratis instalasi, dan daftar wifi oxygen online.',
   },
   analytics: {
     gtmId: process.env.NEXT_PUBLIC_GTM_ID || '',

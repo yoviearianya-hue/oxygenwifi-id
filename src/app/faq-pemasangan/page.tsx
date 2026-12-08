@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     absolute: 'FAQ Pemasangan, Biaya Instalasi & ONT | Oxygen WiFi ID',
   },
   description:
-    'Rincian biaya instalasi, ketentuan perangkat modem ONT, syarat pemasangan WiFi rumah, apartemen, dan hunian sewa/kost OxygenWiFi.id.',
+    'Panduan lengkap daftar wifi oxygen online, syarat pemasangan baru, rincian biaya instalasi & ONT, serta info promo oxygen internet terbaru bulan ini.',
   alternates: {
     canonical: PAGE_URL,
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'FAQ Pemasangan, Biaya Instalasi & ONT | Oxygen WiFi ID',
     description:
-      'Jawaban lengkap seputar syarat pasang, biaya instalasi fiber optik, ketentuan perangkat ONT, dan jaminan pengembalian dana 100% OxygenWiFi.id.',
+      'Panduan lengkap daftar wifi oxygen online, syarat pemasangan baru, rincian biaya instalasi & ONT, serta info promo oxygen internet terbaru bulan ini.',
     url: PAGE_URL,
     siteName: SITE_CONFIG.brandName,
     locale: 'id_ID',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}/images/banners/hero-main-bg.jpg`,
         width: 1280,
         height: 714,
-        alt: 'FAQ Pemasangan & Ketentuan ONT OxygenWiFi.id',
+        alt: 'FAQ Pemasangan & Panduan Daftar WiFi Oxygen',
       },
     ],
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'FAQ Pemasangan, Biaya Instalasi & ONT | Oxygen WiFi ID',
     description:
-      'Syarat pemasangan, rincian biaya instalasi, dan ketentuan modem ONT layanan fiber optik OxygenWiFi.id.',
+      'Panduan daftar wifi oxygen, syarat pemasangan baru, biaya instalasi & perangkat ONT, serta promo terbaru OxygenWiFi.id.',
     images: [`${BASE_URL}/images/banners/hero-main-bg.jpg`],
   },
 };

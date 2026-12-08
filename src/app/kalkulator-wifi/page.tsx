@@ -642,8 +642,14 @@ export default async function KalkulatorWifiPage() {
               Full HD (1080p) atau paling banyak satu layar 4K saat perangkat lain tidak sedang
               mengunduh file besar. Untuk satu orang yang rutin WFH dan sesekali bermain game
               online, 50 Mbps fiber optik tanpa FUP sudah memadai selama Anda rajin menjadwalkan
-              unduhan game besar di luar jam kerja. Sebagai catatan praktis, pada katalog Stream
-              terbaru Oxygen.id yang dimulai dari <strong>Stream 75 Mbps</strong> (Rp 185.000/bln
+              unduhan game besar di luar jam kerja. Sebagai catatan praktis, pada daftar{' '}
+              <Link
+                href="/paket"
+                className="font-bold text-[#C23B00] underline decoration-[#C23B00]/45 underline-offset-2 hover:text-[#A63200]"
+              >
+                tarif oxygen internet
+              </Link>{' '}
+              seri Stream terbaru yang dimulai dari <strong>Stream 75 Mbps</strong> (Rp 185.000/bln
               untuk perumahan), pengguna yang targetnya 50 Mbps langsung mendapatkan bonus ruang
               napas ekstra sekitar 25 Mbps.
             </p>
@@ -660,7 +666,14 @@ export default async function KalkulatorWifiPage() {
               Selisih harganya terhadap tier pemula biasanya sangat tipis—pada katalog perumahan
               Oxygen.id, <strong>Stream 100 Mbps</strong> berada di kisaran Rp 199.000/bln—sehingga
               naik ke 100 Mbps nyaris selalu terasa sepadan ketika jumlah perangkat mulai melewati 7
-              unit.
+              unit. Anda juga dapat langsung mengecek alur{' '}
+              <Link
+                href="/"
+                className="font-bold text-[#C23B00] underline decoration-[#C23B00]/45 underline-offset-2 hover:text-[#A63200]"
+              >
+                daftar wifi oxygen
+              </Link>{' '}
+              resmi di beranda setelah menemukan kapasitas yang pas.
             </p>
 
             <h3 className="text-base sm:text-lg font-extrabold text-[#1A1D20] pt-1">
