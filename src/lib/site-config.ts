@@ -80,6 +80,11 @@ const OPTIMIZED_WEBP_BASES = new Set([
   '/images/oxygen/ico-no-fup',
   '/images/oxygen/ico-apps',
   '/images/oxygen/chat-mascot',
+  '/images/products/promo-1212-banner',
+  '/images/products/product-stream-ultra',
+  '/images/products/product-stream-home',
+  '/images/products/product-apartemen-fiber',
+  '/images/products/product-vidio-entertainment',
 ]);
 
 const SMALL_WEBP_BASES = new Set([

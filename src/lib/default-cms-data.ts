@@ -1,8 +1,10 @@
 import type { CmsDataStore, CustomerAccount } from '@/types/cms';
+import { PROMO_1212_CAMPAIGN, PROMO_1212_HERO_SLIDE } from '@/data/promo1212';
 
 export const DEFAULT_CMS_DATA: CmsDataStore = {
-  updated_at: '2026-12-03T06:20:00.000Z',
+  updated_at: '2026-12-09T03:55:00.000Z',
   hero_slides: [
+    PROMO_1212_HERO_SLIDE,
     {
       id: 'slide-wifi-super-cepat',
       campaign_code: 'wifi-rumah-super-cepat',
@@ -186,9 +188,9 @@ export const DEFAULT_CMS_DATA: CmsDataStore = {
       features: [
         '100% Fiber Optic (FTTH) Up to 300 Mbps',
         'True Unlimited Tanpa Batas Kuota & FUP',
+        'Promo 12.12 AP 3 Get 1: Rp 918rb (After PPN) • AP 12 Get 12: Rp 3,672jt (24 Bln)',
         'Modem ONT Gigabit Dual Band WiFi',
         'Jaminan Pengembalian Dana 100% (maks. 14 hari kerja)',
-        'Konsultasi & layanan langsung WhatsApp Yovi Oxygen',
       ],
       tv_channels_count: null,
       device_info: 'Modem ONT Gigabit Dual Band WiFi',
@@ -208,9 +210,9 @@ export const DEFAULT_CMS_DATA: CmsDataStore = {
       features: [
         '100% Fiber Optic (FTTH) Up to 400 Mbps',
         'True Unlimited Tanpa FUP, Tanpa Ribet',
+        'Promo 12.12 AP 3 Get 1: Rp 1,068jt (After PPN) • AP 12 Get 12: Rp 4,272jt (24 Bln)',
         'Modem ONT WiFi 6 / Gigabit Dual Band',
         'Jaminan Pengembalian Dana 100% (maks. 14 hari kerja)',
-        'Ideal untuk 20+ perangkat & aktivitas online berat',
       ],
       tv_channels_count: null,
       device_info: 'Modem ONT WiFi 6 / Gigabit Dual Band',
@@ -390,6 +392,7 @@ export const DEFAULT_CMS_DATA: CmsDataStore = {
     },
   ],
   promos: [
+    PROMO_1212_CAMPAIGN,
     {
       id: 'promo-oxygen-circle-mgm',
       title: 'Promo Ajak Tetangga – Oxygen Circle! Potongan Tagihan Rp 100.000',

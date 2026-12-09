@@ -32,6 +32,8 @@ import { PromoHighlightSection } from '@/components/PromoHighlightSection';
 import { MoraRepublicLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
+import { Promo1212Section } from '@/components/Promo1212Section';
+import { getPackageProductVisual } from '@/data/promo1212';
 
 export const dynamic = 'force-dynamic';
 
@@ -217,6 +219,9 @@ export default async function HomePage() {
       {/* 4. Promo Highlight Section — Promo Ajak Tetangga Oxygen Circle MGM */}
       {highlightPromo && <PromoHighlightSection promo={highlightPromo} />}
 
+      {/* 4B. Promo 12.12 Oxygen.id — AP 3 Get 1, AP 12 Get 12 & Vidio Platinum */}
+      <Promo1212Section variant="home" trackingPrefix="home" />
+
       {/* 5. Katalog Resmi Stream 75–400 Mbps + Alur Registrasi & Jaminan 100% */}
       <section className="py-16 bg-[#F5F7FA] border-t border-slate-200/70">
         <div className="oxy-container">
@@ -242,68 +247,95 @@ export default async function HomePage() {
             </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {streamPackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`flex flex-col justify-between rounded-2xl bg-white p-5 border shadow-xs hover:border-[#FF5500] hover:shadow-xl transition-all ${
-                  pkg.badge === 'Terpopuler'
-                    ? 'border-[#FF5500] ring-1 ring-[#FF5500]/25'
-                    : 'border-slate-200/90'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-[#0F172A] px-2.5 py-1 text-[11px] font-extrabold text-white">
-                      {pkg.speed_mbps} Mbps
-                    </span>
-                    {pkg.badge && (
-                      <span className="rounded-full bg-[#C23B00] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
-                        {pkg.badge}
-                      </span>
-                    )}
-                  </div>
+            {streamPackages.map((pkg) => {
+              const visual = getPackageProductVisual(pkg);
+              return (
+                <div
+                  key={pkg.id}
+                  className={`group flex flex-col justify-between rounded-2xl bg-white overflow-hidden border shadow-xs hover:border-[#FF5500] hover:shadow-xl transition-all ${
+                    pkg.badge === 'Terpopuler'
+                      ? 'border-[#FF5500] ring-1 ring-[#FF5500]/25'
+                      : 'border-slate-200/90'
+                  }`}
+                >
+                  <div>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
+                      <img
+                        src={visual.src}
+                        alt={visual.alt}
+                        width={960}
+                        height={540}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                      <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
+                        <span className="rounded-md bg-[#0F172A]/90 backdrop-blur-xs px-2 py-0.5 text-[11px] font-extrabold text-white">
+                          {pkg.speed_mbps} Mbps
+                        </span>
+                        {pkg.badge && (
+                          <span className="rounded-full bg-[#C23B00] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                            {pkg.badge}
+                          </span>
+                        )}
+                      </div>
+                    </div>
 
-                  <h3 className="mt-3.5 text-lg font-extrabold text-[#1A1D20]">{pkg.name}</h3>
+                    <div className="p-4 pb-0">
+                      <h3 className="text-lg font-extrabold text-[#1A1D20]">{pkg.name}</h3>
 
-                  <div className="mt-3 pb-3.5 border-b border-slate-100">
-                    {pkg.normal_price_idr && (
-                      <p className="text-xs text-slate-400 line-through">
-                        {formatIdr(pkg.normal_price_idr)}
-                      </p>
-                    )}
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-2xl font-extrabold text-[#C23B00]">
-                        {formatIdr(pkg.price_idr)}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500">
-                        {formatBillingCycle(pkg.billing_cycle)}
-                      </span>
+                      <div className="mt-2.5 pb-3 border-b border-slate-100">
+                        {pkg.normal_price_idr && (
+                          <p className="text-xs text-slate-400 line-through">
+                            {formatIdr(pkg.normal_price_idr)}
+                          </p>
+                        )}
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-xl font-extrabold text-[#C23B00]">
+                            {formatIdr(pkg.price_idr)}
+                          </span>
+                          <span className="text-[11px] font-semibold text-slate-500">
+                            {formatBillingCycle(pkg.billing_cycle)}
+                          </span>
+                        </div>
+                        {pkg.speed_mbps === 300 && (
+                          <p className="mt-1 text-[10px] font-bold text-[#4C1D95]">
+                            Promo 12.12 AP 12+12: setara Rp 137rb/bln*
+                          </p>
+                        )}
+                        {pkg.speed_mbps === 400 && (
+                          <p className="mt-1 text-[10px] font-bold text-[#4C1D95]">
+                            Promo 12.12 AP 12+12: setara Rp 160rb/bln*
+                          </p>
+                        )}
+                      </div>
+
+                      <ul className="mt-3 space-y-1.5">
+                        {pkg.features.slice(0, 3).map((feat) => (
+                          <li key={feat} className="flex items-start gap-2 text-xs text-slate-600">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#C23B00] shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
-                  <ul className="mt-3.5 space-y-2">
-                    {pkg.features.slice(0, 3).map((feat) => (
-                      <li key={feat} className="flex items-start gap-2 text-xs text-slate-600">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#C23B00] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="p-4 pt-4">
+                    <TawkChatButton
+                      trackingSource="home_stream_pasang"
+                      trackingParams={{ package_id: pkg.id }}
+                      packageName={pkg.name}
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#C23B00] py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Pilih Paket • Live Chat</span>
+                    </TawkChatButton>
+                  </div>
                 </div>
-
-                <div className="mt-5">
-                  <TawkChatButton
-                    trackingSource="home_stream_pasang"
-                    trackingParams={{ package_id: pkg.id }}
-                    packageName={pkg.name}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#C23B00] py-2.5 text-xs font-extrabold text-white hover:bg-[#A63200] transition-colors"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Pilih Paket • Live Chat</span>
-                  </TawkChatButton>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Alur Registrasi & Jaminan Pengembalian Dana 100% (Flyer Spec) */}

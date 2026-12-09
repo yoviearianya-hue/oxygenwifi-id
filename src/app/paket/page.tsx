@@ -8,6 +8,7 @@ import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
+import { Promo1212Section } from '@/components/Promo1212Section';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,7 +64,7 @@ const PAKET_TRANSACTIONAL_FAQS = [
   {
     question: 'Berapa tarif dan harga paket Oxygen internet rumah terbaru?',
     answer:
-      'Tarif resmi paket perumahan Oxygen WiFi (seri Stream 100% fiber optik unlimited tanpa FUP) dimulai dari Stream 75 Mbps Rp 185.000/bulan, Stream 100 Mbps Rp 199.000/bulan, Stream 150 Mbps Rp 227.000/bulan, Stream 200 Mbps Rp 242.000/bulan, hingga Stream 300–400 Mbps (Rp 292.000–Rp 378.000/bulan). Untuk hunian apartemen dan close area, tersedia paket prabayar tanpa kontrak mulai Rp 297.000/bulan (75 Mbps) hingga Rp 540.000/bulan (200 Mbps) all-in.',
+      'Tarif resmi paket perumahan Oxygen WiFi (seri Stream 100% fiber optik unlimited tanpa FUP) dimulai dari Stream 75 Mbps Rp 185.000/bulan, Stream 100 Mbps Rp 199.000/bulan, Stream 200 Mbps Rp 242.000/bulan, Stream 300 Mbps Rp 306.000/bulan, hingga Stream 400 Mbps Rp 356.000/bulan. Spesial Promo 12.12 (8–31 Desember 2026), tersedia skema Advance Payment 3 Get 1 (Stream 300 Rp 827.027 / After PPN Rp 918.000; Stream 400 Rp 962.162 / After PPN Rp 1.068.000) dan 12 Get 12 untuk 24 bulan aktif (Stream 300 Rp 3.308.108 / After PPN Rp 3.672.000 setara Rp 137.838/bln; Stream 400 Rp 3.848.649 / After PPN Rp 4.272.000 setara Rp 160.360/bln). Untuk apartemen & close area, tersedia paket prabayar mulai Rp 297.000/bulan all-in.',
   },
   {
     question: 'Bagaimana cara daftar WiFi Oxygen dan alur pemasangannya?',
@@ -73,7 +74,7 @@ const PAKET_TRANSACTIONAL_FAQS = [
   {
     question: 'Apa saja promo pasang baru Oxygen internet yang berlaku bulan ini?',
     answer:
-      'Promo pasang baru Oxygen internet mencakup gratis biaya instalasi standar* untuk paket tertentu, peminjaman perangkat modem ONT WiFi Dual-Band, program ajak tetangga Oxygen Circle (MGM) dengan potongan tagihan Rp 100.000, opsi Apartemen Prabayar Yearly hemat setara 2 bulan langganan, serta Jaminan Pengembalian Dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan sesuai syarat dan ketentuan.',
+      'Selama periode 8–31 Desember 2026 berlaku Promo 12.12 berupa Advance Payment 3 Get 1 dan 12 Get 12 untuk Stream 300 & 400 Mbps, serta Promo Add-On Vidio Platinum hanya Rp 39.000 per 3 bulan (After PPN Rp 43.290) yang berlaku untuk semua paket Oxygen.id. Selain itu tersedia program ajak tetangga Oxygen Circle (MGM) potongan tagihan Rp 100.000, opsi Apartemen Prabayar Yearly hemat setara 2 bulan, dan Jaminan Pengembalian Dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan sesuai syarat dan ketentuan.',
   },
   {
     question: 'Apakah layanan Oxygen WiFi tersedia di area Tendean Jakarta Selatan dan Bandung?',
@@ -163,7 +164,10 @@ export default async function PaketOverviewPage({
         </div>
       </PageHeroBanner>
 
-      <div className="oxy-container mt-10 space-y-8">
+      <div className="oxy-container mt-10 space-y-10">
+        {/* Promo 12.12 Oxygen.id — AP 3 Get 1, AP 12 Get 12 & Add-On Vidio Platinum */}
+        <Promo1212Section variant="full" trackingPrefix="paket" />
+
         {/* Helper Banner -> /kalkulator-wifi */}
         <section
           aria-label="Panduan memilih kecepatan WiFi"

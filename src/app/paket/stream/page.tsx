@@ -6,6 +6,7 @@ import { readCmsStore } from '@/lib/cms-store';
 import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard, buildPackageJsonLd } from '@/components/PackageCard';
 import { OxygenPoweredLogo, SubBrandBadge } from '@/components/BrandLogos';
+import { Promo1212Section } from '@/components/Promo1212Section';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,11 +79,23 @@ export default async function StreamPage() {
         </div>
       </section>
 
-      <div className="oxy-container mt-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {packages.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} />
-          ))}
+      <div className="oxy-container mt-12 space-y-12">
+        <Promo1212Section variant="full" trackingPrefix="stream" />
+
+        <div>
+          <div className="mb-6">
+            <h2 className="text-2xl font-extrabold text-[#1A1D20]">
+              Daftar Harga Bulanan Reguler Stream 75 – 400 Mbps
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Pilihan pembayaran bulanan fleksibel untuk rumah tapak / perumahan tanpa batasan FUP.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {packages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
         </div>
 
         <div className="mt-12 rounded-3xl bg-white p-6 sm:p-8 border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">

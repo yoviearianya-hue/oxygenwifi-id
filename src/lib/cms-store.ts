@@ -17,6 +17,7 @@ import type {
   TutorialArticle,
 } from '@/types/cms';
 import { DEFAULT_CMS_DATA, DEFAULT_CUSTOMERS } from './default-cms-data';
+import { PROMO_1212_CAMPAIGN, PROMO_1212_HERO_SLIDE } from '@/data/promo1212';
 import { createPublicPb, withPbRetry } from './pb-client';
 import { hasSuperuserCredentials, isPocketBaseEnabled, withAdminPb } from './pb-admin';
 
@@ -239,13 +240,31 @@ function mapCoverageRecord(r: RecordModel): CoverageZone {
   };
 }
 
+function withActiveCampaignOverrides(store: CmsDataStore): CmsDataStore {
+  const has1212Slide = store.hero_slides.some(
+    (s) => s.id === PROMO_1212_HERO_SLIDE.id || s.campaign_code === PROMO_1212_HERO_SLIDE.campaign_code
+  );
+  const hero_slides = has1212Slide
+    ? store.hero_slides
+    : [PROMO_1212_HERO_SLIDE, ...store.hero_slides];
+
+  const has1212Promo = store.promos.some((p) => p.slug === PROMO_1212_CAMPAIGN.slug);
+  const promos = has1212Promo ? store.promos : [PROMO_1212_CAMPAIGN, ...store.promos];
+
+  return {
+    ...store,
+    hero_slides,
+    promos,
+  };
+}
+
 export async function readCmsStore(): Promise<CmsDataStore> {
   if (!isPocketBaseEnabled()) {
-    return readLocalCmsStore();
+    return withActiveCampaignOverrides(readLocalCmsStore());
   }
 
   if (cachedCms && Date.now() - cachedCmsAt < CMS_CACHE_TTL_MS) {
-    return cachedCms;
+    return withActiveCampaignOverrides(cachedCms);
   }
 
   try {
@@ -276,12 +295,13 @@ export async function readCmsStore(): Promise<CmsDataStore> {
       };
     });
 
-    cachedCms = store;
+    const enriched = withActiveCampaignOverrides(store);
+    cachedCms = enriched;
     cachedCmsAt = Date.now();
-    return store;
+    return enriched;
   } catch (err) {
     console.warn('[cms-store] PocketBase fetch failed; using fallback store:', err);
-    return cachedCms || readLocalCmsStore();
+    return withActiveCampaignOverrides(cachedCms || readLocalCmsStore());
   }
 }
 

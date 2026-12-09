@@ -4,13 +4,14 @@ import { Sparkles } from 'lucide-react';
 import { readCmsStore } from '@/lib/cms-store';
 import { PromoCatalogClient } from '@/components/PromoCatalogClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { Promo1212Section } from '@/components/Promo1212Section';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Promo Aktif & Program MGM Oxygen Circle — OxygenWiFi.id',
+  title: 'Promo 12.12 & Program MGM Oxygen Circle — OxygenWiFi.id',
   description:
-    'Katalog promo aktif OxygenWiFi.id: Promo Ajak Tetangga Oxygen Circle potongan Rp 100.000, Paket Perumahan Stream 75–400 Mbps mulai Rp 185rb, dan Prabayar Apartemen / Close Area bebas biaya instalasi Rp 400rb.',
+    'Promo 12.12 Oxygen.id (8–31 Des 2026): AP 3 Get 1 & AP 12 Get 12 Stream 300–400 Mbps setara Rp 137rb/bln, Add-On Vidio Platinum Rp 39rb/3 bln, dan Oxygen Circle Rp 100rb.',
   alternates: {
     canonical: '/promo',
   },
@@ -29,7 +30,8 @@ export default async function PromoPage() {
         bgImage="/images/banners/banner-oxygen-circle.jpg"
         overlayGradient="from-[#090E1A]/95 via-[#0F172A]/82 to-[#0F172A]/50"
       />
-      <div className="oxy-container mt-10">
+      <div className="oxy-container mt-10 space-y-12">
+        <Promo1212Section variant="full" trackingPrefix="promo" />
         <PromoCatalogClient promos={cms.promos} />
       </div>
     </div>
