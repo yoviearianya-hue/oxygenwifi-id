@@ -27,6 +27,12 @@ type FilterCategory = 'Semua' | HotNewsCategory;
 
 function getCategoryBadgeClasses(category: HotNewsCategory): string {
   switch (category) {
+    case 'Panduan & Tips':
+      return 'bg-teal-100 text-teal-800 border border-teal-200';
+    case 'Teknologi & Jaringan':
+      return 'bg-indigo-100 text-indigo-800 border border-indigo-200';
+    case 'Gaya Hidup Digital':
+      return 'bg-rose-100 text-rose-800 border border-rose-200';
     case 'Promo & Penawaran':
       return 'bg-orange-100 text-[#C23B00] border border-orange-200';
     case 'Info Layanan':
@@ -52,6 +58,9 @@ export function HotNewsIndexClient({ articles, featured }: HotNewsIndexClientPro
   const categoryCounts = useMemo(() => {
     const counts: Record<FilterCategory, number> = {
       Semua: articles.length,
+      'Panduan & Tips': 0,
+      'Teknologi & Jaringan': 0,
+      'Gaya Hidup Digital': 0,
       'Promo & Penawaran': 0,
       'Panduan WiFi': 0,
       'Info Layanan': 0,

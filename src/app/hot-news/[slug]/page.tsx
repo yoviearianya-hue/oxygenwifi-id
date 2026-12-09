@@ -63,6 +63,12 @@ function renderInlineLinks(text: string): React.ReactNode {
 
 function getCategoryPillTone(category: HotNewsCategory): string {
   switch (category) {
+    case 'Panduan & Tips':
+      return 'bg-teal-100 text-teal-800 border border-teal-200';
+    case 'Teknologi & Jaringan':
+      return 'bg-indigo-100 text-indigo-800 border border-indigo-200';
+    case 'Gaya Hidup Digital':
+      return 'bg-rose-100 text-rose-800 border border-rose-200';
     case 'Promo & Penawaran':
       return 'bg-orange-100 text-[#C23B00] border border-orange-200';
     case 'Info Layanan':
@@ -608,12 +614,12 @@ export default async function HotNewsDetailPage({
               </div>
             </div>
 
-            {/* Required End-of-Article Live Chat CTA Box */}
+            {/* Required End-of-Article Conversion & Live Chat CTA Box */}
             <section
               aria-labelledby="end-article-cta-heading"
               className="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#0F172A] p-6 sm:p-9 text-white shadow-xl border border-slate-800"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="space-y-2 max-w-xl">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 px-3 py-1 text-[11px] font-extrabold text-emerald-300">
                     <span
@@ -626,14 +632,14 @@ export default async function HotNewsDetailPage({
                     id="end-article-cta-heading"
                     className="text-xl sm:text-2xl font-extrabold leading-snug text-white"
                   >
-                    Cek Ketersediaan Area &amp; Promo di Lokasi Anda
+                    {article.ctaHeading ?? 'Cek Ketersediaan Area & Promo di Lokasi Anda'}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    Sebutkan alamat lengkap, RT/RW, atau nama gedung apartemen Anda lewat Live Chat
-                    untuk verifikasi slot port ODP terbaru dan info promo aktif bulan ini.
+                    {article.ctaDescription ??
+                      'Sebutkan alamat lengkap, RT/RW, atau nama gedung apartemen Anda lewat Live Chat untuk verifikasi slot port ODP terbaru dan info promo aktif bulan ini.'}
                   </p>
                 </div>
-                <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
+                <div className="flex flex-col items-stretch sm:items-end gap-2.5 shrink-0">
                   <TawkChatButton
                     trackingSource="hot_news_article_end_cta"
                     trackingEvent="click_cek_area"
@@ -642,17 +648,29 @@ export default async function HotNewsDetailPage({
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-950/35 hover:bg-[#A63200] transition-colors"
                   >
                     <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-                    <span>Tanya Ketersediaan Jaringan &amp; Promo via Live Chat</span>
+                    <span>
+                      {article.ctaPrimaryLabel ??
+                        'Tanya Ketersediaan Jaringan & Promo via Live Chat'}
+                    </span>
                   </TawkChatButton>
-                  <a
-                    href={SITE_CONFIG.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#12783C] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
-                  >
-                    <WhatsAppLogo framed className="h-3.5 w-3.5" />
-                    <span>WA {SITE_CONFIG.contactPhoneDisplay}</span>
-                  </a>
+                  <div className="flex flex-wrap items-center justify-stretch sm:justify-end gap-2">
+                    <Link
+                      href={article.ctaSecondaryHref ?? '/paket'}
+                      className="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-full bg-white text-[#0F172A] px-5 py-2.5 text-xs font-extrabold hover:bg-orange-50 transition-colors"
+                    >
+                      <span>{article.ctaSecondaryLabel ?? 'Lihat Daftar Paket Oxygen'}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#C23B00]" aria-hidden="true" />
+                    </Link>
+                    <a
+                      href={SITE_CONFIG.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#12783C] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
+                    >
+                      <WhatsAppLogo framed className="h-3.5 w-3.5" />
+                      <span>WA {SITE_CONFIG.contactPhoneDisplay}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </section>
