@@ -33,6 +33,8 @@ import { MoraRepublicLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
 import { Promo1212Section } from '@/components/Promo1212Section';
+import { WhyOxygenSection } from '@/components/WhyOxygenSection';
+import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { getPackageProductVisual } from '@/data/promo1212';
 
 export const dynamic = 'force-dynamic';
@@ -219,8 +221,14 @@ export default async function HomePage() {
       {/* 4. Promo Highlight Section — Promo Ajak Tetangga Oxygen Circle MGM */}
       {highlightPromo && <PromoHighlightSection promo={highlightPromo} />}
 
-      {/* 4B. Promo 12.12 Oxygen.id — AP 3 Get 1, AP 12 Get 12 & Vidio Platinum */}
+      {/* 4B. Promo 12.12 Oxygen.id — Redesigned Hero, 2 Kartu Paket & Strip Vidio Platinum */}
       <Promo1212Section variant="home" trackingPrefix="home" />
+
+      {/* 4C. Keunggulan Jaringan Fiber Oxygen.id (WhyOxygenSection) */}
+      <WhyOxygenSection />
+
+      {/* 4D. Testimoni & Studi Kasus Pengguna (TestimonialsSection) */}
+      <TestimonialsSection />
 
       {/* 5. Katalog Resmi Stream 75–400 Mbps + Alur Registrasi & Jaminan 100% */}
       <section className="py-16 bg-[#F5F7FA] border-t border-slate-200/70">

@@ -85,6 +85,12 @@ const OPTIMIZED_WEBP_BASES = new Set([
   '/images/products/product-stream-home',
   '/images/products/product-apartemen-fiber',
   '/images/products/product-vidio-entertainment',
+  '/images/promo-1212/hero-promo-1212',
+  '/images/promo-1212/card-3get1-wfh',
+  '/images/promo-1212/card-12get12-family',
+  '/images/promo-1212/addon-vidio-banner',
+  '/images/promo-1212/why-fiber-ecosystem',
+  '/images/promo-1212/testimonial-gamer-creator',
 ]);
 
 const SMALL_WEBP_BASES = new Set([

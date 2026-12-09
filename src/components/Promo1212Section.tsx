@@ -2,34 +2,41 @@ import React from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Calendar,
   CheckCircle2,
-  ChevronDown,
-  Flame,
   MessageCircle,
-  Sparkles,
-  Tv,
   Zap,
 } from 'lucide-react';
 import {
   PROMO_1212_GROUPS,
   PROMO_1212_META,
-  PROMO_1212_PUBLIC_FAQS,
-  PROMO_1212_VIDIO_ADDON,
 } from '@/data/promo1212';
-import { formatIdr } from '@/lib/site-config';
+import { buildWhatsAppUrl, formatIdr } from '@/lib/site-config';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { VidioPlatinumBanner } from '@/components/VidioPlatinumBanner';
+import { WhatsAppLogo } from '@/components/BrandLogos';
 
 interface Promo1212SectionProps {
-  variant?: 'full' | 'home';
+  variant?: 'full' | 'home' | 'dedicated';
   trackingPrefix?: string;
+  showVidioStrip?: boolean;
+  isPageHero?: boolean;
 }
+
+const TRUST_BADGES = [
+  '✓ 100% Fiber Unlimited Tanpa FUP',
+  '✓ Stabil untuk WFH & Streaming 4K',
+  '✓ Gratis Cek Jaringan Hari Ini',
+];
 
 export function Promo1212Section({
   variant = 'full',
   trackingPrefix = 'paket',
+  showVidioStrip = true,
+  isPageHero = false,
 }: Promo1212SectionProps) {
   const isHome = variant === 'home';
+  const isDedicated = variant === 'dedicated';
+  const HeadingTag = isPageHero ? 'h1' : 'h2';
 
   return (
     <section
@@ -37,332 +44,321 @@ export function Promo1212Section({
       aria-labelledby={`${trackingPrefix}-promo-1212-heading`}
       className={
         isHome
-          ? 'py-14 lg:py-16 bg-gradient-to-b from-[#F5F7FA] via-white to-[#F5F7FA] border-t border-slate-200/80 scroll-mt-24'
-          : 'space-y-6 scroll-mt-24'
+          ? 'py-14 lg:py-18 bg-gradient-to-b from-[#F5F7FA] via-white to-[#F5F7FA] border-t border-slate-200/80 scroll-mt-24'
+          : 'space-y-8 scroll-mt-24'
       }
     >
-      <div className={isHome ? 'oxy-container space-y-6' : 'space-y-6'}>
-        {/* Hero Banner Strip — Road to 12.12 */}
-        <div className="relative overflow-hidden rounded-3xl bg-[#160D4A] text-white shadow-2xl border border-indigo-900/70">
+      <div className={isHome ? 'oxy-container space-y-8' : 'space-y-8'}>
+        {/* 1. HERO BANNER PROMO 12.12 — 60% Left Text + 40% Right Clear Router Visual */}
+        <div className="relative overflow-hidden rounded-3xl bg-[#100934] text-white shadow-2xl border border-indigo-900/70">
+          {/* Background router visual positioned right so right 40% stays unobstructed */}
           <img
             src={PROMO_1212_META.bannerImage}
             alt={PROMO_1212_META.bannerAlt}
             width={1280}
             height={720}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover opacity-80"
+            loading="eager"
+            decoding="sync"
+            fetchPriority={isPageHero ? 'high' : 'auto'}
+            className="absolute inset-0 h-full w-full object-cover object-right"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#120A3D]/95 via-[#1C115A]/85 to-[#160D4A]/45" />
+          {/* Left-only dark gradient overlay for 100% text contrast while keeping router bright */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C0728]/96 via-[#120B3B]/86 via-58% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0728]/85 via-transparent to-transparent lg:hidden" />
 
-          <div className="relative z-10 p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-6 sm:p-8 lg:p-11 min-h-[340px] lg:min-h-[400px]">
+            {/* Left ~60% (7 of 12 cols) */}
+            <div className="lg:col-span-7 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8F526] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#160D4A] shadow-sm">
-                  <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-                  Promo 12.12 Oxygen.id
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF5500] via-[#FF7A18] to-[#C8F526] px-4 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-lg shadow-orange-600/30">
+                  <span>🔥 FLASH PROMO 12.12 • KUOTA TERBATAS</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-xs px-3 py-1 text-xs font-bold text-white">
-                  <Calendar className="h-3.5 w-3.5 text-[#C8F526]" aria-hidden="true" />
+                <span className="inline-flex items-center rounded-full bg-white/12 border border-white/20 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-slate-100">
                   Periode {PROMO_1212_META.periodLabel}
                 </span>
               </div>
 
-              <h2
+              <HeadingTag
                 id={`${trackingPrefix}-promo-1212-heading`}
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white"
+                className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold tracking-tight leading-[1.14] text-white"
               >
-                Promo Advance Payment 12.12:{' '}
-                <span className="text-[#C8F526]">3 Get 1, 12 Get 12</span> &amp; Vidio Platinum
-              </h2>
+                WiFi 300 Mbps Cuma{' '}
+                <span className="text-[#C8F526]">Rp 137 Ribuan/Bulan</span> — Bayar 1 Tahun,
+                Gratis 1 Tahun Penuh!
+              </HeadingTag>
 
-              <p className="text-xs sm:text-sm lg:text-base text-slate-200 leading-relaxed">
-                Nikmati <strong>Stream 300 Mbps &amp; 400 Mbps</strong> unlimited tanpa FUP dengan
-                hemat hingga <strong>50% (setara Rp 137.838/bulan sebelum PPN)</strong> lewat skema
-                Advance Payment, plus Add-On <strong>Vidio Platinum cuma Rp 39.000 per 3 Bulan</strong>!
+              <p className="text-xs sm:text-sm lg:text-base text-slate-200 leading-relaxed max-w-2xl">
+                Bebas lemot tanpa FUP untuk WFH, gaming, dan streaming 4K sekeluarga. Pilih
+                fleksibel <strong>Bayar 3 Gratis 1 Bulan</strong> atau super hemat{' '}
+                <strong>Bayar 12 Gratis 12 Bulan</strong>, plus Add-On{' '}
+                <strong className="text-amber-300">Vidio Platinum cuma Rp 13.000/bulan</strong>.
               </p>
+
+              {/* 3 Trust Badges */}
+              <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold text-slate-100">
+                {TRUST_BADGES.map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center rounded-full bg-white/10 border border-white/15 backdrop-blur-xs px-3 py-1"
+                  >
+                    {badge}
+                  </span>
+                ))}
+              </div>
+
+              {/* 2 Action CTAs */}
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <TawkChatButton
+                  trackingSource={`${trackingPrefix}_promo1212_hero_cta`}
+                  trackingEvent="click_cek_area"
+                  packageName="Flash Promo 12.12 Oxygen.id (AP 3 Get 1 / AP 12 Get 12 / Vidio Platinum)"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5500] px-6 py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-xl shadow-orange-700/40 hover:bg-[#E04800] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Cek Area &amp; Klaim Promo 12.12</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </TawkChatButton>
+
+                {isDedicated ? (
+                  <a
+                    href="#simulasi-hemat"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/10 border border-white/30 backdrop-blur-xs px-5 py-3.5 text-xs sm:text-sm font-extrabold text-white hover:bg-white/20 transition-colors"
+                  >
+                    <span>Lihat Tabel Simulasi Hemat</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link
+                    href={PROMO_1212_META.routePath}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/10 border border-white/30 backdrop-blur-xs px-5 py-3.5 text-xs sm:text-sm font-extrabold text-white hover:bg-white/20 transition-colors"
+                  >
+                    <span>Lihat Halaman Promo 12.12</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
-              <TawkChatButton
-                trackingSource={`${trackingPrefix}_promo1212_banner_chat`}
-                trackingEvent="click_cek_area"
-                packageName="Promo 12.12 Oxygen.id (AP 3 Get 1 / AP 12 Get 12 / Vidio Platinum)"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5500] px-6 py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-orange-950/40 hover:bg-[#E04800] transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Klaim Promo 12.12 via Live Chat</span>
-              </TawkChatButton>
-              {isHome ? (
-                <Link
-                  href="/paket#promo-1212"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-white/25 transition-colors"
-                >
-                  <span>Detail Harga &amp; S&amp;K Promo 12.12</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              ) : (
-                <Link
-                  href="/promo/promo-12-12-oxygen"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-white/25 transition-colors"
-                >
-                  <span>Lihat Halaman Promo 12.12</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              )}
+            {/* Right ~40% (5 of 12 cols) left open for crisp glowing router visual */}
+            <div className="hidden lg:flex lg:col-span-5 flex-col items-end justify-end self-end">
+              <div className="rounded-2xl bg-[#0C0728]/75 backdrop-blur-md border border-[#C8F526]/35 px-4 py-3 text-right shadow-2xl">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#C8F526]">
+                  Best Seller • Bayar 12 Gratis 12
+                </div>
+                <div className="mt-0.5 flex items-baseline justify-end gap-1">
+                  <span className="text-2xl font-extrabold text-white">Rp 137.838</span>
+                  <span className="text-xs font-bold text-slate-300">/bln*</span>
+                </div>
+                <div className="text-[11px] text-slate-300">
+                  Stream 300 Mbps • After PPN Rp 153.000/bln
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* 2 Advance Payment Groups: AP 3 Get 1 & AP 12 Get 12 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {PROMO_1212_GROUPS.map((group) => (
-            <article
-              key={group.id}
-              className="rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col justify-between"
-            >
-              <div>
-                {/* Product Visual Header */}
-                <div className="relative h-48 sm:h-52 overflow-hidden bg-[#160D4A]">
-                  <img
-                    src={group.imageSrc}
-                    alt={group.imageAlt}
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-t ${group.accentGradient} opacity-75 mix-blend-multiply`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/35 to-transparent" />
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8F526] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#160D4A] shadow-sm">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      {group.highlightBadge}
-                    </span>
-                    <span className="rounded-full bg-black/50 backdrop-blur-xs border border-white/15 px-2.5 py-1 text-[11px] font-bold text-white">
-                      Internet Only
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-5 right-5 text-white">
-                    <h3 className="text-xl sm:text-2xl font-extrabold leading-snug">
-                      {group.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-200 leading-relaxed">{group.subtitle}</p>
-                  </div>
-                </div>
+        {/* 2. DUA KARTU PAKET UTAMA (Grid 2 Kolom Desktop, 1 Kolom Mobile) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {PROMO_1212_GROUPS.map((group) => {
+            const isBest = group.isBestValue;
+            const cardBody = (
+              <article
+                className={`relative h-full rounded-[22px] bg-white overflow-hidden flex flex-col justify-between ${
+                  isBest ? 'shadow-2xl shadow-orange-500/15' : 'border border-slate-200/90 shadow-md'
+                }`}
+              >
+                <div>
+                  {/* Highlighted Best Value Top Ribbon */}
+                  {isBest && group.topRibbon && (
+                    <div className="bg-gradient-to-r from-[#C23B00] via-[#FF5500] to-[#6D28D9] px-4 py-2 text-center text-xs font-extrabold uppercase tracking-wider text-white">
+                      {group.topRibbon}
+                    </div>
+                  )}
 
-                {/* Official Stream 300 & Stream 400 Price Cards */}
-                <div className="p-5 sm:p-6 space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {group.tiers.map((tier) => (
-                      <div
-                        key={tier.id}
-                        className="rounded-2xl border border-indigo-200/80 bg-gradient-to-b from-[#F5F3FF] via-white to-white p-4 flex flex-col justify-between gap-4 shadow-2xs hover:border-[#6D28D9] transition-colors"
+                  {/* Lifestyle Photo Header — 16:9 / ~220px, thin bottom scrim only */}
+                  <div className="relative h-[220px] sm:h-[240px] w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={group.imageSrc}
+                      alt={group.imageAlt}
+                      width={960}
+                      height={540}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
+
+                    {/* Top badges */}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-md ${
+                          isBest
+                            ? 'bg-[#C8F526] text-[#160D4A]'
+                            : 'bg-[#0F172A]/90 text-[#C8F526] border border-white/15 backdrop-blur-xs'
+                        }`}
                       >
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-[#4C1D95] px-2.5 py-1 text-xs font-extrabold text-white">
-                              <Zap className="h-3.5 w-3.5 text-[#C8F526]" aria-hidden="true" />
-                              Stream {tier.speedMbps} Mbps*
-                            </span>
-                            {tier.badge && (
-                              <span className="rounded-full bg-[#C8F526] px-2 py-0.5 text-[10px] font-extrabold text-[#160D4A]">
+                        {group.topLeftBadge}
+                      </span>
+                      <span className="inline-flex items-center rounded-full bg-black/60 backdrop-blur-xs border border-white/20 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-white">
+                        {group.topRightBadge}
+                      </span>
+                    </div>
+
+                    {/* Bottom overlay title (below face line) */}
+                    <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                      <h3 className="text-lg sm:text-xl font-extrabold leading-snug drop-shadow-xs">
+                        {group.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-slate-200 leading-snug">{group.subtitle}</p>
+                    </div>
+                  </div>
+
+                  {/* 2 Sub-kartu Harga dengan Hierarki Efektif Bulanan PALING BESAR */}
+                  <div className="p-4 sm:p-6 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {group.tiers.map((tier) => (
+                        <div
+                          key={tier.id}
+                          className={`rounded-2xl border p-4 flex flex-col justify-between gap-4 transition-all ${
+                            isBest
+                              ? 'border-orange-200 bg-gradient-to-b from-orange-50/70 via-white to-white hover:border-[#FF5500] shadow-xs'
+                              : 'border-slate-200 bg-gradient-to-b from-slate-50/80 via-white to-white hover:border-[#6D28D9]'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 text-xs font-extrabold text-white">
+                                <Zap className="h-3.5 w-3.5 text-[#C8F526]" aria-hidden="true" />
+                                Stream {tier.speedMbps} Mbps*
+                              </span>
+                              <span
+                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
+                                  isBest
+                                    ? 'bg-[#C8F526] text-[#160D4A]'
+                                    : 'bg-indigo-100 text-[#4C1D95]'
+                                }`}
+                              >
                                 {tier.badge}
                               </span>
-                            )}
+                            </div>
+
+                            {/* New Selling Price Hierarchy: Monthly Effective Price BIGGEST */}
+                            <div className="mt-3.5">
+                              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                                SETARA PER BULAN (SEBELUM PPN)
+                              </div>
+                              <div className="mt-1 flex items-baseline gap-1">
+                                <span
+                                  className={`text-[26px] sm:text-[28px] font-extrabold tracking-tight leading-none ${
+                                    isBest ? 'text-[#C23B00]' : 'text-[#4C1D95]'
+                                  }`}
+                                >
+                                  {formatIdr(tier.equivalentMonthlyBeforePpn)}
+                                </span>
+                                <span className="text-xs font-bold text-slate-500">/bln</span>
+                              </div>
+                            </div>
+
+                            {/* Transparent Upfront & After PPN Breakdown Box */}
+                            <div className="mt-3 rounded-xl bg-slate-100/90 border border-slate-200/80 p-2.5 text-[11px] leading-relaxed text-slate-700">
+                              Bayar di depan:{' '}
+                              <strong className="text-slate-900">
+                                {formatIdr(tier.priceBeforePpn)}
+                              </strong>{' '}
+                              ({group.totalActiveMonths} bln) •{' '}
+                              {isBest ? 'After PPN 11%: ' : 'After PPN: '}
+                              <strong className="text-slate-900">
+                                {formatIdr(tier.priceAfterPpn)}
+                              </strong>{' '}
+                              ({formatIdr(tier.equivalentMonthlyAfterPpn)}/bln)
+                            </div>
+
+                            {/* Short Feature Highlight */}
+                            <p className="mt-2.5 flex items-start gap-1.5 text-xs font-semibold text-slate-700 leading-snug">
+                              <CheckCircle2
+                                className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
+                                  isBest ? 'text-[#C23B00]' : 'text-[#4C1D95]'
+                                }`}
+                                aria-hidden="true"
+                              />
+                              <span>{tier.featureNote}</span>
+                            </p>
                           </div>
 
-                          <div className="mt-3.5">
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                              Harga Promo ({group.paidMonths} Bln + Gratis {group.freeMonths} Bln)
-                            </div>
-                            <div className="mt-0.5 text-2xl font-extrabold text-[#160D4A] tracking-tight">
-                              {formatIdr(tier.priceBeforePpn)}
-                            </div>
-                            <div className="mt-1 inline-flex items-center rounded-lg bg-indigo-50 border border-indigo-200/70 px-2.5 py-1 text-xs font-extrabold text-[#4C1D95]">
-                              After PPN: {formatIdr(tier.priceAfterPpn)}
-                            </div>
-                            <p className="mt-2 text-xs font-semibold text-slate-700">
-                              Setara{' '}
-                              <strong className="text-[#C23B00]">
-                                {formatIdr(tier.equivalentMonthlyBeforePpn)}/bulan
-                              </strong>{' '}
-                              <span className="text-[11px] text-slate-500">(sebelum PPN)</span>
-                            </p>
-                            <p className="text-[11px] text-slate-500">
-                              ± {formatIdr(tier.equivalentMonthlyAfterPpn)}/bulan setelah PPN 11%
-                            </p>
+                          {/* Compact CTA Button + Direct WA Pre-Filled Option */}
+                          <div className="flex items-center gap-1.5">
+                            <TawkChatButton
+                              trackingSource={`${trackingPrefix}_promo1212_${tier.id}`}
+                              trackingParams={{
+                                promo_tier: tier.id,
+                                speed_mbps: tier.speedMbps,
+                                scheme: group.code,
+                              }}
+                              packageName={`${tier.planName} — Setara ${formatIdr(tier.equivalentMonthlyBeforePpn)}/bln (After PPN ${formatIdr(tier.priceAfterPpn)})`}
+                              className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-extrabold text-white transition-all shadow-xs ${
+                                isBest
+                                  ? 'bg-[#C23B00] hover:bg-[#A63200]'
+                                  : 'bg-[#4C1D95] hover:bg-[#3B1578]'
+                              }`}
+                            >
+                              <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <span>{tier.ctaLabel}</span>
+                            </TawkChatButton>
+                            <a
+                              href={buildWhatsAppUrl(tier.whatsappText)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Tanya ${tier.planName} via WhatsApp`}
+                              title={`WhatsApp: ${tier.planName}`}
+                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#12783C] text-white hover:bg-[#0E6030] transition-colors"
+                            >
+                              <WhatsAppLogo className="h-4 w-4" />
+                            </a>
                           </div>
                         </div>
+                      ))}
+                    </div>
 
-                        <TawkChatButton
-                          trackingSource={`${trackingPrefix}_promo1212_${tier.id}`}
-                          trackingParams={{ promo_tier: tier.id, speed_mbps: tier.speedMbps }}
-                          packageName={`${tier.planName} — After PPN ${formatIdr(tier.priceAfterPpn)}`}
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#4C1D95] py-2.5 text-xs font-extrabold text-white hover:bg-[#C23B00] transition-colors"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Pilih {group.code} • Live Chat</span>
-                        </TawkChatButton>
-                      </div>
-                    ))}
+                    {/* Compact Public Terms */}
+                    <ul className="space-y-1 rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-3 text-[11px] text-slate-600">
+                      {group.terms.map((term) => (
+                        <li key={term} className="flex items-start gap-2 leading-relaxed">
+                          <CheckCircle2
+                            className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
+                              isBest ? 'text-[#C23B00]' : 'text-[#4C1D95]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{term}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
-                  {/* Public Terms List */}
-                  <ul className="space-y-1.5 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-600">
-                    {group.terms.map((term) => (
-                      <li key={term} className="flex items-start gap-2 leading-relaxed">
-                        <CheckCircle2
-                          className="h-3.5 w-3.5 text-[#4C1D95] shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{term}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
+              </article>
+            );
+
+            return isBest ? (
+              <div
+                key={group.id}
+                className="rounded-3xl p-[2px] bg-gradient-to-br from-[#FF5500] via-[#7C3AED] to-[#FF5500] shadow-2xl shadow-orange-500/15"
+              >
+                {cardBody}
               </div>
-            </article>
-          ))}
+            ) : (
+              <div key={group.id}>{cardBody}</div>
+            );
+          })}
         </div>
 
-        {/* Promo 3: Add-On Vidio Platinum 3 Bulan */}
-        <article className="rounded-3xl bg-white border border-rose-200/90 overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="relative lg:col-span-5 min-h-[220px] lg:min-h-[280px] overflow-hidden bg-slate-950">
-            <img
-              src={PROMO_1212_VIDIO_ADDON.imageSrc}
-              alt={PROMO_1212_VIDIO_ADDON.imageAlt}
-              width={960}
-              height={540}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-950/35" />
-            <div className="absolute top-4 left-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md">
-                <Tv className="h-3.5 w-3.5" aria-hidden="true" />
-                {PROMO_1212_VIDIO_ADDON.badge}
-              </span>
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 text-white">
-              <span className="inline-block rounded-lg bg-black/60 backdrop-blur-xs border border-white/15 px-3 py-1 text-xs font-extrabold text-amber-300">
-                Vidio Platinum • Olahraga Live &amp; Film 4K
-              </span>
-            </div>
-          </div>
+        {/* 3. STRIP BANNER KHUSUS ADD-ON VIDIO PLATINUM */}
+        {showVidioStrip && <VidioPlatinumBanner trackingPrefix={trackingPrefix} />}
 
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
-            <div className="space-y-4">
-              <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
-                  Promo 12.12 Hiburan • Berlaku untuk Semua Paket Oxygen.id
-                </span>
-                <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#1A1D20]">
-                  {PROMO_1212_VIDIO_ADDON.title}
-                </h3>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                <div className="rounded-2xl bg-purple-50 border border-purple-200/80 px-4 py-3">
-                  <div className="text-[11px] font-bold text-purple-800 uppercase">Harga Normal</div>
-                  <div className="mt-0.5 text-lg font-extrabold text-slate-400 line-through">
-                    {formatIdr(PROMO_1212_VIDIO_ADDON.normalMonthlyBeforePpn)}/bln
-                  </div>
-                  <div className="text-[11px] text-slate-500">
-                    After PPN: {formatIdr(PROMO_1212_VIDIO_ADDON.normalMonthlyAfterPpn)}/bln
-                  </div>
-                </div>
-
-                <ArrowRight
-                  className="hidden sm:block h-5 w-5 text-[#C23B00] shrink-0"
-                  aria-hidden="true"
-                />
-
-                <div className="flex-1 rounded-2xl bg-gradient-to-r from-amber-100 via-orange-50 to-rose-50 border border-orange-300 px-5 py-3.5 shadow-2xs">
-                  <div className="text-[11px] font-extrabold text-[#C23B00] uppercase">
-                    Harga Promo 12.12 (Bayar di Depan 3 Bulan)
-                  </div>
-                  <div className="mt-0.5 flex flex-wrap items-baseline gap-2">
-                    <span className="text-2xl sm:text-3xl font-extrabold text-[#1A1D20]">
-                      {formatIdr(PROMO_1212_VIDIO_ADDON.promo3MonthsBeforePpn)}
-                    </span>
-                    <span className="text-xs sm:text-sm font-extrabold text-[#C23B00]">
-                      per 3 Bulan
-                    </span>
-                  </div>
-                  <div className="text-xs font-bold text-slate-700">
-                    After PPN: {formatIdr(PROMO_1212_VIDIO_ADDON.promo3MonthsAfterPpn)} (total 3
-                    bulan!)
-                  </div>
-                </div>
-              </div>
-
-              <ul className="space-y-1.5 text-xs text-slate-600">
-                {PROMO_1212_VIDIO_ADDON.terms.map((term) => (
-                  <li key={term} className="flex items-start gap-2 leading-relaxed">
-                    <CheckCircle2
-                      className="h-3.5 w-3.5 text-rose-600 shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{term}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-semibold text-slate-500">
-                Periode promo: <strong className="text-slate-800">8–31 Desember 2026</strong>
-              </span>
-              <TawkChatButton
-                trackingSource={`${trackingPrefix}_promo1212_vidio_addon`}
-                packageName="Promo 12.12 Add-On Vidio Platinum 3 Bulan (Rp 39.000 / After PPN Rp 43.290)"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-600 px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-rose-700 transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Tambah Vidio Platinum via Live Chat</span>
-              </TawkChatButton>
-            </div>
-          </div>
-        </article>
-
-        {/* Public Customer FAQ for Promo 12.12 (Full variant only) */}
-        {!isHome && (
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#1A1D20]">
-                FAQ Singkat Promo 12.12 Oxygen.id
-              </h3>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-extrabold text-[#4C1D95]">
-                {PROMO_1212_META.deadlineLabel}
-              </span>
-            </div>
-            <div className="space-y-2.5">
-              {PROMO_1212_PUBLIC_FAQS.map((faq, idx) => (
-                <details
-                  key={faq.question}
-                  open={idx === 0}
-                  className="group rounded-2xl bg-[#F5F7FA] border border-slate-200 overflow-hidden"
-                >
-                  <summary className="list-none cursor-pointer px-5 py-3.5 flex items-center justify-between gap-4 text-xs sm:text-sm font-extrabold text-[#1A1D20] hover:bg-slate-100/80 transition-colors">
-                    <span>{faq.question}</span>
-                    <ChevronDown
-                      className="h-4.5 w-4.5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-[#4C1D95]"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="px-5 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70">
-                    {faq.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        )}
+        {/* 4. CATATAN KAKI TRANSPARAN */}
+        <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed text-center max-w-4xl mx-auto">
+          *Harga sebelum PPN 11%. Nominal After PPN ditampilkan sebagai estimasi transparan. Syarat
+          &amp; ketentuan serta ketersediaan jaringan Oxygen.id berlaku.
+        </p>
       </div>
     </section>
   );

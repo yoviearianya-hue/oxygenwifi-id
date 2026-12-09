@@ -132,7 +132,7 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         </TawkChatButton>
         {pkg.category === 'stream' && pkg.speed_mbps >= 300 && (
           <Link
-            href="/paket#promo-1212"
+            href="/promo-1212"
             className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-[11px] font-bold text-[#4C1D95] hover:bg-indigo-100/80 transition-colors text-center"
           >
             <span>Lihat Promo 12.12 AP 3 Get 1 &amp; 12 Get 12</span>

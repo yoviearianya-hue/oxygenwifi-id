@@ -9,6 +9,8 @@ import { toWebpSrc } from '@/lib/site-config';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { OxygenPoweredLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
+import { Promo1212FullPageContent } from '@/components/Promo1212FullPageContent';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +47,11 @@ export default async function PromoDetailPage({
 
   if (!promo) {
     notFound();
+  }
+
+  if (promo.slug === 'promo-12-12-oxygen') {
+    const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+    return <Promo1212FullPageContent canonicalUrl={`${baseUrl}/promo/${promo.slug}`} />;
   }
 
   const safeCtaUrl = toSafeUrl(promo.cta_target_url, '/berlangganan');
