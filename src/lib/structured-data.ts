@@ -101,6 +101,8 @@ export const SITE_JSON_LD = {
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/images/logo-oxygen.png`,
+        width: 900,
+        height: 223,
       },
       image: `${SITE_URL}/images/banners/hero-main-bg.jpg`,
       telephone: '+628179088885',

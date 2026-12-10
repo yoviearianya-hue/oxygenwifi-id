@@ -187,12 +187,8 @@ export default async function HotNewsDetailPage({
 
   const relatedArticles = getRelatedHotNews(article.slug, 3);
   const canonicalUrl = `${BASE_URL}/hot-news/${article.slug}`;
-  const datePublishedValue = article.publisherName
-    ? article.publishedDate
-    : toIsoDateWib(article.publishedDate);
-  const dateModifiedValue = article.publisherName
-    ? (article.updatedDate ?? article.publishedDate)
-    : toIsoDateWib(article.updatedDate ?? article.publishedDate);
+  const datePublishedValue = toIsoDateWib(article.publishedDate);
+  const dateModifiedValue = toIsoDateWib(article.updatedDate ?? article.publishedDate);
   const publisherDisplayName = article.publisherName ?? SITE_CONFIG.legalCorporateName;
 
   const schemaGraph = {
@@ -236,6 +232,8 @@ export default async function HotNewsDetailPage({
           logo: {
             '@type': 'ImageObject',
             url: `${BASE_URL}/images/logo-oxygen.png`,
+            width: 900,
+            height: 223,
           },
         },
         mainEntityOfPage: {
@@ -808,16 +806,16 @@ export default async function HotNewsDetailPage({
               <ul className="space-y-2 text-xs font-bold">
                 <li>
                   <Link
-                    href="/promo-wifi-oxygen-185-ribu"
+                    href="/promo-1212"
                     className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                   >
-                    <span>Promo Stream 75 Mbps (185rb)</span>
+                    <span>Promo 12.12 — 300 Mbps Rp 137rb</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/wifi-apartemen-prabayar-oxygen"
+                    href="/apartemen-prabayar"
                     className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-slate-800 hover:border-sky-600 hover:text-sky-700 transition-colors"
                   >
                     <span>Apartemen Prabayar (297rb)</span>
@@ -839,6 +837,15 @@ export default async function HotNewsDetailPage({
                     className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                   >
                     <span>Semua Paket &amp; Harga</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/faq-pemasangan"
+                    className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-slate-800 hover:border-slate-700 hover:text-slate-900 transition-colors"
+                  >
+                    <span>Syarat &amp; FAQ Pemasangan</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </li>

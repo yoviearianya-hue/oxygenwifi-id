@@ -125,7 +125,7 @@ export default function HotNewsPage() {
         {/* Cross-linking ke halaman utama layanan */}
         <section aria-label="Tautan layanan terkait" className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link
-            href="/promo-wifi-oxygen-185-ribu"
+            href="/promo-1212"
             className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] hover:shadow-md transition-all flex items-center justify-between gap-3"
           >
             <div className="flex items-start gap-3">
@@ -133,9 +133,9 @@ export default function HotNewsPage() {
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#C23B00] uppercase">Promo Rumah</div>
+                <div className="text-xs font-extrabold text-[#C23B00] uppercase">Flash Promo 12.12</div>
                 <div className="mt-0.5 text-sm font-extrabold text-[#1A1D20] group-hover:text-[#C23B00]">
-                  Stream 75 Mbps — Rp 185rb/bln
+                  300 Mbps Rp 137rb/bln (12 Get 12)
                 </div>
               </div>
             </div>
