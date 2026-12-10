@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Calculator,
   Calendar,
   CheckCircle2,
   ChevronDown,
@@ -144,7 +145,7 @@ export async function generateMetadata({
       follow: true,
     },
     openGraph: {
-      title: article.title,
+      title: article.metaTitle.length <= 65 ? article.metaTitle : article.title,
       description: article.metaDescription,
       url: canonicalUrl,
       siteName: SITE_CONFIG.brandName,
@@ -153,6 +154,7 @@ export async function generateMetadata({
       publishedTime: publishedIso,
       modifiedTime: modifiedIso,
       section: article.category,
+      authors: [article.author],
       images: [
         {
           url: imageUrl,
@@ -164,7 +166,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
+      title: article.metaTitle.length <= 65 ? article.metaTitle : article.title,
       description: article.metaDescription,
       images: [imageUrl],
     },
@@ -396,141 +398,190 @@ export default async function HotNewsDetailPage({
                   </ol>
                 </nav>
 
-                {/* Modular Article Content Sections */}
-                {article.contentSections.map((sec) => {
-                  const calloutStyle = sec.callout ? getCalloutClasses(sec.callout.tone) : null;
-                  return (
-                    <section key={sec.id} id={sec.id} className="scroll-mt-28 space-y-4">
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A1D20] leading-snug tracking-tight">
-                        {sec.heading}
-                      </h2>
-
-                      {sec.paragraphs.map((para) => (
-                        <p
-                          key={para.slice(0, 32)}
-                          className="text-sm sm:text-[15.5px] text-slate-700 leading-relaxed"
-                        >
-                          {renderInlineLinks(para)}
-                        </p>
-                      ))}
-
-                      {sec.bulletPoints && sec.bulletPoints.length > 0 && (
-                        <ul className="space-y-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 p-5">
-                          {sec.bulletPoints.map((point) => (
-                            <li
-                              key={point.slice(0, 32)}
-                              className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
-                            >
-                              <CheckCircle2
-                                className="h-4.5 w-4.5 text-[#C23B00] shrink-0 mt-0.5"
-                                aria-hidden="true"
-                              />
-                              <span>{renderInlineLinks(point)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {sec.table && (
-                        <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
-                          <table className="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
-                            {sec.table.caption && (
-                              <caption className="bg-slate-50 px-4 py-2.5 text-left text-xs font-bold text-slate-600 border-b border-slate-200">
-                                {sec.table.caption}
-                              </caption>
-                            )}
-                            <thead className="bg-[#0F172A] text-white">
-                              <tr>
-                                {sec.table.headers.map((header) => (
-                                  <th
-                                    key={header}
-                                    scope="col"
-                                    className="px-4 py-3 font-extrabold text-xs uppercase tracking-wider"
-                                  >
-                                    {header}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-200 bg-white">
-                              {sec.table.rows.map((row, rowIdx) => (
-                                <tr
-                                  key={`${sec.id}-row-${rowIdx}`}
-                                  className={rowIdx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'}
-                                >
-                                  {row.map((cell, cellIdx) => (
-                                    <td
-                                      key={`${sec.id}-cell-${rowIdx}-${cellIdx}`}
-                                      className={`px-4 py-3 leading-snug ${
-                                        cellIdx === 0
-                                          ? 'font-extrabold text-[#1A1D20]'
-                                          : 'text-slate-700'
-                                      }`}
-                                    >
-                                      {cell}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-
-                      {sec.callout && calloutStyle && (
-                        <div className={`rounded-2xl border p-4 sm:p-5 ${calloutStyle.wrap}`}>
-                          <div
-                            className={`text-xs font-extrabold uppercase tracking-wider mb-1 ${calloutStyle.label}`}
-                          >
-                            {sec.callout.label}
-                          </div>
-                          <p className="text-xs sm:text-sm leading-relaxed">
-                            {renderInlineLinks(sec.callout.text)}
-                          </p>
-                        </div>
-                      )}
-
-                      {sec.subsections && sec.subsections.length > 0 && (
-                        <div className="space-y-4 pt-1">
-                          {sec.subsections.map((sub) => (
-                            <div
-                              key={sub.heading}
-                              className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-5 space-y-2.5"
-                            >
-                              <h3 className="text-base sm:text-lg font-extrabold text-[#1A1D20]">
-                                {sub.heading}
-                              </h3>
-                              {sub.paragraphs.map((sp) => (
-                                <p
-                                  key={sp.slice(0, 28)}
-                                  className="text-sm text-slate-700 leading-relaxed"
-                                >
-                                  {renderInlineLinks(sp)}
-                                </p>
-                              ))}
-                              {sub.bulletPoints && sub.bulletPoints.length > 0 && (
-                                <ul className="space-y-1.5 pt-1">
-                                  {sub.bulletPoints.map((bp) => (
-                                    <li
-                                      key={bp.slice(0, 28)}
-                                      className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
-                                    >
-                                      <CheckCircle2
-                                        className="h-4 w-4 text-[#C23B00] shrink-0 mt-0.5"
-                                        aria-hidden="true"
-                                      />
-                                      <span>{renderInlineLinks(bp)}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </section>
+                {/* Modular Article Content Sections + Mid-Article Conversion CTA */}
+                {(() => {
+                  const midCtaIndex = Math.max(
+                    0,
+                    Math.floor(article.contentSections.length / 2) - 1
                   );
-                })}
+                  return article.contentSections.map((sec, secIdx) => {
+                    const calloutStyle = sec.callout ? getCalloutClasses(sec.callout.tone) : null;
+                    return (
+                      <React.Fragment key={sec.id}>
+                        <section id={sec.id} className="scroll-mt-28 space-y-4">
+                          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A1D20] leading-snug tracking-tight">
+                            {sec.heading}
+                          </h2>
+
+                          {sec.paragraphs.map((para) => (
+                            <p
+                              key={para.slice(0, 32)}
+                              className="text-sm sm:text-[15.5px] text-slate-700 leading-relaxed"
+                            >
+                              {renderInlineLinks(para)}
+                            </p>
+                          ))}
+
+                          {sec.bulletPoints && sec.bulletPoints.length > 0 && (
+                            <ul className="space-y-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 p-5">
+                              {sec.bulletPoints.map((point) => (
+                                <li
+                                  key={point.slice(0, 32)}
+                                  className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
+                                >
+                                  <CheckCircle2
+                                    className="h-4.5 w-4.5 text-[#C23B00] shrink-0 mt-0.5"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{renderInlineLinks(point)}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+
+                          {sec.table && (
+                            <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
+                              <table className="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
+                                {sec.table.caption && (
+                                  <caption className="bg-slate-50 px-4 py-2.5 text-left text-xs font-bold text-slate-600 border-b border-slate-200">
+                                    {sec.table.caption}
+                                  </caption>
+                                )}
+                                <thead className="bg-[#0F172A] text-white">
+                                  <tr>
+                                    {sec.table.headers.map((header) => (
+                                      <th
+                                        key={header}
+                                        scope="col"
+                                        className="px-4 py-3 font-extrabold text-xs uppercase tracking-wider"
+                                      >
+                                        {header}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                  {sec.table.rows.map((row, rowIdx) => (
+                                    <tr
+                                      key={`${sec.id}-row-${rowIdx}`}
+                                      className={rowIdx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'}
+                                    >
+                                      {row.map((cell, cellIdx) => (
+                                        <td
+                                          key={`${sec.id}-cell-${rowIdx}-${cellIdx}`}
+                                          className={`px-4 py-3 leading-snug ${
+                                            cellIdx === 0
+                                              ? 'font-extrabold text-[#1A1D20]'
+                                              : 'text-slate-700'
+                                          }`}
+                                        >
+                                          {cell}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+
+                          {sec.callout && calloutStyle && (
+                            <div className={`rounded-2xl border p-4 sm:p-5 ${calloutStyle.wrap}`}>
+                              <div
+                                className={`text-xs font-extrabold uppercase tracking-wider mb-1 ${calloutStyle.label}`}
+                              >
+                                {sec.callout.label}
+                              </div>
+                              <p className="text-xs sm:text-sm leading-relaxed">
+                                {renderInlineLinks(sec.callout.text)}
+                              </p>
+                            </div>
+                          )}
+
+                          {sec.subsections && sec.subsections.length > 0 && (
+                            <div className="space-y-4 pt-1">
+                              {sec.subsections.map((sub) => (
+                                <div
+                                  key={sub.heading}
+                                  className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-5 space-y-2.5"
+                                >
+                                  <h3 className="text-base sm:text-lg font-extrabold text-[#1A1D20]">
+                                    {sub.heading}
+                                  </h3>
+                                  {sub.paragraphs.map((sp) => (
+                                    <p
+                                      key={sp.slice(0, 28)}
+                                      className="text-sm text-slate-700 leading-relaxed"
+                                    >
+                                      {renderInlineLinks(sp)}
+                                    </p>
+                                  ))}
+                                  {sub.bulletPoints && sub.bulletPoints.length > 0 && (
+                                    <ul className="space-y-1.5 pt-1">
+                                      {sub.bulletPoints.map((bp) => (
+                                        <li
+                                          key={bp.slice(0, 28)}
+                                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
+                                        >
+                                          <CheckCircle2
+                                            className="h-4 w-4 text-[#C23B00] shrink-0 mt-0.5"
+                                            aria-hidden="true"
+                                          />
+                                          <span>{renderInlineLinks(bp)}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </section>
+
+                        {secIdx === midCtaIndex && (
+                          <aside
+                            aria-label="Hitung kecepatan WiFi atau cek ketersediaan area"
+                            className="rounded-2xl bg-gradient-to-br from-orange-50 via-white to-sky-50/75 border border-orange-200/90 p-5 sm:p-6 shadow-xs space-y-4"
+                          >
+                            <div className="space-y-1.5">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#C23B00]">
+                                <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
+                                Simulasi Kecepatan &amp; Cek Area
+                              </span>
+                              <h3 className="text-base sm:text-lg font-extrabold text-[#1A1D20] leading-snug">
+                                {article.midCtaHeading ??
+                                  'Butuh Hitungan Mbps Akurat atau Mau Cek Jalur Fiber di Alamat Anda?'}
+                              </h3>
+                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                {article.midCtaDescription ??
+                                  'Simulasikan dulu total perangkat aktif di rumah lewat Kalkulator WiFi gratis, atau kirim nama jalan/apartemen Anda ke Live Chat untuk cek ketersediaan ODP real-time.'}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              <Link
+                                href="/kalkulator-wifi"
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-slate-800 transition-colors"
+                              >
+                                <Calculator className="h-4 w-4 text-orange-300" aria-hidden="true" />
+                                <span>Hitung di Kalkulator WiFi</span>
+                              </Link>
+                              <TawkChatButton
+                                trackingSource="hot_news_article_mid_cta"
+                                trackingEvent="click_cek_area"
+                                trackingParams={{ article_slug: article.slug }}
+                                packageName={article.tawkContextLabel}
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C23B00] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm shadow-orange-950/20 hover:bg-[#A63200] transition-colors"
+                              >
+                                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                                <span>Cek Ketersediaan Area via Live Chat</span>
+                              </TawkChatButton>
+                            </div>
+                          </aside>
+                        )}
+                      </React.Fragment>
+                    );
+                  });
+                })()}
 
                 {/* Contextual Internal Links */}
                 {article.relatedLinks.length > 0 && (

@@ -84,6 +84,8 @@ export interface HotNewsArticle {
   coverAlt: string;
   isFeatured?: boolean;
   tawkContextLabel: string;
+  midCtaHeading?: string;
+  midCtaDescription?: string;
   ctaHeading?: string;
   ctaDescription?: string;
   ctaPrimaryLabel?: string;
@@ -93,6 +95,645 @@ export interface HotNewsArticle {
 }
 
 export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
+  {
+    id: 'hn-014',
+    slug: 'solusi-wifi-apartemen-prabayar-tanpa-penalti-kontrak',
+    title: 'WiFi Apartemen Tanpa Kontrak 1 Tahun: Hitungan Biaya & Solusi Prabayar Bebas Penalti',
+    category: 'Info Layanan',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    readTime: '7 menit baca',
+    excerpt:
+      'Tinggal di apartemen atau kost dengan masa sewa fleksibel sering terbentur kontrak WiFi minimal 12 bulan dan denda pemutusan dini. Simak simulasi perbandingan biaya riil serta cara kerja internet apartemen prabayar yang bebas penalti.',
+    targetKeyword: 'wifi apartemen tanpa kontrak 1 tahun',
+    secondaryKeywords: [
+      'denda putus kontrak wifi apartemen',
+      'internet apartemen prabayar tanpa kontrak',
+      'wifi kost fleksibel bulanan',
+    ],
+    metaTitle: 'WiFi Apartemen Tanpa Kontrak 1 Tahun? Cek Solusi Prabayar',
+    metaDescription:
+      'Takut kena denda putus kontrak WiFi saat pindah apartemen atau kost? Simak perhitungan biaya dan opsi internet prabayar fleksibel tanpa ikatan tahunan.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/products/product-apartemen-fiber.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt: 'Ilustrasi koneksi WiFi apartemen fiber optik sistem prabayar tanpa kontrak tahunan',
+    isFeatured: true,
+    tawkContextLabel: 'Cek Gedung & Paket WiFi Apartemen Prabayar Tanpa Kontrak',
+    midCtaHeading: 'Mau Cek Apakah Gedung Apartemen Anda Sudah Ter-cover Paket Prabayar?',
+    midCtaDescription:
+      'Hitung estimasi kebutuhan Mbps untuk perangkat di unit Anda lewat Kalkulator WiFi, atau kirim nama gedung apartemen ke Live Chat agar tim kami cek jalur fiber secara langsung.',
+    ctaHeading: 'Pasang WiFi Apartemen Tanpa Beban Kontrak 12 Bulan Hari Ini',
+    ctaDescription:
+      'Sebutkan nama apartemen, tower, dan kebutuhan durasi tinggal Anda di Live Chat untuk cek ketersediaan jalur prabayar dan promo instalasi terbaru, atau ukur dulu paket ideal di Kalkulator WiFi.',
+    ctaPrimaryLabel: 'Cek Gedung Apartemen via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'jebakan-kontrak-tahunan-penghuni-apartemen',
+        heading: 'Mengapa Kontrak WiFi 12 Bulan Sering Merugikan Penyewa Apartemen dan Kost?',
+        paragraphs: [
+          'Bagi penyewa apartemen studio, pekerja kontrak proyek, mahasiswa tingkat akhir, atau perantau yang menyewa unit per 3 hingga 6 bulan, kebutuhan internet cepat sudah sama pentingnya dengan listrik dan air. Masalahnya baru muncul ketika melihat syarat berlangganan mayoritas layanan pascabayar konvensional: hampir semuanya mengunci pelanggan pada periode berlangganan minimal 12 bulan.',
+          'Sekilas, harga brosur bulanan layanan pascabayar terlihat ringan. Namun di balik formulir registrasi, hampir selalu terselip klausul penalti pemutusan dini (early termination fee) apabila pelanggan berhenti sebelum bulan ke-12. Besaran dendanya bervariasi—mulai dari Rp 500.000 hingga lebih dari Rp 1.000.000, belum termasuk tagihan prorata berjalan atau biaya penggantian perangkat jika proses pengembalian modem terlambat saat hari pindahan.',
+          'Akibatnya, banyak penghuni yang sebenarnya hanya tinggal 4–8 bulan terpaksa memilih dua jalan yang sama-sama tidak nyaman: menanggung denda putus kontrak yang besar saat pindah kota, atau bertahan memakai tethering kuota seluler yang cepat panas, boros baterai, dan tidak stabil di lantai tinggi gedung bertingkat.',
+        ],
+        callout: {
+          label: 'Realita Pindahan di Apartemen',
+          text: 'Di hari serah terima kunci unit, penghuni biasanya sudah sibuk mengurus pengembalian deposit ke pemilik unit dan pengecekan meteran utilitas. Proses pemutusan ISP pascabayar yang berbelit ditambah denda terminasi kerap membuat pengeluaran pindahan membengkak tanpa diduga.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'simulasi-biaya-pascabayar-vs-prabayar',
+        heading: 'Hitungan Biaya Nyata: Kontrak Pascabayar vs Sistem Prabayar untuk Sewa 6 Bulan',
+        paragraphs: [
+          'Agar tidak sekadar menebak-nebak, mari kita bandingkan total pengeluaran riil seorang penyewa apartemen yang menandatangani sewa unit selama 6 bulan, lalu mendapat mutasi kerja ke kota lain di bulan ke-7. Perbandingan berikut menggunakan komponen biaya yang lazim ditemui di lapangan (biaya pasang, PPN 11%, sewa perangkat, dan penalti putus dini) dibandingkan dengan skema [[layanan WiFi apartemen prabayar tanpa kontrak|/apartemen-prabayar]] yang tarifnya sudah final:',
+        ],
+        table: {
+          caption: 'Simulasi perbandingan total pengeluaran WiFi selama 6 bulan tinggal di apartemen',
+          headers: ['Komponen Pengeluaran', 'ISP Pascabayar (Kontrak 12 Bln)', 'Apartemen Prabayar Oxygen.id'],
+          rows: [
+            [
+              'Iuran Bulanan (6 Bulan)',
+              'Rp 310.000 × 6 = Rp 1.860.000 (sering belum termasuk PPN)',
+              'Rp 297.000 × 6 = Rp 1.782.000 (sudah termasuk PPN 11%)',
+            ],
+            [
+              'PPN 11% & Biaya Admin/Sewa ONT',
+              '± Rp 235.000 – Rp 350.000 selama 6 bulan',
+              'Rp 0 (tarif all-in, modem ONT dipinjamkan gratis)',
+            ],
+            [
+              'Biaya Instalasi Awal',
+              'Rp 150.000 – Rp 500.000 (atau gratis jika selesai 12 bln)',
+              'Rp 0 (Gratis instalasi, hemat normal Rp 400.000)',
+            ],
+            [
+              'Denda Putus Kontrak di Bulan ke-6',
+              'Rp 500.000 – Rp 1.000.000+',
+              'Rp 0 (Bebas berhenti kapan saja tanpa penalti)',
+            ],
+            [
+              'Estimasi Total Biaya Riil 6 Bulan',
+              '± Rp 2.745.000 – Rp 3.710.000',
+              'Rp 1.782.000 (lebih hemat hingga Rp 1,9 jutaan)',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'cara-kerja-internet-apartemen-prabayar',
+        heading: 'Cara Kerja Sistem Prabayar: Bayar Saat Dipakai, Berhenti Tanpa Drama Tagihan Berjalan',
+        paragraphs: [
+          'Prinsip internet apartemen prabayar mirip dengan mengisi token listrik atau paket data, tetapi berjalan di atas kabel 100% fiber optik (FTTH) berkecepatan tinggi dan tanpa batasan kuota FUP. Anda memilih kecepatan yang dibutuhkan—mulai dari 75 Mbps, 100 Mbps, hingga 200 Mbps—lalu membayar di muka untuk masa aktif 30 hari (atau opsi tahunan jika ternyata sewa diperpanjang).',
+          'Begitu masa sewa apartemen selesai atau Anda harus dinas keluar kota selama dua bulan penuh, Anda tidak perlu khawatir tagihan bulanan terus menumpuk dan berujung tunggakan. Cukup hentikan perpanjangan pembayaran tanpa denda administrasi, lalu koordinasikan pengembalian perangkat ONT secara rapi sesuai prosedur pada [[panduan syarat pemasangan dan ketentuan perangkat ONT|/faq-pemasangan]].',
+          'Menariknya lagi, jika suatu saat Anda berpindah dari apartemen ke rumah tapak bersama keluarga, Anda tetap bisa membandingkan opsi langganan perumahan reguler maupun promo jangka panjang melalui [[daftar paket internet rumah Oxygen WiFi|/paket]] yang juga menawarkan kecepatan tinggi bebas FUP.',
+        ],
+        bulletPoints: [
+          'Tanpa ikatan kontrak 12 bulan: aman untuk penyewa bulanan, semesteran, maupun ekspatriat.',
+          'Transparan sejak hari pertama: nominal sudah termasuk PPN 11% dan gratis instalasi standar.',
+          'True Unlimited tanpa FUP: aman untuk WFH, video conference harian, hingga streaming Smart TV 4K.',
+          'Tidak meninggalkan tagihan menunggak: layanan otomatis berhenti ketika masa aktif tidak diperpanjang.',
+        ],
+      },
+      {
+        id: 'checklist-praktis-pasang-wifi-apartemen',
+        heading: '3 Langkah Praktis Sebelum Memesan Pemasangan WiFi di Unit Apartemen',
+        paragraphs: [
+          'Berbeda dengan rumah tapak, pemasangan internet di gedung bertingkat melibatkan aturan pengelola gedung (Building Management / BM). Supaya instalasi selesai tepat waktu tanpa bolak-balik mengurus izin, lakukan tiga persiapan singkat ini sebelum menentukan tanggal pasang:',
+        ],
+        subsections: [
+          {
+            heading: '1. Verifikasi Ketersediaan Jalur Gedung Secara Real-Time',
+            paragraphs: [
+              'Satu kawasan apartemen bisa memiliki beberapa tower dengan status infrastruktur jaringan yang berbeda. Sebelum membandingkan kecepatan, kirim nama apartemen dan nomor tower Anda lewat Live Chat agar tim sales memastikan jalur fiber sudah aktif di lantai unit Anda. Untuk memahami kenapa kebijakan kabel tiap gedung bisa berbeda, Anda juga dapat membaca [[panduan izin pasang WiFi di apartemen dan aturan jalur kabel gedung|/hot-news/panduan-izin-pasang-wifi-apartemen-jakarta]].',
+            ],
+          },
+          {
+            heading: '2. Sesuaikan Kecepatan Paket dengan Penghuni Unit',
+            paragraphs: [
+              'Untuk hunian studio berisi 1–2 orang yang rutin WFH dan streaming, paket 75–100 Mbps prabayar umumnya sudah sangat lega. Namun jika unit 2–3 bedroom dipakai berbagi bersama teman sekamar dengan beberapa konsol game dan Smart TV, ukur dulu beban nyatanya lewat [[Kalkulator Kecepatan WiFi interaktif|/kalkulator-wifi]] agar tidak salah pilih sejak bulan pertama.',
+            ],
+          },
+          {
+            heading: '3. Konfirmasi Jadwal Izin Kerja Teknisi (IKT) ke Pihak BM',
+            paragraphs: [
+              'Sebagian besar gedung apartemen hanya mengizinkan penarikan kabel oleh teknisi pada hari kerja (Senin–Jumat pukul 09.00–17.00) dengan surat izin kerja yang ditandatangani penghuni atau pemilik unit. Menyiapkan izin ini satu hari sebelumnya membuat teknisi bisa langsung masuk dan mengaktifkan koneksi dalam sekali kunjungan. Cek detail dokumen yang biasa diminta pada [[halaman FAQ pemasangan resmi|/faq-pemasangan]].',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah benar WiFi apartemen prabayar tidak kena denda jika pindah unit sebelum 12 bulan?',
+        answer:
+          'Benar. Paket Apartemen & Close Area Prabayar Oxygen.id dirancang tanpa ikatan kontrak minimum 12 bulan. Anda membayar untuk masa aktif bulanan yang diinginkan dan bebas tidak memperpanjang layanan saat pindah apartemen atau kost tanpa dikenai denda pemutusan dini.',
+      },
+      {
+        question: 'Berapa total biaya awal pemasangan WiFi apartemen prabayar dan apakah ada biaya sewa ONT?',
+        answer:
+          'Untuk paket Apartemen Prabayar, biaya instalasi standar (normal Rp 400.000) GRATIS dan perangkat modem ONT dipinjamkan tanpa biaya sewa tambahan selama berlangganan. Tarif bulanan mulai Rp 297.000 sudah termasuk PPN 11%, kecuali jika pengelola gedung tertentu memberlakukan kebijakan deposit atau akses internal khusus yang akan diinformasikan secara transparan sejak awal.',
+      },
+      {
+        question: 'Bagaimana cara mengecek apakah apartemen atau kost saya sudah ter-cover jaringan Oxygen.id?',
+        answer:
+          'Cukup klik tombol Live Chat di halaman ini lalu sebutkan nama apartemen, tower, dan kota Anda. Tim sales akan memeriksa status jaringan dan ketersediaan port fiber gedung Anda secara real-time dalam beberapa menit.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/apartemen-prabayar',
+        label: 'Paket WiFi Apartemen Prabayar Tanpa Kontrak',
+        description: 'Lihat pilihan kecepatan 75–200 Mbps all-in PPN 11% mulai Rp 297rb/bln tanpa penalti.',
+      },
+      {
+        href: '/faq-pemasangan',
+        label: 'Syarat Pemasangan, Izin BM & Ketentuan ONT',
+        description: 'Pelajari prosedur instalasi, jaminan dana kembali 100%, dan aturan perangkat.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Lengkap Tarif & Paket Oxygen WiFi',
+        description: 'Bandingkan paket rumah tapak Stream hingga 400 Mbps dengan paket apartemen.',
+      },
+    ],
+  },
+  {
+    id: 'hn-015',
+    slug: 'penyebab-wifi-lantai-2-lemot-padahal-100-mbps',
+    title: 'WiFi 100 Mbps Lemot di Lantai 2? Cek 3 Penyebab Utama Ini Sebelum Buru-Buru Upgrade',
+    category: 'Panduan WiFi',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    readTime: '6 menit baca',
+    excerpt:
+      'Kecepatan di ruang tamu lantai 1 tembus 95 Mbps, tetapi begitu naik ke kamar lantai 2 video call langsung tersendat dan sinyal tersisa satu bar? Sebelum menaikkan tagihan bulanan, periksa 3 biang kerok teknis ini terlebih dahulu.',
+    targetKeyword: 'penyebab wifi lantai 2 lemot',
+    secondaryKeywords: [
+      'wifi 100 mbps lemot di lantai 2',
+      'perbedaan sinyal 5ghz dan 2.4ghz rumah bertingkat',
+      'solusi sinyal wifi tembus dak beton',
+    ],
+    metaTitle: 'WiFi 100 Mbps Lemot di Lantai 2? Cek 3 Hal Sebelum Upgrade',
+    metaDescription:
+      'Sinyal WiFi kamar lantai 2 sering putus padahal paket cepat? Pahami batas frekuensi 5GHz vs 2.4GHz dan cara menghitung kebutuhan bandwidth rumah.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/promo-1212/why-fiber-ecosystem.webp',
+    coverWidth: 1024,
+    coverHeight: 576,
+    coverAlt: 'Ilustrasi sebaran sinyal WiFi fiber optik pada rumah modern dua lantai dengan banyak perangkat aktif',
+    isFeatured: false,
+    tawkContextLabel: 'Konsultasi Paket & Topologi WiFi Rumah 2 Lantai',
+    midCtaHeading: 'Bingung Apakah Harus Tambah Access Point atau Naik Paket Mbps?',
+    midCtaDescription:
+      'Hitung dulu kebutuhan bandwidth seluruh penghuni rumah bertingkat Anda di Kalkulator WiFi, atau konsultasikan rekomendasi paket fiber stabil untuk rumah 2 lantai lewat Live Chat.',
+    ctaHeading: 'Ingin Koneksi Rumah 2 Lantai Stabil dari Ruang Tamu sampai Kamar Atas?',
+    ctaDescription:
+      'Uji kebutuhan kecepatan berdasarkan jumlah perangkat di rumah lewat Kalkulator WiFi, lalu tanyakan ketersediaan jaringan fiber unlimited di alamat Anda via Live Chat.',
+    ctaPrimaryLabel: 'Konsultasi & Cek Area via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'mengapa-upgrade-paket-tidak-selalu-menyelesaikan-masalah',
+        heading: 'Mengapa Upgrade Paket Belum Tentu Membuat WiFi di Lantai 2 Langsung Kencang?',
+        paragraphs: [
+          'Salah satu skenario paling sering ditemui di rumah bertingkat adalah pemilik rumah sudah berlangganan paket 100 Mbps, tetapi anak yang belajar daring atau pasangan yang bekerja di kamar lantai 2 terus mengeluh koneksi putus-nyambung. Reaksi spontan yang paling sering diambil adalah langsung menaikkan paket ke 200 atau 300 Mbps—padahal setelah di-upgrade, keluhan di kamar atas nyaris tidak berubah.',
+          'Alasannya sederhana: menaikkan kecepatan paket internet memperlebar pipa air yang masuk ke rumah, sedangkan sinyal WiFi yang lemah di lantai 2 ibarat selang dari ruang tamu ke kamar atas yang terjepit pintu. Selama pancaran nirkabel dari modem ONT di lantai 1 teredam habis oleh dak beton bertulang, kecepatan berapapun yang masuk ke modem tetap tidak akan sampai utuh ke laptop Anda di lantai atas.',
+          'Sebelum menambah biaya bulanan, lakukan uji singkat selama satu menit: berdiri dua meter dari modem di lantai 1 lalu jalankan speedtest. Jika di bawah hasilnya tembus 90–100 Mbps tetapi di kamar atas anjlok di bawah 15 Mbps, masalah utamanya ada pada sebaran sinyal atau distribusi perangkat—bukan pada jalur fiber optiknya.',
+        ],
+      },
+      {
+        id: 'tiga-penyebab-utama-wifi-lantai-2-lemot',
+        heading: '3 Hal Wajib Dicek Ketika WiFi 100 Mbps Terasa Lemot di Lantai 2',
+        paragraphs: [
+          'Berdasarkan temuan umum pada hunian dua lantai di Indonesia yang mayoritas memakai dinding bata dan dak cor beton bertulang, tiga faktor berikut adalah biang kerok paling sering muncul:',
+        ],
+        subsections: [
+          {
+            heading: '1. Batas Fisika Frekuensi 5 GHz vs 2,4 GHz Saat Menembus Dak Beton',
+            paragraphs: [
+              'Modem dual-band modern memancarkan dua pita sekaligus: 5 GHz yang sangat kencang namun berjarak pendek, serta 2,4 GHz yang jangkauannya lebih jauh tetapi sempit dan mudah terganggu sinyal WiFi tetangga. Dak cor lantai 2 yang berisi rangka besi baja dapat memangkas kekuatan sinyal 5 GHz hingga 15–25 dB dalam sekali tembus. Akibatnya, ponsel atau laptop yang memaksa bertahan di pita 5 GHz dari lantai 1 hanya menerima sinyal sangat lemah (di bawah -78 dBm), memicu packet loss dan buffering parah.',
+              'Solusi cepatnya: pisahkan nama SSID 5 GHz dan 2,4 GHz agar Anda tahu persis pita mana yang tersambung, atau gunakan panduan teknis pada [[cara mengoptimalkan sinyal WiFi rumah 2 lantai|/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai]] untuk menata ulang posisi perangkat pemancar.',
+            ],
+          },
+          {
+            heading: '2. Posisi Router Terjepit di Pojok Lantai 1 & Kesalahan Pakai Repeater Murah',
+            paragraphs: [
+              'Demi estetika interior, modem ONT sering disembunyikan di dalam laci credenza TV, di balik televisi layar besar, atau tepat di pojok dekat pintu depan tempat kabel fiber masuk. Padahal antena router memancarkan sinyal menyebar layaknya bentuk donat horizontal—bukan menembak tegak lurus ke atas. Jika diletakkan di sudut tertutup, sinyal ke kamar belakang lantai 2 harus menembus dak sekaligus dua lapis tembok.',
+              'Kesalahan lanjutannya adalah memasang WiFi repeater colok dinding di dalam kamar lantai 2 yang sinyalnya sudah 1 bar. Repeater hanya mengulang sinyal yang sudah lemah sambil memotong throughput hingga setengahnya. Cara paling efektif dan tahan lama adalah menarik satu kabel LAN Cat5e/Cat6 dari ONT lantai 1 ke lantai 2, lalu memasang Access Point atau sistem Mesh berkabel (wired backhaul) di lorong atas.',
+            ],
+          },
+          {
+            heading: '3. Kapasitas 100 Mbps Tersedot Beban Serentak Banyak Perangkat',
+            paragraphs: [
+              'Jika setelah diuji dengan sinyal penuh (atau via kabel LAN) kecepatan memang terbagi habis saat malam hari, barulah Anda perlu mengecek total beban perangkat di rumah. Di rumah keluarga modern dengan 2 Smart TV 4K, 3 CCTV cloud, 2 laptop WFH/kuliah, konsol game, dan 6–8 smartphone aktif bersamaan, kebutuhan puncak dapat dengan mudah melewati 100 Mbps—apalagi jika beberapa anggota keluarga mengunduh file besar atau patch game serentak.',
+              'Jangan menebak kebutuhan kecepatan hanya dari perkiraan kasar. Masukkan jumlah perangkat, jenis aktivitas, dan jumlah lantai rumah Anda ke [[Kalkulator Kecepatan WiFi OxygenWiFi.id|/kalkulator-wifi]] untuk melihat apakah 100 Mbps cukup atau sudah waktunya naik ke 200–300 Mbps.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'tabel-diagnosis-cepat-wifi-lantai-2',
+        heading: 'Tabel Diagnosis Cepat 1 Menit: Kapan Perlu Perbaiki Sinyal vs Kapan Harus Upgrade Paket',
+        paragraphs: [
+          'Gunakan panduan ringkas ini untuk menentukan langkah yang paling hemat dan tepat sasaran di rumah Anda:',
+        ],
+        table: {
+          caption: 'Matriks diagnosis masalah WiFi rumah 2 lantai beserta solusi praktisnya',
+          headers: ['Gejala yang Dialami', 'Hasil Uji Dekat Modem (Lt. 1)', 'Akar Masalah Utama', 'Tindakan Paling Efektif'],
+          rows: [
+            [
+              'Lantai 2 cuma 1 bar, video call sering putus',
+              'Lancar 90–100 Mbps',
+              'Redaman dak beton & posisi router di sudut bawah',
+              'Tarik kabel LAN ke Access Point / Mesh di lorong lantai 2',
+            ],
+            [
+              'Sinyal penuh 4 bar lewat repeater, tapi tetap lemot',
+              'Lancar 90–100 Mbps',
+              'Repeater ditempatkan di area sinyal sudah lemah',
+              'Pindah repeater ke tengah tangga atau ganti AP kabel LAN',
+            ],
+            [
+              'Lantai 1 & 2 sama-sama berat saat malam ramai',
+              'Turun saat 10+ perangkat aktif bersamaan',
+              'Kapasitas bandwidth paket sudah penuh terpakai',
+              'Hitung ulang di Kalkulator WiFi & pertimbangkan 200–300 Mbps',
+            ],
+            [
+              'Kencang awal bulan, melambat drastis akhir bulan',
+              'Via kabel LAN pun ikut turun jauh',
+              'Paket ISP lama terkena pembatasan kuota FUP',
+              'Pindah ke paket fiber true unlimited tanpa FUP',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Tips Hemat Sebelum Belanja Perangkat',
+          text: 'Satu Access Point dual-band gigabit (Rp 250rb–Rp 400rb) yang dihubungkan dengan kabel LAN 15 meter dari lantai 1 ke lantai 2 hampir selalu jauh lebih stabil daripada membeli repeater mahal tanpa kabel, karena kecepatan penuh paket fiber Anda langsung hadir utuh di lantai atas.',
+          tone: 'emerald',
+        },
+      },
+      {
+        id: 'kapan-waktu-tepat-memilih-paket-lebih-tinggi',
+        heading: 'Kapan Rumah 2 Lantai Sebaiknya Memilih Paket 200 Mbps hingga 400 Mbps?',
+        paragraphs: [
+          'Setelah jalur lantai 2 beres dengan Access Point berkabel atau Mesh, Anda bisa mengevaluasi kebutuhan bandwidth secara objektif. Apabila penghuni di lantai 1 dan lantai 2 sama-sama menjalankan aktivitas berat secara paralel—seperti streaming 4K di dua televisi, upload file kerja berukuran gigabyte, bermain game online, serta menjalankan kamera CCTV cloud 24 jam—memilih paket berkapasitas lebih lega memberi ruang napas besar tanpa rebutan jalur.',
+          'Anda bisa membandingkan spesifikasi dan [[harga paket Oxygen WiFi terbaru mulai 75 hingga 400 Mbps|/paket]] yang seluruhnya menggunakan jaringan 100% fiber optik tanpa FUP, atau membaca rincian konsumsi tiap aktivitas pada [[panduan menghitung kebutuhan kecepatan internet keluarga|/hot-news/hitung-kebutuhan-kecepatan-internet-keluarga]]. Dengan topologi lantai 2 yang rapi dan kapasitas paket yang pas, setiap ruangan di rumah akan merasakan koneksi yang sama responsifnya.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Kenapa kecepatan WiFi di lantai 1 bisa 95 Mbps, tetapi di kamar lantai 2 turun drastis di bawah 15 Mbps?',
+        answer:
+          'Penyebab utamanya adalah redaman sinyal nirkabel oleh dak cor beton bertulang, tembok bata, dan jarak antar-lantai—terutama pada frekuensi 5 GHz yang daya tembusnya rendah. Jalur fiber optiknya tetap kencang, tetapi sinyal WiFi dari router lantai 1 sudah terlalu lemah saat tiba di lantai 2.',
+      },
+      {
+        question: 'Lebih efektif memakai WiFi repeater biasa atau menarik kabel LAN ke Access Point di lantai 2?',
+        answer:
+          'Menarik kabel LAN (Cat5e/Cat6) dari modem ONT lantai 1 ke sebuah Access Point atau node Mesh di lantai 2 jauh lebih efektif dan stabil. Repeater nirkabel memotong bandwidth dan rentan ping tinggi jika diletakkan di ruangan yang sinyalnya sudah lemah, sedangkan Access Point berkabel menyalurkan kecepatan penuh tanpa penurunan.',
+      },
+      {
+        question: 'Kapan rumah 2 lantai perlu upgrade paket dari 100 Mbps ke 200 Mbps atau 300 Mbps?',
+        answer:
+          'Upgrade disarankan apabila sinyal di kedua lantai sudah kuat namun koneksi tetap padat saat dipakai lebih dari 10–15 perangkat aktif bersamaan (misalnya beberapa Smart TV 4K, WFH meeting paralel, unduhan game besar, dan CCTV cloud). Gunakan fitur Kalkulator WiFi kami untuk simulasi akurat sebelum upgrade.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kecepatan WiFi Rumah 2 Lantai',
+        description: 'Simulasikan jumlah perangkat aktif, luas rumah, dan jumlah lantai untuk rekomendasi Mbps ideal.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Paket & Tarif Oxygen WiFi 2026',
+        description: 'Lihat opsi Stream 75, 100, 200, 300, hingga 400 Mbps 100% Fiber Optic tanpa FUP.',
+      },
+      {
+        href: '/hot-news/cara-optimalkan-sinyal-wifi-rumah-2-lantai',
+        label: 'Tips Penempatan Router Dual-Band Rumah Bertingkat',
+        description: 'Panduan lanjutan mengatur channel 2.4 GHz, 5 GHz, dan jalur kabel LAN antar lantai.',
+      },
+    ],
+  },
+  {
+    id: 'hn-016',
+    slug: 'ciri-wifi-kena-limit-fup-saat-wfh-tanggal-tua',
+    title: 'Zoom Patah-Patah di Tanggal Tua? Kenali 5 Ciri WiFi Kena Limit FUP & Solusi True Unlimited',
+    category: 'Penggunaan Internet',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    readTime: '7 menit baca',
+    excerpt:
+      'Koneksi rumah lancar di minggu pertama, tetapi setiap masuk tanggal 20-an rapat Zoom mendadak macet dan unggah dokumen lamban? Kenali 5 tanda pasti WiFi terkena pembatasan Fair Usage Policy (FUP) serta cara menghindarinya.',
+    targetKeyword: 'ciri wifi kena limit fup',
+    secondaryKeywords: [
+      'zoom patah di akhir bulan',
+      'apa itu fup wifi rumah',
+      'internet fiber true unlimited tanpa fup',
+    ],
+    metaTitle: 'Zoom Patah di Tanggal Tua? Cek Tanda WiFi Kena Limit FUP',
+    metaDescription:
+      'Kecepatan internet turun drastis di akhir bulan saat WFH? Kenali cara kerja Fair Usage Policy (FUP) dan keuntungan memilih paket fiber true unlimited.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/promo-1212/card-3get1-wfh.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt: 'Ilustrasi pekerja remote WFH melakukan rapat video online dengan koneksi fiber optik true unlimited',
+    isFeatured: false,
+    tawkContextLabel: 'Konsultasi Pindah ke Paket Fiber True Unlimited Tanpa FUP',
+    midCtaHeading: 'Curiga WiFi Rumah Anda Sering Kena Limit FUP Setiap Akhir Bulan?',
+    midCtaDescription:
+      'Ukur dulu kebutuhan bandwidth WFH dan keluarga lewat Kalkulator WiFi, atau cek ketersediaan jaringan 100% Fiber True Unlimited tanpa FUP di alamat Anda melalui Live Chat.',
+    ctaHeading: 'Bebaskan Jadwal WFH Anda dari Drama Penurunan Kecepatan Akhir Bulan',
+    ctaDescription:
+      'Tanyakan ketersediaan jalur Oxygen WiFi true unlimited tanpa FUP di lokasi Anda via Live Chat, atau hitung estimasi paket yang pas lewat Kalkulator WiFi gratis.',
+    ctaPrimaryLabel: 'Cek Area Fiber Tanpa FUP via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'fenomena-wifi-melambat-setiap-tanggal-tua',
+        heading: 'Mengapa Rapat Zoom Sering Tiba-Tiba Patah Memasuki Minggu Ketiga?',
+        paragraphs: [
+          'Bagi pekerja remote dan hybrid yang mengandalkan video meeting seharian, ada satu pola gangguan yang sangat menyebalkan sekaligus membingungkan: dari tanggal 1 sampai tanggal 17 koneksi terasa sangat gesit, share screen jernih, dan kirim file desain ukuran besar selesai dalam hitungan detik. Namun begitu kalender menyentuh tanggal 20 ke atas, suara rekan rapat mulai terdengar seperti robot, kamera otomatis mati, dan halaman cloud terasa berat meski cuaca sedang cerah.',
+          'Banyak pelanggan mengira router sedang bermasalah lalu berulang kali melakukan restart modem, mengganti password WiFi, bahkan membeli router baru yang lebih mahal—padahal masalahnya bukan di perangkat dalam rumah. Fenomena penurunan kecepatan yang terpola menjelang akhir bulan hampir selalu menandakan satu hal: paket internet Anda sudah menabrak batas Fair Usage Policy (FUP).',
+          'Sayangnya, kata "Unlimited" di brosur banyak penyedia internet rumah sering membuat pembaca lengah. Di sebagian besar layanan konvensional, "unlimited" berarti koneksi tidak diputus total ketika kuota habis, melainkan kecepatannya dipangkas bertahap hingga 50% bahkan 75% sampai siklus tagihan direset kembali pada tanggal 1 bulan berikutnya.',
+        ],
+      },
+      {
+        id: 'lima-ciri-pasti-wifi-kena-fup',
+        heading: '5 Ciri Khas WiFi Rumah Sedang Terkena Limit FUP',
+        paragraphs: [
+          'Agar tidak salah menyalahkan laptop atau perangkat rumah tangga lain, cocokkan kondisi koneksi Anda dengan lima indikator khas pembatasan FUP berikut:',
+        ],
+        bulletPoints: [
+          'Kecepatan mentok di angka yang sama persis meski dites pakai kabel LAN: misalnya paket 100 Mbps tiba-tiba selalu berhenti di kisaran 25–30 Mbps, dan tetap tidak naik meski seluruh ponsel lain dimatikan.',
+          'Tetap lamban walau diuji pukul 02.00–05.00 dini hari: jika penyebabnya hanya kepadatan trafik jam sibuk, koneksi akan kembali kencang saat dini hari. Pada kondisi FUP, kecepatan dikunci rendah sepanjang 24 jam penuh.',
+          'Pola melambat selalu berulang di rentang tanggal yang mirip: biasanya muncul di minggu ketiga atau keempat, tepat ketika akumulasi data bulanan rumah melewati ambang batas kuota wajar ISP.',
+          'Tiba-tiba kembali normal seketika pada tanggal 1 dini hari: tanpa teknisi datang dan tanpa mengubah setelan apa pun, speedtest kembali penuh begitu counter pemakaian bulanan di-reset sistem.',
+          'Kecepatan upload ikut tercekik parah: efek ini langsung terasa di Zoom, Microsoft Teams, dan Google Meet karena suara dan video Anda gagal dikirim mulus ke peserta rapat lain.',
+        ],
+        callout: {
+          label: 'Cara Pembuktian Tercepat',
+          text: 'Coba colokkan laptop langsung ke modem menggunakan kabel LAN pada pukul 05.00 pagi saat semua orang masih tidur. Jika hasilnya tetap terpangkas lebih dari 50% dari paket langganan Anda dan lampu optik modem normal, hampir pasti akun Anda sedang dalam status throttling FUP.',
+          tone: 'sky',
+        },
+      },
+      {
+        id: 'hitung-konsumsi-data-bulanan-keluarga-wfh',
+        heading: 'Seberapa Cepat Batas FUP Tembus di Rumah Modern yang WFH & Streaming 4K?',
+        paragraphs: [
+          'Dulu, kuota FUP 700 GB hingga 1.000 GB (1 TB) terasa mustahil dihabiskan dalam sebulan. Namun pada pola penggunaan 2026—dengan video conference Full HD, aplikasi kerja berbasis cloud, tayangan Smart TV 4K, CCTV online 24 jam, serta update game dan sistem operasi berukuran puluhan gigabyte—ambang tersebut bisa habis jauh sebelum tanggal 25:',
+        ],
+        table: {
+          caption: 'Estimasi akumulasi pemakaian data bulanan untuk rumah tangga WFH aktif (3–4 penghuni)',
+          headers: ['Aktivitas Harian di Rumah', 'Rata-Rata Konsumsi Data', 'Estimasi Total per 30 Hari'],
+          rows: [
+            [
+              'WFH Video Meeting (Zoom/Meet HD, 2 orang × 3 jam/hari)',
+              '± 1,5 – 2 GB / jam per orang',
+              '± 240 – 320 GB / bulan',
+            ],
+            [
+              'Streaming Smart TV 4K / Full HD (3 jam tiap malam)',
+              '± 7 GB / jam (4K) atau 3 GB / jam (FHD)',
+              '± 270 – 630 GB / bulan',
+            ],
+            [
+              'Media Sosial Video Pendek & YouTube (4 smartphone)',
+              '± 1,5 GB / hari per perangkat',
+              '± 180 GB / bulan',
+            ],
+            [
+              'Backup Cloud, Update OS, & Patch Game Bulanan',
+              'Insidental 30–100 GB per update',
+              '± 200 – 350 GB / bulan',
+            ],
+            [
+              'Total Akumulasi Pemakaian 1 Rumah',
+              'Gabungan aktivitas normal tanpa download ekstrem',
+              '± 890 GB – 1.480 GB / bulan',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'keuntungan-beralih-ke-fiber-true-unlimited',
+        heading: 'Keuntungan Memilih Paket Fiber True Unlimited Tanpa FUP untuk Ketenangan Kerja',
+        paragraphs: [
+          'Ketika beban pemakaian bulanan keluarga Anda memang sudah rutin menembus 1 TB lebih, mengakali pemakaian dengan menurunkan resolusi Netflix atau melarang anak mengunduh update game bukanlah solusi jangka panjang. Pilihan paling masuk akal adalah beralih ke infrastruktur 100% fiber optik yang menerapkan kebijakan true unlimited tanpa FUP—artinya tidak ada penurunan kecepatan otomatis di tanggal berapa pun Anda bekerja.',
+          'Jika Anda ingin memahami sisi teknis mengapa router kencang pun tetap tidak bisa menyelamatkan paket ber-FUP, baca ulasan lengkap kami tentang [[beda internet true unlimited dan paket ber-FUP|/hot-news/beda-internet-true-unlimited-dan-fup]] serta [[efek FUP meski sudah memakai router Wi-Fi 7|/hot-news/wifi-7-2026-vs-paket-internet-fup]].',
+          'Langkah terbaik sebelum menentukan paket pengganti adalah memetakan total perangkat aktif di rumah Anda melalui [[Kalkulator WiFi gratis OxygenWiFi.id|/kalkulator-wifi]]. Setelah mengetahui angka Mbps yang pas, Anda dapat langsung meninjau [[tarif oxygen internet dan pilihan paket true unlimited tanpa FUP|/paket]] mulai dari 75 Mbps hingga 400 Mbps untuk memastikan presentasi kerja di tanggal tua sama lancarnya dengan tanggal muda.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Bagaimana cara memastikan WiFi melambat karena limit FUP dan bukan karena gangguan router atau cuaca?',
+        answer:
+          'Uji kecepatan menggunakan kabel LAN langsung ke modem pada jam sepi (misalnya pagi hari pukul 05.00–06.00 WIB). Jika kecepatan tetap terpangkas drastis di angka konstan sepanjang hari dan baru kembali penuh setiap tanggal 1 bulan berikutnya, maka penyebabnya adalah batas FUP, bukan gangguan sinyal WiFi atau cuaca.',
+      },
+      {
+        question: 'Berapa rata-rata konsumsi data bulanan rumah yang rutin WFH dan menonton streaming 4K?',
+        answer:
+          'Rumah tangga dengan 2 pekerja WFH, 1 Smart TV 4K, 4 smartphone aktif, dan update aplikasi rutin umumnya menghabiskan sekitar 900 GB hingga 1,5 TB per bulan. Angka ini dengan mudah melampaui batas FUP banyak paket internet rumahan standar di minggu ketiga.',
+      },
+      {
+        question: 'Apakah paket fiber true unlimited tanpa FUP kecepatannya benar-benar stabil dari tanggal 1 sampai akhir bulan?',
+        answer:
+          'Ya. Pada layanan 100% fiber optik true unlimited tanpa FUP seperti paket Stream dan Apartemen Prabayar Oxygen.id, tidak ada mekanisme pemotongan kecepatan berdasarkan total akumulasi gigabyte bulanan, sehingga performa tetap konsisten hingga akhir bulan.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/paket',
+        label: 'Daftar Paket Oxygen WiFi True Unlimited Tanpa FUP',
+        description: 'Bandingkan paket Stream 75–400 Mbps 100% fiber optik bebas batas kuota bulanan.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kebutuhan Kecepatan WiFi WFH',
+        description: 'Hitung kapasitas Mbps ideal untuk meeting Zoom, upload cloud, dan streaming keluarga.',
+      },
+      {
+        href: '/hot-news/beda-internet-true-unlimited-dan-fup',
+        label: 'Beda Internet True Unlimited vs Paket Ber-FUP',
+        description: 'Pelajari rincian teknis penurunan kecepatan FUP dan dampaknya pada perangkat rumah.',
+      },
+    ],
+  },
+  {
+    id: 'hn-017',
+    slug: 'penyebab-ping-tinggi-jam-8-malam-upload-simetris',
+    title: 'Ping Naik Drastis Jam 8 Malam? Pahami Efek Prime-Time Throttling & Peran Upload Simetris 1:1',
+    category: 'Teknologi & Jaringan',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    readTime: '7 menit baca',
+    excerpt:
+      'Siang hari ping game stabil di 15 ms, tetapi tiap pukul 20.00 WIB langsung melompat ke atas 120 ms dan live streaming drop frame? Pahami kaitan kepadatan jam sibuk, throttling, serta pentingnya rasio upload-download simetris 1:1.',
+    targetKeyword: 'penyebab ping tinggi jam 8 malam',
+    secondaryKeywords: [
+      'ping naik saat jam sibuk',
+      'kecepatan upload simetris 1 banding 1',
+      'cara mengatasi lag game dan live streaming malam hari',
+    ],
+    metaTitle: 'Ping Naik Jam 8 Malam? Ini Efek Throttling & Upload 1:1',
+    metaDescription:
+      'Main game atau live streaming lag saat jam sibuk? Pelajari pentingnya rasio upload-download simetris 1:1 dan jalur fiber optik yang stabil.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen WiFi ID',
+    coverImage: '/images/promo-1212/testimonial-gamer-creator.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt: 'Ilustrasi gamer dan kreator konten menggunakan internet fiber optik upload simetris 1 banding 1 dengan ping stabil',
+    isFeatured: false,
+    tawkContextLabel: 'Konsultasi Paket Fiber Stabil & Upload Simetris untuk Gaming & Streaming',
+    midCtaHeading: 'Ingin Tahu Kebutuhan Mbps & Upload Ideal untuk Gaming, Live, dan CCTV Rumah?',
+    midCtaDescription:
+      'Simulasikan beban perangkat rumah Anda di Kalkulator WiFi dalam 30 detik, atau cek ketersediaan jalur fiber optik Oxygen.id di wilayah Anda lewat Live Chat.',
+    ctaHeading: 'Akhiri Drama Ping Loncat & Drop Frame di Jam Sibuk Malam Hari',
+    ctaDescription:
+      'Hitung dulu kebutuhan bandwidth seluruh perangkat rumah lewat Kalkulator WiFi, lalu tanyakan ketersediaan jaringan 100% fiber optik di alamat Anda langsung melalui Live Chat.',
+    ctaPrimaryLabel: 'Cek Jalur Fiber di Area Anda via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'mengapa-jam-8-malam-menjadi-ujian-terberat-wifi',
+        heading: 'Kenapa Pukul 19.30–22.30 WIB Selalu Jadi Jam Paling Rawan Lag dan Ping Spike?',
+        paragraphs: [
+          'Banyak gamer kompetitif, host live selling, maupun pekerja kreatif merasakan kontras yang tajam antara pagi dan malam hari. Saat diuji siang hari, ping ke server game Singapura tenang di 15–22 ms dan siaran langsung berjalan mulus 60 fps. Namun begitu jarum jam melewati pukul 20.00 WIB, karakter game mulai teleport (rubber-banding), ping melonjak liar ke 130 ms, dan indikator bitrate OBS atau TikTok Live berubah merah.',
+          'Rentang pukul 19.30 hingga 22.30 WIB adalah puncak trafik internet residensial (prime time). Hampir seluruh penghuni satu kompleks perumahan berada di rumah secara serentak: Smart TV menyala memutar film, anak-anak bermain game, ponsel otomatis mencadangkan foto ke Google Photos atau iCloud, dan kamera CCTV terus mengunggah rekaman ke cloud.',
+          'Di jam inilah kualitas sejati sebuah jaringan internet diuji. Koneksi yang rapuh biasanya runtuh oleh dua hal yang bekerja bersamaan: kepadatan jalur luar (oversubscription atau prime-time throttling) serta jalur upload asimetris yang terlalu sempit di dalam rumah sendiri.',
+        ],
+      },
+      {
+        id: 'efek-throttling-dan-upload-asimetris-terhadap-ping',
+        heading: 'Hubungan Tersembunyi Antara Jalur Upload Sempit, Bufferbloat, dan Ping Tinggi',
+        paragraphs: [
+          'Sebagian besar orang mengira bermain game online hanya butuh kecepatan download besar. Faktanya, ukuran data game sangat kecil, tetapi game menuntut pengiriman paket perintah (upload) dan balasan server (download) yang super tepat waktu setiap beberapa milidetik. Masalah serius muncul pada paket internet dengan rasio asimetris ekstrem—misalnya 1:5 atau 1:10—di mana paket 100 Mbps hanya diberi jalur upload 10–20 Mbps.',
+          'Bayangkan apa yang terjadi jam 8 malam pada jalur upload 15 Mbps: satu anggota keluarga mulai live streaming 1080p (menyedot 6–8 Mbps), dua kamera CCTV cloud mengunggah rekaman (4–5 Mbps), lalu satu smartphone tiba-tiba mencadangkan video ke cloud. Dalam sekejap, jalur upload 100% penuh sesak. Router pun terpaksa mengantrekan seluruh paket data keluar—termasuk paket perintah game online dan paket konfirmasi (TCP ACK) untuk browsing. Fenomena antrean padat ini disebut bufferbloat, dan efek instan di layar Anda adalah lonjakan ping dari 20 ms menjadi 150–300 ms!',
+          'Sebaliknya, pada jalur 100% fiber optik dengan rasio upload-download simetris 1:1 (misalnya 100 Mbps download / 100 Mbps upload), aktivitas live streaming, CCTV cloud, dan backup ponsel hanya mengambil sebagian kecil pipa upload. Paket perintah game online langsung meluncur tanpa antre sehingga latensi tetap rendah dan stabil sepanjang malam. Pembahasan lebih rinci soal kebutuhan bitrate kamera dan siaran langsung juga dapat Anda simak pada [[pentingnya kecepatan upload simetris 1:1 untuk CCTV dan live streaming|/hot-news/pentingnya-kecepatan-upload-simetris-cctv-streaming]].',
+        ],
+        callout: {
+          label: 'Kenapa Angka Download Saja Menipu Gamer?',
+          text: 'Jalur upload yang penuh 100% bisa melumpuhkan respons game online dan video call bahkan ketika sisa kecepatan download Anda masih 80 Mbps. Itulah sebabnya rasio upload 1:1 jauh lebih krusial di jam sibuk dibanding sekadar mengejar angka brosur download.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'perbandingan-asimetris-vs-simetris-jam-sibuk',
+        heading: 'Perbandingan Performa Jam 8 Malam: Paket Asimetris vs Fiber Simetris 1:1',
+        paragraphs: [
+          'Tabel berikut menggambarkan perbedaan pengalaman nyata pada rumah dengan aktivitas serentak di jam puncak malam hari:',
+        ],
+        table: {
+          caption: 'Perbedaan stabilitas latensi dan upload pada jam sibuk (19.30–22.30 WIB)',
+          headers: ['Aktivitas di Jam 8 Malam', 'Jalur Asimetris (Rasio 1:5 / 1:10)', 'Fiber Optik Simetris 1:1 (Tanpa FUP)'],
+          rows: [
+            [
+              'Gaming Kompetitif (Valorant, MLBB, Dota 2, CS2)',
+              'Ping mudah loncat (spike) saat perangkat lain backup foto atau live',
+              'Ping stabil rendah karena jalur kirim paket perintah tetap lega',
+            ],
+            [
+              'Live Selling / Streaming 1080p60 (TikTok, Shopee, YouTube)',
+              'Bitrate naik-turun, gambar pecah, dan rawan dropped frames',
+              'Bitrate 6.000–10.000 Kbps terkunci stabil meski rumah ramai',
+            ],
+            [
+              'Pantau 2–4 CCTV Cloud Resolusi 2K/Full HD',
+              'Pemutaran ulang sering buffering & memakan porsi besar upload',
+              'Unggah rekaman 24 jam berjalan mulus tanpa ganggu perangkat lain',
+            ],
+            [
+              'Rapat Malam / Upload File Kerja & Cloud Drive',
+              'Suara terputus saat share screen sambil sinkronisasi cloud',
+              'Kirim file ratusan MB hingga gigabyte selesai jauh lebih cepat',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'langkah-cek-dan-optimasi-ping-stabil',
+        heading: '4 Langkah Praktis Memastikan Ping Tetap Anteng di Jam Sibuk',
+        paragraphs: [
+          'Sebelum mengambil keputusan mengganti layanan atau menaikkan kecepatan, terapkan empat pemeriksaan lapangan ini untuk memastikan tidak ada hambatan tambahan di sisi jaringan lokal rumah Anda:',
+        ],
+        subsections: [
+          {
+            heading: '1. Gunakan Kabel LAN untuk PC Gaming & Perangkat Live Streaming Utama',
+            paragraphs: [
+              'Sinyal WiFi—terutama pita 2,4 GHz—sangat sensitif terhadap interferensi dari belasan router tetangga yang juga aktif pukul 8 malam. Menyambungkan PC gaming, konsol, atau laptop live streaming menggunakan kabel LAN Cat6 langsung ke port gigabit router seketika memangkas jitter nirkabel.',
+            ],
+          },
+          {
+            heading: '2. Lakukan Uji Ping & Upload Tepat Pukul 20.00 WIB vs 08.00 Pagi',
+            paragraphs: [
+              'Catat angka download, upload, ping idle, dan ping saat beban (loaded latency) di kedua waktu tersebut. Jika ping malam melonjak lebih dari 3× lipat dan upload turun tajam meski hanya satu perangkat yang terhubung via kabel LAN, itu indikasi kuat adanya kepadatan jalur atau throttling dari provider lama Anda.',
+            ],
+          },
+          {
+            heading: '3. Hitung Ulang Kapasitas Gabungan Perangkat Rumah Anda',
+            paragraphs: [
+              'Sering kali kebutuhan bandwidth rumah tumbuh diam-diam dalam setahun terakhir karena tambahan Smart TV, kamera CCTV, dan gawai baru. Gunakan [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]] untuk mengetahui total kapasitas Mbps yang ideal untuk seluruh penghuni di jam puncak.',
+            ],
+          },
+          {
+            heading: '4. Pilih Jalur Full Fiber Tanpa FUP & Rencanakan Migrasi Tanpa Downtime',
+            paragraphs: [
+              'Apabila hasil pengujian membuktikan provider lama selalu melambat di jam sibuk dan memiliki rasio upload terlalu sempit, bandingkan [[pilihan paket internet rumah Oxygen WiFi 100% fiber optik|/paket]] yang bebas FUP dan dirancang stabil untuk beban padat. Agar transisi ke jaringan baru tidak mengganggu jadwal live maupun kerja harian Anda, ikuti juga langkah praktis pada [[panduan pindah provider WiFi tanpa putus koneksi|/hot-news/cara-pindah-provider-wifi-tanpa-putus-koneksi]].',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Mengapa kecepatan download besar tidak otomatis membuat ping game stabil saat jam 8 malam?',
+        answer:
+          'Game online tidak membutuhkan kapasitas download besar, melainkan kestabilan jalur kirim-terima paket (latensi rendah dan bebas packet loss). Jika jalur ISP padat di jam sibuk atau saluran upload asimetris penuh oleh perangkat lain di rumah, ping akan tetap melonjak meski paket download Anda besar.',
+      },
+      {
+        question: 'Apa hubungan kecepatan upload dengan ping tinggi (lag spike) saat bermain game online?',
+        answer:
+          'Setiap aksi di dalam game dikirim ke server melalui jalur upload. Ketika jalur upload sempit terisi penuh oleh live streaming, backup foto otomatis, atau CCTV cloud, router mengantrekan seluruh paket keluar (bufferbloat) sehingga ping game seketika melambung tinggi.',
+      },
+      {
+        question: 'Berapa kecepatan paket yang aman jika di rumah ada CCTV cloud, live streaming, dan gaming bersamaan?',
+        answer:
+          'Untuk rumah dengan kombinasi 2–3 CCTV cloud, 1 sesi live streaming 1080p, gaming kompetitif, dan aktivitas keluarga di malam hari, paket 100 Mbps hingga 200 Mbps 100% fiber optik tanpa FUP sangat direkomendasikan. Anda dapat menghitung simulasi presisinya di halaman Kalkulator WiFi.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kebutuhan WiFi Gaming & Streaming',
+        description: 'Ukur rekomendasi Mbps untuk kombinasi game online, live streaming, dan CCTV cloud.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Paket Fiber Optik Oxygen WiFi 2026',
+        description: 'Cek tarif resmi Stream 75–400 Mbps 100% fiber optik unlimited tanpa FUP.',
+      },
+      {
+        href: '/hot-news/pentingnya-kecepatan-upload-simetris-cctv-streaming',
+        label: 'Panduan Lengkap Upload Simetris 1:1 untuk CCTV & Streaming',
+        description: 'Pelajari rincian bitrate upload tiap aktivitas digital modern di rumah.',
+      },
+    ],
+  },
   {
     id: 'hn-001',
     slug: 'promo-wifi-75-mbps-185-ribu-desember-2026',
@@ -1414,7 +2055,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverWidth: 1280,
     coverHeight: 714,
     coverAlt: 'Panduan timeline 7 hari pindah provider WiFi fiber optik rumah tanpa putus koneksi',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Konsultasi Pindah Provider WiFi & Cek Slot ODP Alamat',
     ctaHeading: 'Siap Pindah ke Fiber Optik Unlimited Tanpa Drama Downtime?',
     ctaDescription:
