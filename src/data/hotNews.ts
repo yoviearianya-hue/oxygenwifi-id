@@ -10,10 +10,12 @@
  */
 
 export const HOT_NEWS_CATEGORIES = [
+  'Promo & Penawaran',
+  'Panduan Pemasangan',
+  'Edukasi Internet',
   'Panduan & Tips',
   'Teknologi & Jaringan',
   'Gaya Hidup Digital',
-  'Promo & Penawaran',
   'Panduan WiFi',
   'Info Layanan',
   'Penggunaan Internet',
@@ -96,6 +98,497 @@ export interface HotNewsArticle {
 
 export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
   {
+    id: 'hn-018',
+    slug: 'hitung-untung-promo-wifi-12-12-advance-payment',
+    title: 'Simulasi Promo WiFi 12.12 Oxygen.id: Hitung Untung Bayar 1 Tahun Gratis 1 Tahun Penuh',
+    category: 'Promo & Penawaran',
+    publishedDate: '2026-12-12',
+    updatedDate: '2026-12-12',
+    readTime: '7 menit baca',
+    excerpt:
+      'Bedah tuntas hitung-hitungan Promo 12.12 Oxygen.id lewat skema Advance Payment: Bayar 3 Gratis 1 (hemat 25%) vs Bayar 12 Gratis 12 (hemat 50%, setara Rp 137 ribuan/bln untuk 300 Mbps tanpa FUP), lengkap dengan bonus Add-On Vidio Platinum.',
+    targetKeyword: 'simulasi promo wifi 12.12 advance payment',
+    secondaryKeywords: [
+      'promo wifi 12.12 oxygen.id',
+      'bayar 12 gratis 12 oxygen wifi',
+      'wifi 300 mbps murah tanpa fup',
+      'add-on vidio platinum oxygen',
+    ],
+    metaTitle: 'Simulasi Promo WiFi 12.12: Bayar 1 Tahun Gratis 1 Tahun',
+    metaDescription:
+      'Cek hitungan hemat Promo 12.12 Oxygen.id: WiFi 300 Mbps setara Rp 137 ribuan/bln tanpa FUP lewat skema 12 Get 12 & 3 Get 1 plus Vidio Platinum.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen.id - PT Ekamas Mora Republik Tbk',
+    coverImage: '/images/promo-1212/hero-promo-1212.webp',
+    coverWidth: 1280,
+    coverHeight: 720,
+    coverAlt: 'Ilustrasi Promo 12.12 Oxygen.id skema Advance Payment 3 Get 1 dan 12 Get 12 WiFi 300 hingga 400 Mbps',
+    isFeatured: true,
+    tawkContextLabel: 'Klaim Promo 12.12 Advance Payment (3 Get 1 / 12 Get 12) & Cek Area',
+    midCtaHeading: 'Tertarik Mengunci Tarif 300 Mbps Rp 137 Ribuan/Bulan di Promo 12.12?',
+    midCtaDescription:
+      'Ukur dulu kecocokan paket 300 Mbps atau 400 Mbps untuk perangkat keluarga Anda di Kalkulator WiFi, atau langsung tanyakan ketersediaan jaringan 12.12 di alamat Anda lewat Live Chat.',
+    ctaHeading: 'Kunci Harga Promo 12.12 Sebelum Kuota Desember Berakhir',
+    ctaDescription:
+      'Pastikan jalur fiber optik Oxygen.id tersedia di alamat rumah Anda hari ini, lalu pilih fleksibilitas 3 Get 1 atau hemat maksimal 12 Get 12 bersama tim sales resmi kami.',
+    ctaPrimaryLabel: 'Cek Area & Klaim Promo 12.12 via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'mengapa-tagihan-bulanan-normal-sering-lebih-boros',
+        heading: 'Mengapa Banyak Keluarga Terkecoh Tagihan Bulanan Normal Dibanding Skema Advance Payment?',
+        paragraphs: [
+          'Ketika memilih layanan internet rumah, sebagian besar calon pelanggan hampir selalu menatap satu angka paling besar di brosur: biaya langganan per bulan. Pola pikirnya tampak masuk akal—bayar bulanan terasa lebih ringan di arus kas awal dibandingkan membayar beberapa bulan sekaligus di muka. Namun ketika dihitung secara dingin sepanjang satu hingga dua tahun pemakaian, keputusan membayar tarif reguler bulanan justru sering menjadi pilihan paling mahal.',
+          'Ada dua jebakan klasik yang jarang disadari saat mengambil skema bayar bulanan biasa. Pertama, potongan harga brosur umumnya hanya berlangsung 3 hingga 6 bulan pertama, lalu tagihan melonjak ke tarif normal tanpa pemberitahuan mencolok. Kedua, pelanggan harus terus mengeluarkan biaya administrasi transaksi bulanan, menghadapi risiko lupa bayar yang memicu isolir otomatis saat rapat kerja, serta kehilangan kesempatan mengunci tarif sebelum penyesuaian harga tahunan.',
+          'Jika Anda memang menempati rumah sendiri atau berencana tinggal menetap di alamat sekarang minimal satu hingga dua tahun ke depan, skema pembayaran di muka atau Advance Payment pada edisi spesial Promo 12.12 Oxygen.id membalik hitungan tersebut secara drastis. Alih-alih membayar penuh 24 bulan dengan tarif reguler 300–400 Mbps, Anda bisa memotong biaya efektif bulanan hingga separuhnya sekaligus mendapatkan koneksi 100% fiber optik tanpa FUP. Untuk melihat gambaran luas cara menghitung pengeluaran internet setahun penuh, Anda juga dapat membaca [[simulasi biaya internet rumah setahun penuh|/hot-news/simulasi-biaya-internet-rumah-setahun-penuh]].',
+        ],
+        callout: {
+          label: 'Sudut Pandang Penghematan Nyata',
+          text: 'Dengan tarif reguler bulanan 300 Mbps di kisaran Rp 306.000/bulan (belum PPN), pengeluaran 24 bulan bisa menembus Rp 7,3 jutaan sebelum pajak. Lewat skema 12 Get 12 Promo 12.12, total biaya 24 bulan untuk kecepatan yang sama dipangkas menjadi Rp 3.308.108 sebelum PPN—selisih penghematannya setara satu unit smartphone baru atau laptop kerja!',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'perbandingan-skema-3-get-1-vs-12-get-12',
+        heading: 'Perbandingan Skema Promo 12.12: Bayar 3 Gratis 1 (Hemat 25%) vs Bayar 12 Gratis 12 (Hemat 50%)',
+        paragraphs: [
+          'Pada periode spesial 12.12 Desember 2026 ini, Oxygen.id menghadirkan dua jalur Advance Payment khusus kecepatan kelas atas—Stream 300 Mbps dan Stream 400 Mbps—yang keduanya murni internet fiber tanpa batasan kuota FUP. Masing-masing skema menyasar profil kebutuhan rumah tangga yang berbeda:',
+        ],
+        subsections: [
+          {
+            heading: 'Opsi 1: Advance Payment 3 Get 1 (Bayar 3 Bulan, Aktif 4 Bulan — Hemat 25%)',
+            paragraphs: [
+              'Skema ini adalah titik masuk paling fleksibel bagi pelanggan baru yang ingin menguji langsung kualitas jalur fiber 300–400 Mbps di rumahnya tanpa harus menyiapkan dana setahun di awal. Anda cukup membayar biaya setara 3 bulan dan langsung menikmati 1 bulan tambahan gratis sehingga masa aktif penuh menjadi 4 bulan berturut-turut.',
+              'Secara nominal, pengeluaran awal berada di bawah Rp 1 juta untuk 300 Mbps (Rp 827.027 sebelum PPN, atau estimasi Rp 918.000 sesudah PPN 11%). Opsi ini sangat pas untuk keluarga muda yang baru pindah rumah, pekerja remote yang ingin menjajal stabilitas upload di jam sibuk, atau penghuni yang masih menjaga likuiditas kas akhir tahun.',
+            ],
+          },
+          {
+            heading: 'Opsi 2: Advance Payment 12 Get 12 (Bayar 12 Bulan, Aktif 24 Bulan — Hemat 50%)',
+            paragraphs: [
+              'Inilah primadona utama Promo 12.12 dengan potongan paling agresif: Anda membayar biaya 1 tahun di muka, lalu langsung mendapatkan gratis 1 tahun penuh (total aktif 24 bulan tanpa tagihan bulanan lagi selama dua tahun). Potongan 50% ini membuat biaya efektif paket Stream 300 Mbps turun tajam hingga setara Rp 137.838 per bulan sebelum PPN (atau Rp 153.000 per bulan sudah termasuk PPN 11%).',
+              'Bayangkan: dengan biaya setara harga paket 30–50 Mbps di provider lain yang masih dibatasi FUP, rumah Anda justru mendapatkan pipa fiber 300 Mbps hingga 400 Mbps true unlimited selama dua tahun penuh. Selain hemat besar, Anda juga terbebas dari rutinitas mengecek tagihan WiFi tiap bulan hingga akhir 2028.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'tabel-simulasi-harga-transparan-promo-12-12',
+        heading: 'Tabel Simulasi Harga Transparan Promo 12.12 (Pre-PPN & Estimasi After PPN 11%)',
+        paragraphs: [
+          'Agar Anda bisa membandingkan secara jujur tanpa ada komponen pajak yang tersembunyi di belakang, berikut tabel simulasi lengkap keempat kombinasi paket Promo 12.12 beserta harga efektif bulanan dan estimasi total sesudah PPN 11%. Anda juga dapat meninjau halaman detail penawaran maupun seluruh [[daftar tarif paket Oxygen WiFi terbaru|/paket]] atau langsung melihat ringkasan katalog pada [[halaman khusus Promo 12.12|/promo-1212]]:',
+        ],
+        table: {
+          caption: 'Simulasi rincian biaya Advance Payment Promo 12.12 Oxygen.id (Internet Only, Tanpa FUP)',
+          headers: ['Paket & Skema Promo', 'Masa Aktif', 'Total Bayar (Pre-PPN)', 'Setara / Bln (Pre-PPN)', 'Estimasi After PPN 11%'],
+          rows: [
+            [
+              'Stream 300 Mbps — 3 Get 1 (Hemat 25%)',
+              '4 Bulan',
+              'Rp 827.027',
+              'Rp 206.757 / bln',
+              'Rp 918.000 (Rp 229.500/bln)',
+            ],
+            [
+              'Stream 400 Mbps — 3 Get 1 (Hemat 25%)',
+              '4 Bulan',
+              'Rp 962.162',
+              'Rp 240.541 / bln',
+              'Rp 1.068.000 (Rp 267.000/bln)',
+            ],
+            [
+              'Stream 300 Mbps — 12 Get 12 (Hemat 50% • Best Seller)',
+              '24 Bulan',
+              'Rp 3.308.108',
+              'Rp 137.838 / bln',
+              'Rp 3.672.000 (Rp 153.000/bln)',
+            ],
+            [
+              'Stream 400 Mbps — 12 Get 12 (Hemat 50% • Best Value)',
+              '24 Bulan',
+              'Rp 3.848.649',
+              'Rp 160.360 / bln',
+              'Rp 4.272.000 (Rp 178.000/bln)',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Perlu Memilih 300 Mbps atau 400 Mbps?',
+          text: 'Bila rumah Anda berisi 8–12 perangkat aktif (WFH, Smart TV 4K, CCTV cloud, dan smartphone keluarga), Stream 300 Mbps 12 Get 12 sudah sangat lega. Jika perangkat di rumah mencapai 12–18+ unit dengan aktivitas gaming kompetitif, download file kerja jumbo, atau dua layar 4K serentak, selisih Rp 25 ribuan per bulan menuju 400 Mbps adalah peningkatan yang sangat layak. Pastikan kebutuhannya melalui [[Kalkulator Kecepatan WiFi interaktif|/kalkulator-wifi]].',
+          tone: 'sky',
+        },
+      },
+      {
+        id: 'bonus-addon-vidio-platinum-dan-tanpa-fup',
+        heading: 'Bonus Add-On Hiburan Vidio Platinum Rp 13.000/Bulan & Jaminan Bebas FUP',
+        paragraphs: [
+          'Selain penghematan besar di sisi koneksi internet, peserta Promo 12.12 juga berkesempatan menambahkan paket hiburan Add-On Vidio Platinum dengan tarif spesial hanya Rp 39.000 untuk masa aktif 3 bulan (setara Rp 13.000 per bulan sebelum PPN, atau sekitar Rp 43.290 sesudah PPN 11%). Tambahan ini langsung melengkapi Smart TV di ruang keluarga untuk menyaksikan tayangan olahraga live favorit, Vidio Original Series, hingga katalog film keluarga beresolusi tinggi tanpa jeda buffering.',
+          'Hal krusial lain yang membuat angka 300 Mbps dan 400 Mbps pada Promo 12.12 benar-benar terasa manfaatnya adalah kebijakan 100% fiber optik true unlimited tanpa FUP. Percuma mendapatkan promo potongan besar apabila kecepatan internet dipotong separuh setiap memasuki minggu ketiga karena batasan pemakaian wajar. Pelajari lebih jauh dampak nyata perbedaan kebijakan kuota tersebut pada [[ulasan lengkap perbedaan WiFi true unlimited tanpa FUP vs FUP|/hot-news/perbedaan-wifi-true-unlimited-tanpa-fup-vs-fup]].',
+          'Sebelum mengunci slot pemasangan, lakukan dua langkah cepat: pertama, simulasikan total perangkat aktif di rumah lewat [[Kalkulator WiFi OxygenWiFi.id|/kalkulator-wifi]] untuk memantapkan pilihan 300 atau 400 Mbps; kedua, segera hubungi tim sales via Live Chat atau WhatsApp resmi untuk mengecek ketersediaan port fiber di alamat Anda agar kuota Promo 12.12 tidak keburu habis.',
+        ],
+        bulletPoints: [
+          'Biaya efektif mulai Rp 137.838/bln (pre-PPN) atau Rp 153.000/bln (after PPN 11%) untuk 300 Mbps selama 24 bulan.',
+          'Bebas lonjakan tagihan bulanan dan bebas risiko isolir lupa bayar selama masa aktif Advance Payment.',
+          'Bisa digabung dengan Add-On Vidio Platinum Rp 39.000 / 3 bulan (setara Rp 13.000/bulan).',
+          'Jaringan 100% Fiber Optic True Unlimited tanpa FUP dengan jaminan dana kembali 100% bila instalasi tidak dapat dilakukan.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah harga Promo 12.12 di tabel simulasi sudah termasuk PPN 11%?',
+        answer:
+          'Harga dasar promo (seperti Rp 3.308.108 untuk 300 Mbps 12 Get 12 dan Rp 827.027 untuk 300 Mbps 3 Get 1) adalah nominal sebelum PPN 11%. Kami menampilkan kedua angka—Pre-PPN maupun estimasi After PPN 11% (Rp 3.672.000 untuk 24 bulan atau Rp 153.000/bln)—secara transparan agar Anda bisa merencanakan anggaran dengan akurat.',
+      },
+      {
+        question: 'Kapan pembayaran Advance Payment Promo 12.12 dilakukan oleh pelanggan baru?',
+        answer:
+          'Pembayaran dilakukan setelah alamat rumah Anda dinyatakan ter-cover oleh tim sales dan registrasi masuk proses aktivasi sesuai instruksi pembayaran resmi Oxygen.id (Virtual Account / kanal resmi). Jika karena kendala teknis lapangan instalasi tidak dapat dilakukan, berlaku jaminan pengembalian dana 100% tanpa potongan.',
+      },
+      {
+        question: 'Apakah kecepatan Stream 300 Mbps dan 400 Mbps di Promo 12.12 tetap bebas FUP sepanjang 24 bulan?',
+        answer:
+          'Ya. Seluruh paket Stream 300 Mbps maupun 400 Mbps pada skema 3 Get 1 dan 12 Get 12 berjalan di jaringan 100% Fiber Optic True Unlimited tanpa batasan kuota FUP, sehingga kecepatan tidak diturunkan di akhir bulan maupun di tahun kedua masa aktif.',
+      },
+      {
+        question: 'Bagaimana cara mengaktifkan Add-On Vidio Platinum Rp 39.000 untuk 3 bulan?',
+        answer:
+          'Cukup sampaikan kepada tim sales melalui Live Chat atau WhatsApp saat mendaftar paket Promo 12.12 bahwa Anda ingin menyertakan Add-On Vidio Platinum 3 bulan (setara Rp 13.000/bln pre-PPN). Tim kami akan membantu mendaftarkan dan memandu aktivasi akun Vidio Anda begitu layanan aktif.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/promo-1212',
+        label: 'Halaman Resmi Promo 12.12 Oxygen.id',
+        description: 'Lihat kartu paket 3 Get 1, 12 Get 12, stepper klaim promo, dan Add-On Vidio Platinum.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Lengkap Tarif & Paket Oxygen WiFi',
+        description: 'Bandingkan paket Stream 75–400 Mbps serta paket Apartemen Prabayar tanpa FUP.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kecepatan WiFi Rumah',
+        description: 'Pastikan apakah rumah Anda lebih cocok memilih Stream 300 Mbps atau 400 Mbps.',
+      },
+    ],
+  },
+  {
+    id: 'hn-019',
+    slug: 'cara-cek-jalur-odp-fiber-optic-sebelum-pasang-wifi',
+    title: 'Cara Cek Jalur ODP Fiber Optic Sebelum Pasang WiFi Rumah agar Instalasi Tidak Dibatalkan',
+    category: 'Panduan Pemasangan',
+    publishedDate: '2026-12-12',
+    updatedDate: '2026-12-12',
+    readTime: '7 menit baca',
+    excerpt:
+      'Pernah gagal pasang WiFi padahal tetangga satu blok sudah aktif berlangganan? Pahami cara kerja kotak ODP/FAT fiber optic, pengaruh jarak kabel ke redaman dBm, 4 tanda lokasi siap pasang, dan cara cek alamat real-time dalam 5 menit.',
+    targetKeyword: 'cara cek jalur odp fiber optic',
+    secondaryKeywords: [
+      'apa itu odp fat fiber optic',
+      'cek jangkauan wifi rumah real-time',
+      'batas jarak kabel dropcore wifi fiber',
+      'penyebab batal pasang wifi rumah',
+    ],
+    metaTitle: 'Cara Cek Jalur ODP Fiber Optic Sebelum Pasang WiFi Rumah',
+    metaDescription:
+      'Hindari pembatalan instalasi WiFi! Pahami cara kerja kotak ODP/FAT fiber optic, batas jarak kabel ideal, dan cara cek jangkauan alamat dalam 5 menit.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen.id - PT Ekamas Mora Republik Tbk',
+    coverImage: '/images/hero-fiber.webp',
+    coverWidth: 1280,
+    coverHeight: 714,
+    coverAlt: 'Ilustrasi jaringan kabel dan kotak ODP fiber optic menuju rumah pelanggan WiFi modern',
+    isFeatured: false,
+    tawkContextLabel: 'Cek Ketersediaan Jalur & Slot Port ODP Alamat Rumah',
+    midCtaHeading: 'Ingin Cek Slot Port ODP di Depan Rumah Anda Sekarang Juga?',
+    midCtaDescription:
+      'Kirim sharelock atau alamat lengkap via Live Chat agar tim sales memverifikasi ketersediaan port fiber dalam 5 menit, atau hitung dulu paket Mbps ideal lewat Kalkulator WiFi.',
+    ctaHeading: 'Verifikasi Jalur ODP Alamat Anda Sebelum Menentukan Jadwal Teknisi',
+    ctaDescription:
+      'Cukup sebutkan nama jalan, nomor rumah, RT/RW, atau nama gedung apartemen Anda di Live Chat untuk pengecekan port fiber real-time beserta info Promo 12.12 terbaru.',
+    ctaPrimaryLabel: 'Cek Area & Klaim Promo 12.12 via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'kenapa-satu-kompleks-bisa-beda-status-port',
+        heading: 'Kenapa Dua Rumah dalam Satu Kompleks Bisa Memiliki Status Ketersediaan Fiber yang Berbeda?',
+        paragraphs: [
+          'Salah satu kekecewaan yang paling sering dialami calon pelanggan internet rumah adalah pembatalan instalasi di hari-H. Pihak rumah tangga sudah meluangkan waktu libur kerja untuk menunggu teknisi, merasa yakin alamatnya pasti ter-cover karena tetangga di blok sebelah sudah lama memakai layanan yang sama, tetapi teknisi di lapangan justru mengabarkan bahwa tarikan kabel tidak bisa dilanjutkan.',
+          'Situasi ini bukan karena sistem provider tidak konsisten, melainkan karena cara kerja fisik jaringan FTTH (Fiber to the Home) yang sangat bergantung pada titik distribusi terdekat bernama ODP (Optical Distribution Point) atau FAT (Fiber Access Terminal). Satu kotak distribusi umumnya hanya memiliki 8 atau 16 port optik aktif. Ketika seluruh 8 port di tiang depan gang sudah terisi penuh oleh rumah-rumah sekitar, rumah ke-9 tidak bisa langsung disambung sampai tim jaringan melakukan ekspansi port atau menemukan ODP cadangan lain dalam radius aman.',
+          'Selain faktor slot port penuh, perbedaan status dalam satu perumahan juga dipengaruhi jalur fisik kabel—misalnya rumah Anda berada di seberang jalan raya lebar tanpa izin penyeberangan kabel udara, atau jaraknya terlalu jauh melampaui batas ideal tarikan kabel dropcore. Karena status slot port berubah dinamis setiap minggu seiring pemasangan baru, pengecekan real-time sebelum transaksi menjadi kunci agar proses pasang berjalan mulus.',
+        ],
+      },
+      {
+        id: 'cara-kerja-odp-fat-dan-pengaruh-redaman-dbm',
+        heading: 'Mengenal Kotak ODP/FAT & Mengapa Jarak Kabel Menentukan Kualitas Redaman Sinyal (dBm)',
+        paragraphs: [
+          'Secara sederhana, bayangkan ODP atau FAT sebagai kotak stopkontak optik yang menempel di tiang jaringan di pinggir jalan (atau di dalam ruang shaft tiap lantai untuk gedung apartemen). Dari pusat jaringan (OLT), sinyal cahaya dikirim lewat kabel serat optik utama, dipecah melalui splitter di dalam kotak ODP, lalu ditarik menggunakan kabel tipis berwarna hitam (dropcore) langsung masuk ke modem ONT di ruang tamu Anda.',
+          'Karena data berjalan dalam bentuk pulsa cahaya, setiap meter panjang kabel, tekukan tajam di plafon rumah, dan titik sambungan konektor menghasilkan penyusutan intensitas cahaya yang diukur dalam satuan dBm (decibel-milliwatts). Pada instalasi FTTH yang sehat, kekuatan sinyal cahaya yang diterima modem ONT idealnya berada pada rentang -15 dBm hingga -24 dBm.',
+          'Semakin jauh rumah Anda dari kotak ODP—apalagi jika melebihi batas rekomendasi tarikan standar sekitar 150 hingga 250 meter dengan banyak sambungan atau belokan—nilai redaman makin jatuh mendekati -27 dBm atau lebih rendah. Di titik itulah modem mulai sering berkedip lampu merah (LOS / Loss of Signal), ping melonjak, dan koneksi mudah terputus saat kabel terkena angin atau panas terik. Itulah alasan teknisi wajib mematuhi batas jarak aman dari ODP demi menjaga kestabilan koneksi jangka panjang Anda.',
+        ],
+        callout: {
+          label: 'Patokan Teknis Lapangan',
+          text: 'Jarak ideal dari kotak ODP ke rumah umumnya di bawah 150–200 meter dengan tarikan kabel utuh tanpa sambungan tambalan. Bila Anda juga sedang merencanakan pergantian dari ISP lama, pastikan titik ODP baru terverifikasi lebih dulu mengikuti [[timeline 7 hari pindah provider WiFi tanpa putus koneksi|/hot-news/cara-pindah-provider-wifi-tanpa-putus-koneksi]].',
+          tone: 'emerald',
+        },
+      },
+      {
+        id: 'empat-tanda-area-siap-pasang-fiber-optic',
+        heading: '4 Tanda Awal Area Rumah atau Apartemen Anda Siap Dipasang Jaringan Fiber Optic',
+        paragraphs: [
+          'Sambil menunggu verifikasi koordinat resmi dari tim sales, Anda bisa melakukan pengamatan cepat di sekitar lingkungan tempat tinggal untuk melihat seberapa besar peluang instalasi bisa langsung dieksekusi:',
+        ],
+        bulletPoints: [
+          'Terlihat kotak hitam ODP/FAT berlabel di tiang jaringan dalam radius 50–150 meter dari depan pagar rumah, dengan masih adanya sisa ruang tarikan kabel rapi.',
+          'Tetangga satu deret atau satu RT/RW sudah aktif berlangganan layanan fiber optik yang sama, menandakan kabel distribusi utama sudah melewati ruas jalan Anda.',
+          'Jalur udara atau pipa tanam (underground) dari tiang menuju fasad rumah bebas hambatan ekstrem—tidak harus melintasi sungai lebar, jalan tol, atau properti pribadi orang lain yang melarang tarikan kabel.',
+          'Untuk hunian vertikal atau kost eksklusif, pengelola gedung (Building Management) telah menyediakan jalur kabel fiber di shaft lantai dan mengizinkan pemasangan layanan—pelajari rincian izin gedung pada [[panduan izin pasang WiFi di apartemen dan aturan jalur kabel|/hot-news/panduan-izin-pasang-wifi-apartemen-jakarta]] serta opsi fleksibel [[WiFi apartemen prabayar tanpa kontrak|/apartemen-prabayar]].',
+        ],
+      },
+      {
+        id: 'tabel-checklist-cek-area-5-menit',
+        heading: 'Checklist Data Cek Area & Cara Verifikasi Jaringan Real-Time dalam 5 Menit',
+        paragraphs: [
+          'Mengapa kami tidak menyarankan Anda bergantung pada daftar teks nama kecamatan statis di internet? Sebab daftar statis tidak pernah tahu apakah port ODP di gang spesifik Anda hari ini masih kosong 3 slot atau baru saja penuh kemarin sore. Cara paling akurat dan cepat adalah pengecekan langsung oleh tim sales menggunakan peta jaringan GIS internal.',
+          'Siapkan empat informasi ringkas berikut agar pengecekan via Live Chat atau WhatsApp resmi selesai kurang dari 5 menit:',
+        ],
+        table: {
+          caption: 'Checklist data yang perlu disiapkan saat mengecek ketersediaan ODP di alamat Anda',
+          headers: ['Data yang Disiapkan', 'Format Paling Akurat', 'Manfaat Saat Verifikasi ODP'],
+          rows: [
+            [
+              'Alamat Lengkap & Patokan',
+              'Nama jalan, nomor rumah/blok, RT/RW, kelurahan, kecamatan, kode pos (atau nama apartemen & tower)',
+              'Mencocokkan zona coverage dan kode FAT/ODP terdekat secara presisi',
+            ],
+            [
+              'Sharelock Titik Rumah',
+              'Pin koordinat Google Maps tepat di depan gerbang rumah atau lobby tower',
+              'Mengukur jarak aktual (meter) dari tiang ODP terdekat ke titik masuk kabel',
+            ],
+            [
+              'Kebutuhan Paket & Perangkat',
+              'Pilihan paket rumah (Stream 75–400 Mbps) atau apartemen prabayar beserta jumlah perangkat',
+              'Memastikan ketersediaan promo aktif dan perangkat ONT yang sesuai',
+            ],
+            [
+              'Estimasi Jadwal Pemasangan',
+              'Hari & rentang jam (pagi/siang) saat ada penghuni di lokasi menyambut teknisi',
+              'Langsung mengunci slot jadwal kunjungan teknisi begitu alamat terkonfirmasi siap',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'langkah-setelah-alamat-terkonfirmasi-tercover',
+        heading: 'Apa yang Dilakukan Setelah Alamat Anda Dinyatakan Ter-cover Jalur ODP?',
+        paragraphs: [
+          'Begitu tim sales mengonfirmasi bahwa port ODP di dekat rumah Anda tersedia dalam jarak aman, Anda bisa langsung meninjau [[daftar lengkap harga dan promo paket Oxygen WiFi|/paket]] untuk menentukan kecepatan yang paling pas—mulai dari paket rumah Stream 75 Mbps hingga penawaran 12.12 untuk 300–400 Mbps. Pastikan juga Anda memahami syarat instalasi standar, aturan peminjaman modem ONT, serta jaminan pengembalian dana 100% jika terjadi kendala teknis pada [[halaman FAQ pemasangan resmi OxygenWiFi.id|/faq-pemasangan]].',
+          'Dengan memverifikasi titik ODP lebih awal lewat Live Chat atau sharelock WhatsApp (0817 9088 885), Anda menghemat waktu berhari-hari, terhindar dari drama pembatalan teknisi di menit terakhir, dan memastikan kualitas redaman cahaya di modem ONT sehat sejak hari pertama menyala.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Berapa lama proses cek ketersediaan jalur ODP lewat Live Chat atau WhatsApp?',
+        answer:
+          'Umumnya hanya membutuhkan waktu sekitar 3 hingga 5 menit pada jam operasional. Cukup kirimkan alamat lengkap beserta pin sharelock Google Maps di depan rumah atau nama gedung apartemen Anda, lalu tim sales akan mengecek langsung titik ODP terdekat di sistem peta jaringan.',
+      },
+      {
+        question: 'Mengapa tetangga saya sudah pasang WiFi Oxygen.id tetapi alamat saya perlu dicek ulang?',
+        answer:
+          'Setiap kotak ODP/FAT memiliki jumlah port terbatas (biasanya 8 atau 16 slot). Meski tetangga Anda sudah aktif, pengecekan ulang memastikan masih ada slot port kosong yang siap pakai dan jarak tarikan kabel ke rumah Anda tetap dalam batas redaman dBm yang aman.',
+      },
+      {
+        question: 'Apa yang terjadi jika sudah mendaftar namun saat survei lapangan ternyata jalur kabel tidak memungkinkan dipasang?',
+        answer:
+          'OxygenWiFi.id memberikan jaminan pengembalian dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan karena kendala teknis lapangan, port penuh, atau izin jalur. Detail prosedur refund dan syarat instalasi tercantum lengkap di halaman FAQ Pemasangan.',
+      },
+      {
+        question: 'Apakah rumah di dalam gang kecil atau apartemen bertingkat juga bisa dicek jalurnya dengan cara yang sama?',
+        answer:
+          'Bisa. Untuk rumah di dalam gang, kirimkan sharelock akurat di depan pintu rumah agar jarak dari tiang utama diukur presisi. Untuk apartemen, cukup sebutkan nama apartemen, nama tower, dan nomor lantai agar tim mengecek status kemitraan jaringan gedung serta ketersediaan paket prabayar.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/faq-pemasangan',
+        label: 'Syarat Pemasangan, Biaya & Jaminan Dana Kembali',
+        description: 'Pelajari alur instalasi teknisi, ketentuan perangkat ONT, dan garansi refund 100%.',
+      },
+      {
+        href: '/apartemen-prabayar',
+        label: 'Paket WiFi Apartemen Prabayar Tanpa Kontrak',
+        description: 'Solusi internet fiber apartemen & close area mulai Rp 297rb/bln all-in PPN.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Paket WiFi Rumah Oxygen.id 2026',
+        description: 'Cek pilihan Stream 75–400 Mbps 100% fiber optic unlimited tanpa FUP.',
+      },
+    ],
+  },
+  {
+    id: 'hn-020',
+    slug: 'perbedaan-wifi-true-unlimited-tanpa-fup-vs-fup',
+    title: 'Perbedaan WiFi True Unlimited Tanpa FUP vs Paket Berbasis FUP: Mana yang Lebih Stabil?',
+    category: 'Edukasi Internet',
+    publishedDate: '2026-12-12',
+    updatedDate: '2026-12-12',
+    readTime: '7 menit baca',
+    excerpt:
+      'Koneksi rumah ngebut di awal bulan lalu mendadak tersendat setelah tanggal 20? Bedah mekanisme throttling FUP, tabel perbandingan langsung melawan True Unlimited tanpa FUP, serta hitungan riil konsumsi data keluarga modern 2026.',
+    targetKeyword: 'perbedaan wifi true unlimited tanpa fup vs fup',
+    secondaryKeywords: [
+      'apa itu fup pada wifi rumah',
+      'dampak throttling fup internet',
+      'konsumsi kuota wifi keluarga 4k',
+      'internet fiber true unlimited stabil',
+    ],
+    metaTitle: 'WiFi True Unlimited Tanpa FUP vs FUP: Mana Lebih Stabil?',
+    metaDescription:
+      'Kenapa WiFi rumah sering melambat di akhir bulan? Pahami perbedaan True Unlimited tanpa FUP dengan kuota FUP sebelum memilih paket internet.',
+    author: 'Oxygen WiFi ID',
+    publisherName: 'Oxygen.id - PT Ekamas Mora Republik Tbk',
+    coverImage: '/images/promo-1212/card-12get12-family.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt: 'Ilustrasi keluarga modern menonton streaming 4K dan bekerja online secara bersamaan dengan WiFi true unlimited tanpa FUP',
+    isFeatured: false,
+    tawkContextLabel: 'Konsultasi Paket WiFi Fiber True Unlimited Tanpa FUP & Promo 12.12',
+    midCtaHeading: 'Sering Merasa Kecepatan WiFi Rumah Menurun Setiap Akhir Bulan?',
+    midCtaDescription:
+      'Hitung dulu kebutuhan Mbps seluruh anggota keluarga di Kalkulator WiFi, atau tanyakan ketersediaan jaringan 100% Fiber True Unlimited tanpa FUP di lokasi Anda via Live Chat.',
+    ctaHeading: 'Nikmati Kecepatan Stabil dari Tanggal 1 Sampai Akhir Bulan Tanpa FUP',
+    ctaDescription:
+      'Cek ketersediaan jaringan Oxygen.id di alamat Anda dan klaim penawaran Promo 12.12 lewat Live Chat, atau ukur kebutuhan kecepatan rumah Anda terlebih dahulu di Kalkulator WiFi.',
+    ctaPrimaryLabel: 'Cek Area & Klaim Promo 12.12 via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'fenomena-sindrom-tanggal-20-pada-wifi-rumah',
+        heading: 'Mengapa Banyak Keluarga Mengalami "Sindrom Tanggal 20" di Jaringan WiFi Rumahnya?',
+        paragraphs: [
+          'Coba ingat kembali pola keluhan internet di rumah Anda selama tiga bulan terakhir. Pada pekan pertama dan kedua, semua aktivitas berjalan mulus tanpa hambatan: film 4K di ruang keluarga langsung tajam dalam hitungan detik, panggilan video kantor jernih, dan unduhan tugas sekolah anak tuntas sekejap. Namun entah mengapa, begitu kalender melewati tanggal 20, suasana rumah berubah tegang—televisi berputar-putar memuat tayangan, presentasi kerja tersendat, dan setiap anggota keluarga mulai saling bertanya siapa yang sedang mengunduh file besar.',
+          'Padahal tidak ada kabel yang putus, cuaca cerah, dan lampu modem tetap menyala hijau normal. Penyebab paling umum di balik keanehan yang berulang setiap akhir bulan tersebut adalah batas kuota pemakaian wajar atau Fair Usage Policy (FUP) yang diam-diam terpasang pada kontrak paket internet Anda.',
+          'Banyak konsumen baru menyadari keberadaan aturan FUP setelah telanjur terikat kontrak 12 bulan. Alasannya sederhana: materi promosi hampir selalu menonjolkan kata "Unlimited" dalam ukuran huruf besar, sementara ketentuan penurunan kecepatan setelah batas gigabyte tertentu ditulis sangat kecil di halaman syarat dan ketentuan.',
+        ],
+      },
+      {
+        id: 'cara-kerja-fup-dan-skema-throttling-kecepatan',
+        heading: 'Memahami Mekanisme FUP dan Skema Throttling Bertingkat pada Paket Konvensional',
+        paragraphs: [
+          'Di industri penyedia layanan internet, istilah "Unlimited dengan FUP" berarti sambungan Anda memang tidak dimatikan total ketika volume penggunaan bulanan melewati angka tertentu—berbeda dengan kuota kartu seluler yang langsung berhenti saat habis. Sebagai gantinya, server provider secara otomatis menerapkan pembatasan kecepatan (speed throttling) pada akun Anda sampai siklus penagihan kembali ke tanggal 1 bulan berikutnya.',
+          'Skema pemangkasan ini biasanya bekerja secara bertingkat (multi-tier). Sebagai contoh ilustratif pada paket 100 Mbps ber-FUP: begitu akumulasi pemakaian unduh dan unggah menyentuh ambang tahap pertama (misalnya 700 GB–1.000 GB), kecepatan langsung diturunkan 40% hingga 50% menjadi sekitar 50 Mbps. Jika rumah tangga tetap aktif menggunakan internet dan melewati ambang tahap kedua, kecepatan bisa dipangkas lagi hingga tersisa 20–25% dari paket yang Anda bayar penuh setiap bulannya.',
+          'Dampak terburuk dari throttling tidak hanya terasa pada kecepatan download, melainkan juga pada kecepatan upload yang ikut mengecil drastis. Akibatnya, aktivitas dua arah seperti rapat Zoom, live selling, serta unggahan rekaman kamera pengawas seketika terganggu—topik yang sangat erat kaitannya dengan [[pentingnya kecepatan upload simetris 1:1 untuk CCTV dan streaming|/hot-news/pentingnya-kecepatan-upload-simetris-cctv-streaming]].',
+        ],
+        callout: {
+          label: 'Bedanya dengan True Unlimited Tanpa FUP',
+          text: 'Pada paket fiber True Unlimited tanpa FUP, tidak ada meteran ambang batas gigabyte yang memicu penurunan kecepatan otomatis. Baik di pemakaian 200 GB pada minggu pertama maupun saat total trafik keluarga menembus 2.500 GB di tanggal 30, kapasitas pipa kecepatan Anda tetap utuh 100%.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'tabel-perbandingan-true-unlimited-vs-fup',
+        heading: 'Tabel Perbandingan Langsung: WiFi True Unlimited Tanpa FUP vs Paket Berbasis FUP',
+        paragraphs: [
+          'Agar perbedaannya langsung terlihat dalam skenario pemakaian harian di rumah, bandingkan empat parameter krusial berikut sebelum Anda memutuskan berlangganan:',
+        ],
+        table: {
+          caption: 'Perbandingan performa harian antara layanan fiber True Unlimited tanpa FUP dan paket berbasis FUP',
+          headers: ['Aspek Pemakaian', 'WiFi True Unlimited (Tanpa FUP)', 'Paket Internet Berbasis FUP'],
+          rows: [
+            [
+              'Kecepatan Akhir Bulan (Tanggal 20–31)',
+              'Stabil penuh 100% sesuai paket yang dibayar hingga akhir bulan',
+              'Berisiko turun bertahap 40%–75% begitu ambang kuota FUP terlampaui',
+            ],
+            [
+              'Beban Streaming 4K & Hiburan TV',
+              'Bebas menonton maraton 4K setiap malam tanpa khawatir kehabisan jatah data',
+              'Tontonan 4K cepat menguras kuota bulanan dan memicu buffering di pekan terakhir',
+            ],
+            [
+              'Download File Besar & Update Game/OS',
+              'Unduh patch game 60–100 GB atau backup video kerja kapan saja tanpa cemas',
+              'Satu atau dua kali unduh game modern langsung memakan porsi besar kuota FUP',
+            ],
+            [
+              'Banyak Pengguna Serentak (4–6+ Orang)',
+              'Kapasitas tetap lapang meski seluruh keluarga online bersamaan sepanjang bulan',
+              'Saat terkena throttling, antrean bandwidth makin sempit dan memicu lag massal',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'mengapa-keluarga-modern-mudah-tembus-1-tb',
+        heading: 'Hitungan Nyata: Kenapa Keluarga Modern 2026 Mudah Menembus 500 GB hingga 1 TB per Bulan?',
+        paragraphs: [
+          'Banyak orang merasa pemakaian internet rumahnya tergolong "biasa saja" dan mengira batas FUP 500 GB atau 1 TB tidak akan pernah tercapai. Namun ukuran berkas digital pada 2026 telah membengkak berkali-kali lipat dibanding lima tahun lalu. Berikut gambaran realistis konsumsi data rumah tangga beranggotakan 3–4 orang tanpa aktivitas bajakan atau server berat:',
+        ],
+        bulletPoints: [
+          'Streaming Smart TV 4K (YouTube, Netflix, Vidio) rata-rata 3 jam tiap malam: ± 7 GB/jam × 90 jam = sekitar 630 GB per bulan.',
+          'Rapat WFH & belajar daring (Zoom/Google Meet HD + kirim dokumen cloud) untuk 2 orang: sekitar 180–260 GB per bulan.',
+          'Pembaruan sistem operasi laptop/ponsel, sinkronisasi foto otomatis ke cloud, serta 2–3 kali update game konsol atau PC: mudah menambah 150–300 GB per bulan.',
+          'Kamera CCTV Cloud 2–3 unit yang merekam terus-menerus selama 30 hari penuh: menyumbang tambahan 120–240 GB trafik upload konstan setiap bulannya.',
+        ],
+        subsections: [
+          {
+            heading: 'Langkah Cerdas Memilih Paket Bebas FUP yang Sesuai Kapasitas Rumah',
+            paragraphs: [
+              'Bila dijumlahkan, aktivitas wajar sebuah keluarga modern sudah berada di rentang 1.000 GB (1 TB) hingga 1.400 GB setiap bulan. Artinya, memilih paket ber-FUP hanya akan membuat Anda rutin membayar harga penuh untuk koneksi yang melambat sepertiga waktu tiap bulannya.',
+              'Untuk mendapatkan pengalaman koneksi yang konsisten, mulailah dengan menghitung kebutuhan bandwidth gabungan perangkat rumah Anda di [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]]. Setelah mengetahui angka Mbps yang ideal, bandingkan seluruh opsi 100% fiber optik bebas FUP di [[halaman daftar paket dan harga Oxygen WiFi|/paket]]—termasuk promo hemat 300–400 Mbps di edisi 12.12. Dan jika Anda saat ini sedang memakai provider ber-FUP serta ingin beralih tanpa mematikan koneksi WFH, ikuti panduan praktis pada [[cara pindah provider WiFi tanpa putus koneksi|/hot-news/cara-pindah-provider-wifi-tanpa-putus-koneksi]].',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah paket WiFi dengan FUP akan memutus koneksi total jika kuota pemakaian wajar habis?',
+        answer:
+          'Tidak memutus total, tetapi kecepatan internet akan diturunkan secara drastis (throttling) hingga 50%–75% dari kecepatan awal. Penurunan ini tetap terasa sangat mengganggu untuk rapat online, streaming 4K, maupun pemakaian ramai-ramai hingga siklus tagihan direset di tanggal 1 bulan berikutnya.',
+      },
+      {
+        question: 'Bagaimana cara tahu apakah provider internet yang saya incar benar-benar True Unlimited tanpa FUP?',
+        answer:
+          'Jangan hanya membaca tajuk "Unlimited" di poster. Tanyakan langsung kepada tim sales apakah terdapat ambang batas gigabyte bulanan yang menurunkan kecepatan, serta periksa halaman syarat dan ketentuan resmi. Di OxygenWiFi.id, seluruh paket Stream perumahan maupun Apartemen Prabayar dijamin 100% fiber optik tanpa FUP.',
+      },
+      {
+        question: 'Jika keluarga saya hanya memakai 4 smartphone dan 1 TV Full HD, apakah True Unlimited tetap penting?',
+        answer:
+          'Tetap sangat penting. Selain tontonan TV harian, ponsel modern rutin melakukan auto-update aplikasi, pencadangan foto/video beresolusi tinggi ke cloud, dan memutar video pendek terus-menerus. Tanpa FUP, Anda tidak perlu repot memantau meteran kuota setiap minggu.',
+      },
+      {
+        question: 'Berapa kecepatan paket True Unlimited yang paling ideal untuk rumah dengan 10 perangkat aktif?',
+        answer:
+          'Untuk sekitar 8–12 perangkat aktif termasuk WFH, Smart TV 4K, dan CCTV cloud, kecepatan mulai 100 Mbps hingga 300 Mbps True Unlimited tanpa FUP memberikan ruang bandwidth sangat nyaman. Anda bisa mengecek simulasi lebih akurat di fitur Kalkulator WiFi kami.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kebutuhan Kecepatan WiFi Rumah',
+        description: 'Ukur rekomendasi kecepatan Mbps ideal sesuai jumlah pengguna dan perangkat rumah Anda.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Paket Oxygen WiFi True Unlimited Tanpa FUP',
+        description: 'Bandingkan harga resmi paket Stream 75–400 Mbps 100% fiber optic tanpa batas kuota.',
+      },
+      {
+        href: '/hot-news/cara-pindah-provider-wifi-tanpa-putus-koneksi',
+        label: 'Panduan Pindah Provider WiFi Tanpa Putus Koneksi',
+        description: 'Timeline 7 hari migrasi dari ISP ber-FUP ke jaringan fiber true unlimited tanpa downtime.',
+      },
+    ],
+  },
+  {
     id: 'hn-014',
     slug: 'solusi-wifi-apartemen-prabayar-tanpa-penalti-kontrak',
     title: 'WiFi Apartemen Tanpa Kontrak 1 Tahun: Hitungan Biaya & Solusi Prabayar Bebas Penalti',
@@ -120,7 +613,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverWidth: 960,
     coverHeight: 540,
     coverAlt: 'Ilustrasi koneksi WiFi apartemen fiber optik sistem prabayar tanpa kontrak tahunan',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Cek Gedung & Paket WiFi Apartemen Prabayar Tanpa Kontrak',
     midCtaHeading: 'Mau Cek Apakah Gedung Apartemen Anda Sudah Ter-cover Paket Prabayar?',
     midCtaDescription:

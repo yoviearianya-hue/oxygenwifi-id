@@ -43,6 +43,10 @@ function getCategoryBadgeClasses(category: HotNewsCategory): string {
       return 'bg-violet-100 text-violet-800 border border-violet-200';
     case 'Panduan Provider':
       return 'bg-amber-100 text-amber-800 border border-amber-200';
+    case 'Panduan Pemasangan':
+      return 'bg-cyan-100 text-cyan-800 border border-cyan-200';
+    case 'Edukasi Internet':
+      return 'bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200';
   }
 }
 
@@ -66,6 +70,8 @@ export function HotNewsIndexClient({ articles, featured }: HotNewsIndexClientPro
       'Info Layanan': 0,
       'Penggunaan Internet': 0,
       'Panduan Provider': 0,
+      'Panduan Pemasangan': 0,
+      'Edukasi Internet': 0,
     };
     for (const item of articles) {
       counts[item.category] += 1;
