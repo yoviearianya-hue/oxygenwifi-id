@@ -7,14 +7,29 @@ import { PageHeroBanner } from '@/components/PageHeroBanner';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Berlangganan — Pendaftaran Pelanggan Baru OxygenWiFi.id',
-  description:
-    'Daftar berlangganan internet rumah dan apartemen 100% Fiber Optic OxygenWiFi.id dalam 4 langkah mudah dengan Jaminan Pengembalian Dana 100%.',
-  alternates: {
-    canonical: '/berlangganan',
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    package?: string;
+    category?: string;
+    segment?: string;
+    address?: string;
+  }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const hasQuery = Boolean(params.package || params.category || params.segment || params.address);
+
+  return {
+    title: 'Berlangganan — Pendaftaran Pelanggan Baru OxygenWiFi.id',
+    description:
+      'Daftar berlangganan internet rumah dan apartemen 100% Fiber Optic OxygenWiFi.id dalam 4 langkah mudah dengan Jaminan Pengembalian Dana 100%.',
+    alternates: {
+      canonical: 'https://oxygenwifi.id/berlangganan',
+    },
+    robots: hasQuery ? { index: false, follow: true } : { index: true, follow: true },
+  };
+}
 
 export default async function BerlanggananPage({
   searchParams,

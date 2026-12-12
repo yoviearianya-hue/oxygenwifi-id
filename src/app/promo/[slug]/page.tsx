@@ -26,6 +26,19 @@ export async function generateMetadata({
   if (!promo) {
     return { title: 'Promo Tidak Ditemukan', alternates: { canonical: `/promo/${slug}` } };
   }
+  if (promo.slug === 'promo-12-12-oxygen') {
+    return {
+      title: promo.title,
+      description: promo.excerpt,
+      alternates: {
+        canonical: 'https://oxygenwifi.id/promo-1212',
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
   return {
     title: promo.title,
     description: promo.excerpt,
@@ -51,7 +64,7 @@ export default async function PromoDetailPage({
 
   if (promo.slug === 'promo-12-12-oxygen') {
     const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
-    return <Promo1212FullPageContent canonicalUrl={`${baseUrl}/promo/${promo.slug}`} />;
+    return <Promo1212FullPageContent canonicalUrl={`${baseUrl}/promo-1212`} />;
   }
 
   const safeCtaUrl = toSafeUrl(promo.cta_target_url, '/berlangganan');

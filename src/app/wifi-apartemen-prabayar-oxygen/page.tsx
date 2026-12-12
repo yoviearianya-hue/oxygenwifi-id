@@ -27,7 +27,7 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-const PAGE_URL = 'https://oxygenwifi.id/wifi-apartemen-prabayar-oxygen';
+const PAGE_URL = 'https://oxygenwifi.id/apartemen-prabayar';
 
 export const metadata: Metadata = {
   title: 'WiFi Apartemen Prabayar Oxygen Mulai Rp 297rb/Bln — Tanpa Kontrak 1 Tahun',
@@ -35,6 +35,10 @@ export const metadata: Metadata = {
     'Paket internet apartemen prabayar Oxygen.id mulai Rp 297.000/bulan tanpa kontrak 1 tahun. Bebas FUP, sudah termasuk gratis instalasi Rp 400rb, sewa ONT, & PPN 11%. Cek daftar apartemen Jakarta.',
   alternates: {
     canonical: PAGE_URL,
+  },
+  robots: {
+    index: false,
+    follow: true,
   },
   openGraph: {
     title: 'WiFi Apartemen Prabayar Oxygen 297rb/Bln Tanpa Kontrak | OxygenWiFi.id',

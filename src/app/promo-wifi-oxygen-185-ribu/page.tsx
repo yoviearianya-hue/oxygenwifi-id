@@ -352,7 +352,7 @@ export default async function PromoWifi185RibuPage() {
               untuk mendapatkan potongan tagihan <strong>Rp 100.000</strong>. Tinggal di gedung
               apartemen? Lihat{' '}
               <Link
-                href="/wifi-apartemen-prabayar-oxygen"
+                href="/apartemen-prabayar"
                 className="font-extrabold text-[#C23B00] underline"
               >
                 Paket Apartemen Prabayar mulai Rp 297rb/bln
@@ -559,7 +559,7 @@ export default async function PromoWifi185RibuPage() {
                 <span>Cek Area via Live Chat</span>
               </TawkChatButton>
               <Link
-                href="/wifi-apartemen-prabayar-oxygen"
+                href="/apartemen-prabayar"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
               >
                 <span>Khusus Apartemen Prabayar (297rb)</span>

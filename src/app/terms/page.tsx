@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   description:
     'Syarat & ketentuan resmi berlangganan internet OxygenWiFi.id, Jaminan Pengembalian Dana 100%, Program Oxygen Circle MGM, dan kepatuhan UU PDP.',
   alternates: {
-    canonical: '/terms',
+    canonical: 'https://oxygenwifi.id/syarat-ketentuan',
+  },
+  robots: {
+    index: false,
+    follow: true,
   },
 };
 

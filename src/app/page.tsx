@@ -452,7 +452,7 @@ export default async function HomePage() {
                     <span>Daftar via Live Chat</span>
                   </TawkChatButton>
                   <Link
-                    href="/wifi-apartemen-prabayar-oxygen"
+                    href="/apartemen-prabayar"
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2 text-xs font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                   >
                     <span>Info Apartemen Tanpa Kontrak</span>
@@ -855,7 +855,7 @@ export default async function HomePage() {
               </h2>
             </div>
             <Link
-              href="/bantuan/faq"
+              href="/faq-pemasangan"
               className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#C23B00] hover:underline shrink-0"
             >
               Semua FAQ

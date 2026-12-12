@@ -87,6 +87,14 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
+                  href="/promo-1212"
+                  className="text-orange-300 font-semibold hover:text-[#FF6B24] transition-colors"
+                >
+                  Promo 12.12 (300 Mbps Rp 137rb)
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/promo-wifi-oxygen-185-ribu"
                   className="hover:text-[#FF6B24] transition-colors"
                 >
@@ -245,8 +253,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/bantuan/faq" className="hover:text-[#FF6B24] transition-colors">
-                  FAQ Layanan
+                <Link href="/berlangganan" className="hover:text-[#FF6B24] transition-colors">
+                  Formulir Daftar Online
                 </Link>
               </li>
               <li>
@@ -267,14 +275,14 @@ export function Footer() {
         <div className="oxy-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>{SITE_CONFIG.copyright}</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/about" className="hover:text-white transition-colors">
-              About
+            <Link href="/tentang-kami" className="hover:text-white transition-colors">
+              Tentang Kami
             </Link>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact
+            <Link href="/business" className="hover:text-white transition-colors">
+              Bisnis &amp; Enterprise
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms
+            <Link href="/bantuan/hubungi-kami" className="hover:text-white transition-colors">
+              Kontak Resmi
             </Link>
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
@@ -287,7 +295,7 @@ export function Footer() {
               onClick={() => openTawkChat('footer_hubungi_kami')}
               className="cursor-pointer hover:text-white transition-colors"
             >
-              Hubungi Kami
+              Live Chat
             </button>
           </div>
         </div>

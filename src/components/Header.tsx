@@ -97,7 +97,7 @@ const BANTUAN_ITEMS: BantuanNavItem[] = [
     subtitle: 'Pengaturan ONT WiFi, Dual Band & Promo MGM',
   },
   {
-    href: '/bantuan/faq',
+    href: '/faq-pemasangan',
     title: 'FAQ Lengkap Layanan',
     subtitle: 'Jawaban cepat seputar paket, registrasi & garansi',
   },

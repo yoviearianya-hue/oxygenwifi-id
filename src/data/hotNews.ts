@@ -1486,7 +1486,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     ],
     relatedLinks: [
       {
-        href: '/wifi-apartemen-prabayar-oxygen',
+        href: '/apartemen-prabayar',
         label: 'Landing Page WiFi Apartemen Prabayar (Rp 297rb)',
         description: 'Cek direktori gedung mitra, tabel bulanan vs yearly, dan syarat pasang.',
       },

@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   description:
     'Temukan jawaban cepat seputar paket Perumahan Stream 75–400 Mbps, Prabayar Apartemen & Close Area, Promo Oxygen Circle Rp 100.000, dan Jaminan Pengembalian Dana 100% OxygenWiFi.id.',
   alternates: {
-    canonical: '/bantuan/faq',
+    canonical: 'https://oxygenwifi.id/faq-pemasangan',
+  },
+  robots: {
+    index: false,
+    follow: true,
   },
 };
 

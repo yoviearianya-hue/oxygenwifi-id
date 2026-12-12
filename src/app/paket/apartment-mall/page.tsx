@@ -108,7 +108,7 @@ export default async function ApartmentMallPage() {
                 <span>Daftar via Live Chat</span>
               </TawkChatButton>
               <Link
-                href="/wifi-apartemen-prabayar-oxygen"
+                href="/apartemen-prabayar"
                 className="inline-flex items-center justify-center rounded-full border border-sky-300 bg-sky-50 px-5 py-3 text-sm font-bold text-sky-800 hover:bg-sky-100 transition-colors"
               >
                 Panduan Prabayar Rp 297rb
