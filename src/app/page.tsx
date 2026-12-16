@@ -163,7 +163,10 @@ export default async function HomePage() {
           priceCurrency: 'IDR',
           price: pkg.price_idr,
           availability: 'https://schema.org/InStock',
-          url: `${baseUrl}/berlangganan?package=${pkg.id}`,
+          url:
+            pkg.category === 'apartment_mall'
+              ? `${baseUrl}/apartemen-prabayar`
+              : `${baseUrl}/paket/stream`,
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
             price: pkg.price_idr,

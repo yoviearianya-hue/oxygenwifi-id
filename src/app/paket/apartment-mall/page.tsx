@@ -114,7 +114,7 @@ export default async function ApartmentMallPage() {
                 Panduan Prabayar Rp 297rb
               </Link>
               <Link
-                href="/berlangganan?segment=apartemen&package=apt-stream-100"
+                href="/berlangganan"
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
               >
                 Formulir Online

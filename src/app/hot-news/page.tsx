@@ -122,6 +122,68 @@ export default function HotNewsPage() {
       <div className="oxy-container mt-10 space-y-12">
         <HotNewsIndexClient articles={articles} featured={featured} />
 
+        {/* Editorial Guide & Direct SSR Topical Index */}
+        <section
+          aria-labelledby="hot-news-editorial-guide"
+          className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-5"
+        >
+          <div className="max-w-3xl">
+            <h2
+              id="hot-news-editorial-guide"
+              className="text-lg sm:text-xl font-extrabold text-[#1A1D20]"
+            >
+              Panduan Editorial Jaringan Fiber Optik &amp; Promo Oxygen.id ({articles.length} Artikel)
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Seluruh artikel di portal Hot News OxygenWiFi.id disusun orisinal oleh tim praktisi
+              jaringan untuk membantu pemilik rumah, pekerja remote (WFH), gamer, dan penghuni
+              apartemen memilih kapasitas internet fiber yang tepat tanpa jebakan FUP maupun biaya
+              tersembunyi.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
+              <div className="font-extrabold text-[#C23B00]">Simulasi Promo &amp; Tarif 2026</div>
+              <p className="text-slate-600 leading-relaxed">
+                Hitungan nyata penghematan{' '}
+                <Link
+                  href="/hot-news/hitung-untung-promo-wifi-12-12-advance-payment"
+                  className="font-bold text-[#1A1D20] underline hover:text-[#C23B00]"
+                >
+                  Promo 12.12 Advance Payment 12 Get 12
+                </Link>
+                , paket Stream mulai Rp 185rb/bln, hingga total biaya internet setahun penuh.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
+              <div className="font-extrabold text-sky-800">Pemasangan, ODP &amp; Apartemen</div>
+              <p className="text-slate-600 leading-relaxed">
+                Panduan lapangan{' '}
+                <Link
+                  href="/hot-news/cara-cek-jalur-odp-fiber-optic-sebelum-pasang-wifi"
+                  className="font-bold text-[#1A1D20] underline hover:text-sky-700"
+                >
+                  cek jalur ODP/FAT sebelum pasang WiFi
+                </Link>
+                , izin kerja teknisi gedung (BM), dan opsi apartemen prabayar tanpa penalti kontrak.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
+              <div className="font-extrabold text-emerald-800">Edukasi FUP, Ping &amp; Sinyal</div>
+              <p className="text-slate-600 leading-relaxed">
+                Bedah teknis{' '}
+                <Link
+                  href="/hot-news/perbedaan-wifi-true-unlimited-tanpa-fup-vs-fup"
+                  className="font-bold text-[#1A1D20] underline hover:text-emerald-700"
+                >
+                  perbedaan True Unlimited tanpa FUP vs FUP
+                </Link>
+                , upload simetris 1:1, serta optimasi sinyal WiFi rumah 2 lantai.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Cross-linking ke halaman utama layanan */}
         <section aria-label="Tautan layanan terkait" className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link

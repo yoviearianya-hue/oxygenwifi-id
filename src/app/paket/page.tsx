@@ -15,44 +15,50 @@ export const dynamic = 'force-dynamic';
 const BASE_URL = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 const PAGE_URL = `${BASE_URL}/paket`;
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
-  },
-  description:
-    'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
-  alternates: {
-    canonical: PAGE_URL,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ segment?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const hasQuery = Boolean(params.segment);
+
+  return {
+    title: {
+      absolute: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
+    },
     description:
       'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
-    url: PAGE_URL,
-    siteName: SITE_CONFIG.brandName,
-    locale: 'id_ID',
-    type: 'website',
-    images: [
-      {
-        url: `${BASE_URL}/images/banners/banner-stream-400.jpg`,
-        width: 1280,
-        height: 714,
-        alt: 'Tarif dan Harga Paket Oxygen WiFi 2026',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
-    description:
-      'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP plus promo pemasangan baru.',
-    images: [`${BASE_URL}/images/banners/banner-stream-400.jpg`],
-  },
-};
+    alternates: {
+      canonical: PAGE_URL,
+    },
+    robots: hasQuery ? { index: false, follow: true } : { index: true, follow: true },
+    openGraph: {
+      title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
+      description:
+        'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
+      url: PAGE_URL,
+      siteName: SITE_CONFIG.brandName,
+      locale: 'id_ID',
+      type: 'website',
+      images: [
+        {
+          url: `${BASE_URL}/images/banners/banner-stream-400.jpg`,
+          width: 1280,
+          height: 714,
+          alt: 'Tarif dan Harga Paket Oxygen WiFi 2026',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
+      description:
+        'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP plus promo pemasangan baru.',
+      images: [`${BASE_URL}/images/banners/banner-stream-400.jpg`],
+    },
+  };
+}
 
 const TABS = [
   { key: 'all', label: 'Semua Paket', href: '/paket' },
@@ -210,7 +216,7 @@ export default async function PaketOverviewPage({
               Semua Segmen
             </Link>
             <Link
-              href="/paket?segment=rumah"
+              href="/paket/stream"
               className={`rounded-xl px-4 py-2 text-xs font-extrabold border ${
                 segment === 'rumah'
                   ? 'bg-[#FF5500] text-white border-[#FF5500]'
@@ -220,7 +226,7 @@ export default async function PaketOverviewPage({
               Perumahan (Stream)
             </Link>
             <Link
-              href="/paket?segment=apartemen"
+              href="/apartemen-prabayar"
               className={`rounded-xl px-4 py-2 text-xs font-extrabold border ${
                 segment === 'apartemen'
                   ? 'bg-[#FF5500] text-white border-[#FF5500]'

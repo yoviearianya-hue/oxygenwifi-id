@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: '/promo/promo-12-12-oxygen',
+        destination: '/promo-1212',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -66,6 +75,7 @@ const nextConfig: NextConfig = {
             key: 'Cache-Control',
             value: 'public, max-age=86400, must-revalidate',
           },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
       {
@@ -75,6 +85,7 @@ const nextConfig: NextConfig = {
             key: 'Cache-Control',
             value: 'public, max-age=86400, must-revalidate',
           },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
       {
@@ -84,6 +95,7 @@ const nextConfig: NextConfig = {
             key: 'Cache-Control',
             value: 'public, max-age=86400, must-revalidate',
           },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
       {

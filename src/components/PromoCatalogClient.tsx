@@ -43,10 +43,12 @@ export function PromoCatalogClient({ promos }: { promos: PromoCampaign[] }) {
           const isSquareFlyer =
             promo.banner_desktop_url.includes('promo-oxygen-circle-mgm') ||
             promo.banner_desktop_url.includes('promo-apartemen-prabayar');
+          const targetHref =
+            promo.slug === 'promo-12-12-oxygen' ? '/promo-1212' : `/promo/${promo.slug}`;
           return (
             <Link
               key={promo.id}
-              href={`/promo/${promo.slug}`}
+              href={targetHref}
               className="group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#FF5500] transition-all flex flex-col"
             >
               <div

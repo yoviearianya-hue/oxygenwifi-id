@@ -64,7 +64,7 @@ export const DEFAULT_CMS_DATA: CmsDataStore = {
         'Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), dan Stream 400 (Rp 356rb). Daftar langsung ke WhatsApp Yovi Oxygen!',
       badge: 'UP TO 400 MBPS',
       cta_label: 'Pasang Sekarang',
-      cta_href: '/berlangganan?package=stream-100',
+      cta_href: '/berlangganan',
       image_url: '/images/banners/banner-stream-400.jpg',
       accent_from: '#0284C7',
       accent_to: '#FF5500',
@@ -437,7 +437,7 @@ export const DEFAULT_CMS_DATA: CmsDataStore = {
       ],
       terms_and_conditions_html:
         '<ul><li>Internet Unlimited Tanpa FUP dengan kecepatan up to 400 Mbps khusus perumahan.</li><li>Jaminan Pengembalian Dana 100% tanpa potongan maksimal 14 hari kerja jika pemasangan tidak dapat dilakukan.</li><li>Perangkat Modem WiFi ONT dipinjamkan selama masa berlangganan aktif.</li></ul>',
-      cta_target_url: '/berlangganan?package=stream-100',
+      cta_target_url: '/berlangganan',
       is_homepage_highlight: false,
     },
     {

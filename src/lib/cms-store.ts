@@ -240,16 +240,33 @@ function mapCoverageRecord(r: RecordModel): CoverageZone {
   };
 }
 
+function normalizePublicCtaHref(href: string): string {
+  if (!href) return href;
+  if (href.startsWith('/berlangganan?')) return '/berlangganan';
+  if (href.startsWith('/paket?segment=apartemen')) return '/apartemen-prabayar';
+  if (href.startsWith('/paket?segment=rumah')) return '/paket/stream';
+  if (href === '/promo/promo-12-12-oxygen') return '/promo-1212';
+  return href;
+}
+
 function withActiveCampaignOverrides(store: CmsDataStore): CmsDataStore {
-  const has1212Slide = store.hero_slides.some(
+  const normalizedSlides = store.hero_slides.map((s) => ({
+    ...s,
+    cta_href: normalizePublicCtaHref(s.cta_href),
+  }));
+  const has1212Slide = normalizedSlides.some(
     (s) => s.id === PROMO_1212_HERO_SLIDE.id || s.campaign_code === PROMO_1212_HERO_SLIDE.campaign_code
   );
   const hero_slides = has1212Slide
-    ? store.hero_slides
-    : [PROMO_1212_HERO_SLIDE, ...store.hero_slides];
+    ? normalizedSlides
+    : [PROMO_1212_HERO_SLIDE, ...normalizedSlides];
 
-  const has1212Promo = store.promos.some((p) => p.slug === PROMO_1212_CAMPAIGN.slug);
-  const promos = has1212Promo ? store.promos : [PROMO_1212_CAMPAIGN, ...store.promos];
+  const normalizedPromos = store.promos.map((p) => ({
+    ...p,
+    cta_target_url: normalizePublicCtaHref(p.cta_target_url),
+  }));
+  const has1212Promo = normalizedPromos.some((p) => p.slug === PROMO_1212_CAMPAIGN.slug);
+  const promos = has1212Promo ? normalizedPromos : [PROMO_1212_CAMPAIGN, ...normalizedPromos];
 
   return {
     ...store,
