@@ -9,6 +9,7 @@ import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
 import { Promo1212Section } from '@/components/Promo1212Section';
+import { PromoNataruSection } from '@/components/PromoNataruSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -171,6 +172,9 @@ export default async function PaketOverviewPage({
       </PageHeroBanner>
 
       <div className="oxy-container mt-10 space-y-10">
+        {/* Promo Nataru 2026 Oxygen.id — Oxylite 10–75 Mbps All-In PPN (Khusus Area Pulau Jawa) */}
+        <PromoNataruSection variant="full" trackingPrefix="paket" />
+
         {/* Promo 12.12 Oxygen.id — AP 3 Get 1, AP 12 Get 12 & Add-On Vidio Platinum */}
         <Promo1212Section variant="full" trackingPrefix="paket" />
 

@@ -31,6 +31,20 @@ interface PaketNavItem {
 
 const PAKET_ITEMS: PaketNavItem[] = [
   {
+    href: '/promo-nataru-2026',
+    title: 'Promo Nataru 2026 Oxylite (Mulai Rp 116rb)',
+    subtitle: '10–75 Mbps all-in PPN, harga flat, gratis pasang & ONT (Pulau Jawa)',
+    icon: Flame,
+    accent: 'text-[#C23B00] bg-amber-50',
+  },
+  {
+    href: '/promo-1212',
+    title: 'Promo 12.12 — 300 Mbps Rp 137rb/bln',
+    subtitle: 'Skema 3 Get 1 & 12 Get 12 + Add-On Vidio Platinum',
+    icon: Sparkles,
+    accent: 'text-[#C23B00] bg-orange-50',
+  },
+  {
     href: '/promo-wifi-oxygen-185-ribu',
     title: 'Promo Stream 75 Mbps (Rp 185rb/bln)',
     subtitle: 'WiFi rumah tanpa FUP, gratis instalasi* & perbandingan paket',

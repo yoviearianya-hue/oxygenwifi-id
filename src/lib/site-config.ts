@@ -91,6 +91,7 @@ const OPTIMIZED_WEBP_BASES = new Set([
   '/images/promo-1212/addon-vidio-banner',
   '/images/promo-1212/why-fiber-ecosystem',
   '/images/promo-1212/testimonial-gamer-creator',
+  '/images/promo-nataru/promo-nataru-2026-oxylite',
 ]);
 
 const SMALL_WEBP_BASES = new Set([

@@ -24,6 +24,21 @@ type CatalogPackage = {
 
 export const OFFER_CATALOG_PACKAGES: CatalogPackage[] = [
   {
+    name: 'Oxylite 10 (Promo Nataru 2026)',
+    description:
+      'WiFi Rumah Oxylite 10 Mbps Unlimited Tanpa FUP — Harga Flat All-In PPN, Gratis Pasang & Sewa ONT (Khusus Area Pulau Jawa)',
+    price: 116550,
+    url: `${SITE_URL}/promo-nataru-2026`,
+    isStartingPrice: true,
+  },
+  {
+    name: 'Oxylite 50 Paling Laris (Promo Nataru 2026)',
+    description:
+      'WiFi Rumah Oxylite 50 Mbps Unlimited Tanpa FUP — Harga Flat All-In PPN, Gratis Pasang & Sewa ONT (Khusus Area Pulau Jawa)',
+    price: 138750,
+    url: `${SITE_URL}/promo-nataru-2026`,
+  },
+  {
     name: 'Stream 75',
     description: 'WiFi Rumah 75 Mbps Unlimited Tanpa FUP — 100% Fiber Optic',
     price: 185000,
@@ -106,7 +121,7 @@ export const SITE_JSON_LD = {
       },
       image: `${SITE_URL}/images/banners/hero-main-bg.jpg`,
       telephone: '+628179088885',
-      priceRange: 'Rp 185.000 – Rp 540.000 / bulan',
+      priceRange: 'Rp 116.550 – Rp 540.000 / bulan',
       currenciesAccepted: 'IDR',
       address: {
         '@type': 'PostalAddress',

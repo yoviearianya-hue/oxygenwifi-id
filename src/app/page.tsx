@@ -33,6 +33,7 @@ import { MoraRepublicLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
 import { Promo1212Section } from '@/components/Promo1212Section';
+import { PromoNataruSection } from '@/components/PromoNataruSection';
 import { WhyOxygenSection } from '@/components/WhyOxygenSection';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { getPackageProductVisual } from '@/data/promo1212';
@@ -223,6 +224,9 @@ export default async function HomePage() {
 
       {/* 4. Promo Highlight Section — Promo Ajak Tetangga Oxygen Circle MGM */}
       {highlightPromo && <PromoHighlightSection promo={highlightPromo} />}
+
+      {/* 4A. Promo Nataru 2026 Oxygen.id — Pricelist Oxylite 10–75 Mbps All-In PPN (Pulau Jawa) */}
+      <PromoNataruSection variant="home" trackingPrefix="home" />
 
       {/* 4B. Promo 12.12 Oxygen.id — Redesigned Hero, 2 Kartu Paket & Strip Vidio Platinum */}
       <Promo1212Section variant="home" trackingPrefix="home" />

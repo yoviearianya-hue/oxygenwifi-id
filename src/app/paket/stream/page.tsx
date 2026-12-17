@@ -7,6 +7,7 @@ import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard, buildPackageJsonLd } from '@/components/PackageCard';
 import { OxygenPoweredLogo, SubBrandBadge } from '@/components/BrandLogos';
 import { Promo1212Section } from '@/components/Promo1212Section';
+import { PromoNataruSection } from '@/components/PromoNataruSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,6 +81,7 @@ export default async function StreamPage() {
       </section>
 
       <div className="oxy-container mt-12 space-y-12">
+        <PromoNataruSection variant="full" trackingPrefix="stream" />
         <Promo1212Section variant="full" trackingPrefix="stream" />
 
         <div>

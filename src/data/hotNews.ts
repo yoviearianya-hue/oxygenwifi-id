@@ -101,6 +101,141 @@ export interface HotNewsArticle {
 
 export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
   {
+    id: 'hn-024',
+    slug: 'pricelist-promo-nataru-2026-oxylite-pulau-jawa',
+    title: 'Pricelist Promo Nataru 2026 Oxygen.id: Oxylite 10–75 Mbps Mulai Rp 116.550/Bln All-In PPN',
+    category: 'Promo & Penawaran',
+    publishedDate: '2026-12-17',
+    updatedDate: '2026-12-17',
+    readTime: '6 menit baca',
+    excerpt:
+      'Update pricelist resmi Promo Nataru 2026 (Spesial Natal & Tahun Baru) Oxygen.id paket Oxylite 10 hingga 75 Mbps mulai Rp 116.550/bulan. Harga sudah termasuk PPN, flat selama berlangganan, gratis pasang & sewa ONT, Unlimited Tanpa FUP khusus Area Pulau Jawa.',
+    targetKeyword: 'pricelist promo nataru 2026 oxylite oxygen',
+    secondaryKeywords: [
+      'oxylite 50 mbps 138750 oxygen',
+      'promo wifi natal dan tahun baru 2026',
+      'wifi rumah murah all in ppn pulau jawa',
+      'harga oxylite 10 20 25 30 50 60 75 mbps',
+    ],
+    metaTitle: 'Pricelist Promo Nataru 2026 Oxylite: Mulai Rp 116.550/Bln',
+    metaDescription:
+      'Cek pricelist Promo Nataru 2026 Oxygen.id paket Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN, harga flat, gratis pasang & ONT khusus Pulau Jawa.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/promo-nataru/promo-nataru-2026-oxylite.webp',
+    coverWidth: 900,
+    coverHeight: 1200,
+    coverAlt: 'Flyer pricelist Promo Nataru 2026 Oxygen.id Oxylite 10 sampai 75 Mbps mulai Rp 116.550 per bulan khusus Area Pulau Jawa',
+    isFeatured: true,
+    tawkContextLabel: 'Daftar Promo Nataru 2026 Oxylite (Mulai Rp 116.550/bln — Area Pulau Jawa)',
+    midCtaHeading: 'Ingin Cek Apakah Alamat Anda di Pulau Jawa Ter-cover Promo Nataru Oxylite?',
+    midCtaDescription:
+      'Kirim alamat lengkap atau sharelock rumah Anda ke Live Chat atau WA resmi 0817 9088 885 untuk verifikasi jalur ODP dalam 5 menit, atau ukur dulu paket ideal lewat Kalkulator WiFi.',
+    ctaHeading: 'Kunci Harga Flat Promo Nataru 2026 Sebelum Kuota Terbatas Berakhir',
+    ctaDescription:
+      'Pilih Oxylite 10 hingga 75 Mbps (Oxylite 50 Mbps Paling Laris Rp 138.750/bln all-in PPN) khusus Area Pulau Jawa bersama agen resmi MoraRepublic — Yovi (0817 9088 885).',
+    ctaPrimaryLabel: 'Cek Area Pulau Jawa & Daftar via Live Chat',
+    ctaSecondaryHref: '/promo-nataru-2026',
+    ctaSecondaryLabel: 'Buka Halaman Promo Nataru 2026',
+    contentSections: [
+      {
+        id: 'ringkasan-promo-nataru-2026-oxylite',
+        heading: 'Spesial Natal & Tahun Baru 2026: Internet Unlimited Harga Flat All-In Mulai Rp 116.550/Bulan',
+        paragraphs: [
+          'Menyambut musim liburan akhir tahun, Oxygen.id (MoraRepublic — PT Ekamas Mora Republik Tbk) merilis update pricelist resmi Promo Nataru 2026 untuk jajaran paket rumah hemat Oxylite 10 Mbps hingga 75 Mbps. Daya tarik terbesar dari rilis terbaru ini adalah transparansi tarif bersih: seluruh harga yang tercantum sudah termasuk PPN/pajak, gratis biaya pemasangan, gratis sewa perangkat modem ONT, Unlimited Tanpa FUP, serta berlaku harga flat selama berlangganan.',
+          'Dengan harga mulai Rp 116.550 per bulan untuk Oxylite 10 Mbps hingga Rp 179.820 per bulan untuk Oxylite 75 Mbps Super Cepat, promo ini menyasar rumah tangga di Pulau Jawa yang menginginkan internet kabel fiber stabil setiap hari tanpa repot memikirkan kenaikan tarif setelah bulan ke-3 maupun biaya tambahan PPN di belakang. Anda juga dapat langsung meninjau seluruh kartu paket interaktif di [[halaman resmi Promo Nataru 2026 Oxylite|/promo-nataru-2026]].',
+        ],
+        callout: {
+          label: 'Ketentuan Wilayah Resmi',
+          text: 'Promo Nataru 2026 seri Oxylite (10–75 Mbps) berlaku KHUSUS AREA PULAU JAWA pada lokasi yang sudah tercover jaringan fiber optik Oxygen.id. Seluruh pengecekan titik ODP dilakukan real-time melalui Live Chat website atau WhatsApp resmi agen Yovi di 0817 9088 885.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'tabel-pricelist-lengkap-oxylite-nataru-2026',
+        heading: 'Tabel Pricelist Lengkap Promo Nataru 2026 Oxylite (10 – 75 Mbps All-In PPN)',
+        paragraphs: [
+          'Berikut rincian lengkap ketujuh varian Oxylite pada Promo Nataru 2026 beserta status rekomendasi pemakaian perangkat rumah tangga:',
+        ],
+        table: {
+          caption: 'Daftar harga resmi Promo Nataru 2026 Oxylite Oxygen.id (All-In PPN, Harga Flat, Khusus Pulau Jawa)',
+          headers: ['Nama Paket', 'Kecepatan', 'Harga / Bulan (All-In PPN)', 'Label & Rekomendasi Pemakaian'],
+          rows: [
+            ['Oxylite 10', '10 Mbps*', 'Rp 116.550', 'Hemat awal • 2–3 perangkat, browsing & belajar online'],
+            ['Oxylite 20', '20 Mbps*', 'Rp 122.100', 'Keluarga kecil • 3–4 perangkat, streaming HD ringan'],
+            ['Oxylite 25', '25 Mbps*', 'Rp 127.650', 'WFH dasar • 4–5 perangkat, Zoom & Smart TV Full HD'],
+            ['Oxylite 30', '30 Mbps*', 'Rp 133.200', 'Rumah aktif • 4–6 perangkat, WFH & 1 CCTV cloud'],
+            ['Oxylite 50', '50 Mbps*', 'Rp 138.750', 'Paling Laris • 6–9 perangkat, WFH, Smart TV 4K & gaming'],
+            ['Oxylite 60', '60 Mbps*', 'Rp 152.070', 'Super Cepat • 7–10 perangkat, multi-device keluarga'],
+            ['Oxylite 75', '75 Mbps*', 'Rp 179.820', 'Super Cepat • 8–12 perangkat, WFH berat, 4K & CCTV'],
+          ],
+        },
+      },
+      {
+        id: 'lima-keuntungan-utama-dan-tips-memilih-kecepatan',
+        heading: '5 Benefit Resmi Promo Nataru & Kenapa Oxylite 50 Mbps Jadi Pilihan Paling Laris',
+        paragraphs: [
+          'Bila diperhatikan secara cermat pada tabel di atas, selisih harga antara Oxylite 10 Mbps (Rp 116.550) menuju Oxylite 50 Mbps (Rp 138.750) hanyalah Rp 22.200 per bulan—namun kapasitas kecepatannya melompat 5 kali lipat! Itulah mengapa Oxylite 50 Mbps berlabel Paling Laris untuk keluarga modern yang aktif menyalakan Smart TV, laptop kerja, dan smartphone secara bersamaan.',
+          'Jika kebutuhan rumah Anda lebih besar lagi (di atas 12–18 perangkat atau menginginkan 300–400 Mbps), Anda dapat membandingkannya dengan [[katalog lengkap tarif paket Oxygen WiFi|/paket]] atau [[Promo 12.12 Advance Payment 300–400 Mbps|/promo-1212]]. Gunakan juga [[Kalkulator Kecepatan WiFi|/kalkulator-wifi]] untuk menghitung kebutuhan pasti rumah Anda sebelum mendaftar.',
+        ],
+        bulletPoints: [
+          'Gratis Biaya Pemasangan standar di titik alamat tercover Pulau Jawa.',
+          'Gratis Sewa Perangkat modem WiFi ONT selama masa berlangganan aktif.',
+          'Internet Unlimited Tanpa FUP / Kuota — tidak melambat di akhir bulan.',
+          'Harga Termasuk PPN/Pajak — nominal yang dibayar setiap bulan persis seperti pricelist.',
+          'Harga Flat Selama Berlangganan — terlindungi dari lonjakan tarif promo jangka pendek.',
+        ],
+      },
+      {
+        id: 'cara-daftar-aman-melalui-agen-resmi',
+        heading: 'Cara Cek Area & Daftar Aman Lewat Agen Resmi MoraRepublic',
+        paragraphs: [
+          'Untuk mendaftar Promo Nataru 2026 dengan aman, hubungi agen resmi MoraRepublic (PT Ekamas Mora Republik Tbk) atas nama Yovi melalui Live Chat di situs ini atau WhatsApp 0817 9088 885. Siapkan alamat lengkap, RT/RW, dan pin sharelock Google Maps agar tim mengecek kesiapan titik ODP terdekat dalam 5 menit.',
+          'Pastikan seluruh pembayaran hanya dikirim melalui kanal resmi perusahaan setelah ID Pelanggan diterbitkan, dan pelajari rincian garansi instalasi pada [[halaman FAQ Pemasangan & Ketentuan ONT|/faq-pemasangan]] serta panduan [[cara aman daftar WiFi tanpa takut penipuan|/hot-news/cara-aman-daftar-wifi-refund-100-persen-oxygen-circle]].',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah nominal Rp 116.550 sampai Rp 179.820 pada Promo Nataru 2026 sudah termasuk PPN?',
+        answer:
+          'Ya. Seluruh harga pada pricelist Promo Nataru 2026 paket Oxylite 10–75 Mbps sudah termasuk PPN/pajak, gratis biaya pemasangan, gratis sewa perangkat ONT, dan berlaku harga flat selama berlangganan.',
+      },
+      {
+        question: 'Apakah Promo Nataru 2026 Oxylite bisa dipasang di luar Pulau Jawa?',
+        answer:
+          'Tidak. Sesuai ketentuan resmi pada flyer, Promo Nataru 2026 seri Oxylite berlaku khusus untuk Area Pulau Jawa di wilayah yang sudah tercover jaringan Oxygen.id.',
+      },
+      {
+        question: 'Apakah paket Oxylite 50 Mbps Rp 138.750/bulan dikenakan batasan kuota FUP?',
+        answer:
+          'Tidak. Seluruh paket Oxylite 10 hingga 75 Mbps pada Promo Nataru 2026 menggunakan koneksi Internet Unlimited Tanpa FUP / Kuota sehingga kecepatan tetap konsisten sepanjang bulan.',
+      },
+      {
+        question: 'Bagaimana cara mengecek apakah rumah saya di Pulau Jawa masuk area tercover Oxylite?',
+        answer:
+          'Klik tombol Live Chat atau kirim sharelock Google Maps dan alamat lengkap ke WhatsApp resmi Yovi di 0817 9088 885. Tim akan mengecek ketersediaan port ODP terdekat secara real-time dalam 5 menit.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/promo-nataru-2026',
+        label: 'Landing Page Resmi Promo Nataru 2026 Oxylite',
+        description: 'Lihat flyer resmi, 7 kartu paket Oxylite 10–75 Mbps, dan tombol daftar cepat.',
+      },
+      {
+        href: '/promo-1212',
+        label: 'Promo 12.12 Stream 300–400 Mbps (12 Get 12)',
+        description: 'Opsi kecepatan tinggi 300–400 Mbps untuk rumah dengan 12–18+ perangkat.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kecepatan WiFi Rumah',
+        description: 'Simulasikan perangkat di rumah untuk memilih antara Oxylite 25, 50, atau 75 Mbps.',
+      },
+    ],
+  },
+  {
     id: 'hn-021',
     slug: 'arti-lampu-los-merah-pon-berkedip-modem-fiber-ont',
     title: 'Lampu LOS Merah atau PON Berkedip pada Modem Fiber? Arti Indikator & Cek 5 Menit Sebelum Lapor Teknisi',
@@ -126,7 +261,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverWidth: 960,
     coverHeight: 540,
     coverAlt: 'Ilustrasi perangkat router dan modem fiber optic ONT modern dengan lampu indikator jaringan',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Konsultasi Cek Jalur Alternatif ODP Oxygen.id via Live Chat',
     midCtaHeading: 'Sering Mengalami Gangguan Kabel Optik & Ingin Cek Jalur Alternatif?',
     midCtaDescription:

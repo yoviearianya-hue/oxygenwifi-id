@@ -5,13 +5,14 @@ import { readCmsStore } from '@/lib/cms-store';
 import { PromoCatalogClient } from '@/components/PromoCatalogClient';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { Promo1212Section } from '@/components/Promo1212Section';
+import { PromoNataruSection } from '@/components/PromoNataruSection';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Promo 12.12 & Program MGM Oxygen Circle — OxygenWiFi.id',
+  title: 'Promo Nataru 2026 Oxylite, Promo 12.12 & Oxygen Circle — OxygenWiFi.id',
   description:
-    'Promo 12.12 Oxygen.id (8–31 Des 2026): AP 3 Get 1 & AP 12 Get 12 Stream 300–400 Mbps setara Rp 137rb/bln, Add-On Vidio Platinum Rp 39rb/3 bln, dan Oxygen Circle Rp 100rb.',
+    'Promo Nataru 2026 Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN (Pulau Jawa), Promo 12.12 300–400 Mbps, Vidio Platinum Rp 39rb/3 bln & Oxygen Circle Rp 100rb.',
   alternates: {
     canonical: '/promo',
   },
@@ -31,6 +32,7 @@ export default async function PromoPage() {
         overlayGradient="from-[#090E1A]/95 via-[#0F172A]/82 to-[#0F172A]/50"
       />
       <div className="oxy-container mt-10 space-y-12">
+        <PromoNataruSection variant="full" trackingPrefix="promo" />
         <Promo1212Section variant="full" trackingPrefix="promo" />
         <PromoCatalogClient promos={cms.promos} />
       </div>

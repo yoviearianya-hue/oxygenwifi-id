@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
         destination: '/promo-1212',
         permanent: true,
       },
+      {
+        source: '/promo/promo-nataru-2026-oxylite',
+        destination: '/promo-nataru-2026',
+        permanent: true,
+      },
     ];
   },
   async headers() {

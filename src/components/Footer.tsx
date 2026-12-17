@@ -87,6 +87,14 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
+                  href="/promo-nataru-2026"
+                  className="text-amber-300 font-semibold hover:text-[#FF6B24] transition-colors"
+                >
+                  Promo Nataru Oxylite (Rp 116rb)
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/promo-1212"
                   className="text-orange-300 font-semibold hover:text-[#FF6B24] transition-colors"
                 >
