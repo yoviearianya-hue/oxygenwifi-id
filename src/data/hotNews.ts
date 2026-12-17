@@ -9,6 +9,8 @@
  *    ke `public/sitemap.xml` dengan `<lastmod>` terbaru lalu jalankan build.
  */
 
+import type { HotNewsDiagramId } from '@/components/HotNewsDiagram';
+
 export const HOT_NEWS_CATEGORIES = [
   'Promo & Penawaran',
   'Panduan Pemasangan',
@@ -46,6 +48,7 @@ export interface HotNewsSection {
   id: string;
   heading: string;
   paragraphs: string[];
+  diagramId?: HotNewsDiagramId;
   bulletPoints?: string[];
   subsections?: HotNewsSubsection[];
   table?: HotNewsTable;
@@ -98,6 +101,502 @@ export interface HotNewsArticle {
 
 export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
   {
+    id: 'hn-021',
+    slug: 'arti-lampu-los-merah-pon-berkedip-modem-fiber-ont',
+    title: 'Lampu LOS Merah atau PON Berkedip pada Modem Fiber? Arti Indikator & Cek 5 Menit Sebelum Lapor Teknisi',
+    category: 'Panduan WiFi',
+    publishedDate: '2026-12-17',
+    updatedDate: '2026-12-17',
+    readTime: '7 menit baca',
+    excerpt:
+      'Internet fiber di rumah tiba-tiba mati dengan lampu LOS menyala merah atau PON terus berkedip? Kenali arti setiap indikator LED modem ONT, bedakan masalah patchcord dalam rumah vs kabel luar, serta langkah cek aman 5 menit sebelum menghubungi teknisi.',
+    targetKeyword: 'arti lampu los merah modem fiber ont',
+    secondaryKeywords: [
+      'lampu pon berkedip terus modem wifi',
+      'cara mengatasi lampu los merah berkedip',
+      'indikator lampu modem fiber optic',
+      'patchcord kuning fiber optic tertekuk',
+    ],
+    metaTitle: 'Lampu LOS Merah & PON Berkedip di Modem Fiber? Cek 5 Menit',
+    metaDescription:
+      'Modem fiber ONT berkedip merah LOS atau PON? Pahami arti semua lampu LED, bedakan gangguan dalam vs luar rumah, dan cek aman 5 menit sebelum lapor.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/products/product-stream-ultra.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt: 'Ilustrasi perangkat router dan modem fiber optic ONT modern dengan lampu indikator jaringan',
+    isFeatured: true,
+    tawkContextLabel: 'Konsultasi Cek Jalur Alternatif ODP Oxygen.id via Live Chat',
+    midCtaHeading: 'Sering Mengalami Gangguan Kabel Optik & Ingin Cek Jalur Alternatif?',
+    midCtaDescription:
+      'Jika lokasi rumah Anda membutuhkan jalur fiber cadangan atau ingin membandingkan kesiapan port ODP Oxygen.id, tim kami siap mengecek alamat Anda real-time via Live Chat atau ukur dulu kebutuhan Mbps di Kalkulator WiFi.',
+    ctaHeading: 'Butuh Pengecekan Titik ODP Fiber Oxygen.id di Alamat Rumah Anda?',
+    ctaDescription:
+      'Kirim nama jalan, RT/RW, atau pin sharelock rumah Anda melalui Live Chat atau WhatsApp resmi 0817 9088 885 untuk verifikasi ketersediaan jalur fiber optik Oxygen.id secara real-time.',
+    ctaPrimaryLabel: 'Cek Ketersediaan ODP via Live Chat',
+    ctaSecondaryHref: '/faq-pemasangan',
+    ctaSecondaryLabel: 'Baca FAQ Pemasangan & ONT',
+    contentSections: [
+      {
+        id: 'tabel-diagnostik-lampu-led-ont',
+        heading: 'Ringkasan Cepat: Tabel Diagnostik 6 Lampu Indikator Modem Fiber (ONT)',
+        paragraphs: [
+          'Ketika WiFi di rumah mendadak tidak bisa membuka halaman web padahal sinyal WiFi di ponsel tampak penuh, langkah pertama yang paling informatif bukanlah langsung mencabut semua kabel, melainkan membaca pola lampu LED di bagian depan modem fiber (ONT — Optical Network Terminal). Enam indikator berikut hadir di hampir seluruh modem fiber rumahan (seperti ZTE, Huawei, FiberHome, maupun Nokia) dan langsung memberi petunjuk di segmen mana gangguan terjadi:',
+        ],
+        diagramId: 'ont-led-status',
+        table: {
+          caption: 'Panduan cepat membaca arti warna dan pola kedip 6 lampu indikator utama modem ONT',
+          headers: ['Lampu LED', 'Kondisi Normal', 'Arti Saat Gangguan', 'Langkah Cek Pertama'],
+          rows: [
+            [
+              'POWER',
+              'Hijau menyala diam',
+              'Mati total atau berkedip redup → adaptor longgar, rusak, atau stopkontak bermasalah',
+              'Pastikan colokan adaptor kencang dan uji di stopkontak lain yang aktif',
+            ],
+            [
+              'PON',
+              'Hijau menyala diam (terautentikasi ke OLT)',
+              'Berkedip terus > 3 menit atau mati → modem gagal sinkronisasi/registrasi ke server OLT',
+              'Restart modem 30 detik; bila tetap berkedip, kemungkinan ada gangguan area atau profil OLT',
+            ],
+            [
+              'LOS',
+              'Mati total (tidak menyala)',
+              'Merah diam atau merah berkedip → Loss of Signal (cahaya optik terputus atau redaman terlalu tinggi)',
+              'Periksa kabel tipis kuning (patchcord) agar tidak tertekuk tajam atau tertarik lepas',
+            ],
+            [
+              'LAN (1–4)',
+              'Hijau diam/berkedip cepat saat kabel LAN terpasang',
+              'Mati saat PC/Access Point menyala → kabel UTP/RJ45 longgar atau pin konektor rusak',
+              'Cabut-pasang ulang konektor RJ45 atau coba pindahkan ke port LAN lain',
+            ],
+            [
+              '2.4G / 5G (WLAN)',
+              'Hijau/biru menyala atau berkedip saat ada trafik',
+              'Mati total → fitur WiFi tidak sengaja tertekan mati lewat tombol fisik WLAN di sisi modem',
+              'Tekan tombol WLAN/WiFi di bodi modem selama 2–3 detik (bukan tombol lubang jarum Reset)',
+            ],
+            [
+              'INET / INTERNET',
+              'Hijau menyala atau berkedip saat dipakai',
+              'Mati atau merah saat PON hijau → sesi PPPoE/DHCP terputus atau masa aktif/tagihan terisolir',
+              'Cek status tagihan/masa aktif layanan dan lakukan reboot ONT selama 30 detik',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'beda-los-merah-dalam-rumah-vs-luar-rumah',
+        heading: 'Membedakan Penyebab LOS Merah di Dalam Rumah vs Gangguan Kabel Luar',
+        paragraphs: [
+          'Lampu LOS (Loss of Signal) menyala merah—baik menyala diam maupun berkedip terus-menerus—menandakan sensor optik di dalam modem tidak menerima pulsa cahaya yang memadai dari sentral jaringan. Pada banyak kasus, perbedaan antara merah diam dan merah berkedip bergantung pada merek chip ONT: sebagian merek memakai merah berkedip untuk sinyal putus total dan merah diam untuk redaman sangat tinggi (di luar ambang baca), namun keduanya mengarah pada gangguan fisik serat optik.',
+          'Sebelum melapor, ada baiknya memahami dua sumber lokasi kerusakan yang paling sering terjadi di lapangan:',
+        ],
+        subsections: [
+          {
+            heading: '1. Gangguan di Sisi Dalam Rumah (Sering Bisa Dicek Sendiri dalam Menit)',
+            paragraphs: [
+              'Perhatikan kabel tipis berwarna kuning (patchcord fiber) yang menghubungkan kotak kecil putih di dinding (roset optik) ke port hijau di bagian belakang/bawah modem. Inti kabel tersebut adalah serat kaca setipis rambut. Jika modem baru saja digeser saat membersihkan debu, terhimpit kaki meja, tertekuk membentuk sudut siku di bawah 3 cm, atau tergigit hewan peliharaan, cahaya laser langsung bocor sehingga lampu LOS berubah merah.',
+              'Selain tekukan, konektor warna hijau (SC/APC) yang sedikit tertarik keluar hingga tidak terkunci rapat ("klik") atau terkena debu tebal pada ujung pin putihnya juga kerap menaikkan redaman sinyal secara mendadak.',
+            ],
+          },
+          {
+            heading: '2. Gangguan di Sisi Luar Rumah (Wajib Penanganan Teknisi Lapangan)',
+            paragraphs: [
+              'Jika patchcord kuning di dalam rumah terlihat utuh, melingkar rapi tanpa lipatan, dan konektornya terpasang kencang, besar kemungkinan titik putusnya berada di luar bangunan. Penyebab yang umum meliputi kabel hitam dropcore dari tiang tertimpa dahan pohon saat angin kencang, tersangkut truk tinggi di jalan kompleks, sambungan port di kotak ODP/FAT mengendur, atau adanya pemeliharaan jaringan terpusat di wilayah tersebut.',
+              'Untuk memahami bagaimana jalur distribusi luar dari tiang ke rumah bekerja dan mengapa kesehatan port ODP sangat krusial, Anda dapat membaca panduan kami mengenai [[cara cek jalur ODP fiber optic sebelum pasang WiFi|/hot-news/cara-cek-jalur-odp-fiber-optic-sebelum-pasang-wifi]].',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'checklist-aman-cek-5-menit-sebelum-lapor',
+        heading: 'Checklist Aman Cek 5 Menit Sebelum Menghubungi Teknisi ISP',
+        paragraphs: [
+          'Lakukan empat langkah pemeriksaan aman berikut secara berurutan. Selain sering kali langsung memulihkan koneksi untuk kendala ringan, hasil pengecekan ini juga mempercepat diagnosis saat Anda melapor ke tim dukungan teknis:',
+        ],
+        bulletPoints: [
+          'Reboot aman 30 detik: matikan saklar daya modem ONT (atau cabut adaptornya), tunggu penuh 30–60 detik agar kapasitor dan sesi jaringan benar-benar kosong, lalu nyalakan kembali dan amati lampu PON/LOS selama 2–3 menit.',
+          'Periksa adaptor & kelonggaran kabel: pastikan adaptor listrik terpasang kokoh dan tidak berbau hangus, serta periksa apakah ujung konektor hijau SC/APC pada modem dan kotak roset dinding terpasang rata tanpa tertekuk tajam.',
+          'Keselamatan mata — JANGAN menatap ujung serat optik: apabila Anda melepas konektor patchcord untuk mengecek posisinya, jangan pernah mengarahkan ujung kabel fiber atau lubang port optik ke mata karena sinar laser inframerah (1310/1490 nm) tidak kasatmata namun dapat mencederai retina.',
+          'DILARANG menusuk lubang kecil Reset (pinhole): menekan tombol Reset dengan jarum lebih dari 5–10 detik akan mengembalikan modem ke setelan pabrik dan menghapus konfigurasi VLAN, PPPoE, serta SSID sehingga koneksi justru gagal menyala meski kabel sudah diperbaiki.',
+        ],
+        callout: {
+          label: 'Tips Saat Melapor ke Layanan Pelanggan',
+          text: 'Ambil satu foto jelas panel lampu indikator ONT yang menyala dan catat jam mulainya gangguan. Laporan yang menyertakan status lampu (misalnya "POWER hijau, PON mati, LOS merah berkedip setelah angin kencang") membantu tim NOC langsung menentukan apakah cukup remote reset atau harus mengirim tim penyambung kabel (splicer).',
+          tone: 'sky',
+        },
+      },
+      {
+        id: 'kapan-lapor-teknisi-vs-cek-jalur-alternatif',
+        heading: 'Kapan Harus Menunggu Teknisi vs Kapan Mulai Mengecek Jalur Alternatif?',
+        paragraphs: [
+          'Apabila lampu LOS merah atau PON berkedip hanya terjadi sesekali akibat kejadian tak terduga seperti pohon tumbang atau pengerjaan jalan umum, melapor melalui tiket resmi provider Anda saat ini tentu adalah langkah utama yang tepat. Setiap infrastruktur kabel udara di perkotaan bisa sesekali menghadapi faktor eksternal dan membutuhkan waktu penyambungan ulang di lapangan.',
+          'Namun apabila pola LOS berulang berkali-kali dalam sebulan tanpa penyelesaian jangka panjang—atau pekerjaan WFH dan usaha rumah Anda menuntut koneksi cadangan yang konsisten—tidak ada salahnya mulai mengecek kesiapan jalur alternatif di lingkungan Anda. Anda dapat mempelajari prosedur pemasangan standar dan kebijakan perangkat ONT pada [[halaman FAQ pemasangan resmi OxygenWiFi.id|/faq-pemasangan]] atau menjelajahi ragam tips jaringan lainnya di [[indeks artikel Hot News OxygenWiFi.id|/hot-news]].',
+          'Bila Anda ingin mengetahui apakah titik ODP jaringan 100% fiber optik Oxygen.id tersedia di dekat rumah Anda sebagai pilihan utama maupun jalur pengganti, cukup kirim alamat lengkap atau sharelock via Live Chat website atau WhatsApp resmi 0817 9088 885 agar tim kami membantu pengecekan secara real-time.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apa beda lampu LOS merah menyala diam dan merah berkedip pada modem ONT?',
+        answer:
+          'Keduanya menunjukkan gangguan penerimaan cahaya fiber optik (Loss of Signal). Tergantung merek modem ONT, merah berkedip umumnya menandakan sinyal cahaya putus total, sedangkan merah diam sering muncul saat redaman cahaya terlalu tinggi atau kabel tertekuk parah. Langkah awal keduanya sama: cek jalur patchcord dalam rumah dan reboot 30 detik sebelum melapor.',
+      },
+      {
+        question: 'Kenapa lampu PON berkedip hijau terus-menerus walaupun lampu LOS tidak menyala merah?',
+        answer:
+          'Lampu PON yang berkedip terus tanpa menyala diam menandakan kabel optik masih menerima sinyal fisik, tetapi modem gagal menyelesaikan proses registrasi/autentikasi dengan perangkat OLT di sentral. Penyebabnya bisa berupa gangguan sementara di server area, perubahan profil jaringan, atau redaman yang berada di ambang batas.',
+      },
+      {
+        question: 'Apakah aman membersihkan ujung konektor kabel fiber kuning sendiri memakai tisu biasa?',
+        answer:
+          'Tidak disarankan. Tisu biasa atau jari tangan meninggalkan serat halus dan minyak yang justru memperburuk redaman optik dan dapat menggores permukaan ferrule keramik. Teknisi menggunakan alat pembersih optik khusus (one-click cleaner). Cukup pastikan konektor terpasang rapat tanpa menyentuh ujung keramik putihnya.',
+      },
+      {
+        question: 'Apa yang terjadi jika saya terlanjur menekan tombol lubang Reset pada modem fiber?',
+        answer:
+          'Menekan tombol Reset jarum menghapus pengaturan jaringan (VLAN/PPPoE/TR-069) dan mengembalikan nama serta sandi WiFi ke default di stiker bawah modem. Akibatnya lampu INET biasanya padam meski kabel fiber sehat, sehingga Anda perlu menghubungi layanan pelanggan ISP untuk konfigurasi ulang secara remote atau kunjungan teknisi.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ Pemasangan & Ketentuan Perangkat ONT',
+        description: 'Pelajari prosedur instalasi, peminjaman modem ONT, dan dukungan teknis resmi.',
+      },
+      {
+        href: '/hot-news/cara-cek-jalur-odp-fiber-optic-sebelum-pasang-wifi',
+        label: 'Cara Cek Jalur ODP Fiber Optic Sebelum Pasang WiFi',
+        description: 'Pahami peran kotak ODP/FAT, jarak kabel ideal, dan pengaruh redaman sinyal dBm.',
+      },
+      {
+        href: '/hot-news',
+        label: 'Semua Panduan & Hot News OxygenWiFi.id',
+        description: 'Jelajahi kumpulan panduan optimasi WiFi rumah, troubleshooting, dan promo resmi.',
+      },
+    ],
+  },
+  {
+    id: 'hn-022',
+    slug: 'fiber-optic-tahan-hujan-petir-tips-modem-ont',
+    title: 'Kenapa WiFi Fiber Optic Lebih Tahan Hujan Deras & Petir Dibanding Kabel Tembaga? Tips Amankan Modem ONT',
+    category: 'Teknologi & Jaringan',
+    publishedDate: '2026-12-17',
+    updatedDate: '2026-12-17',
+    readTime: '6 menit baca',
+    excerpt:
+      'Memasuki puncak musim hujan Desember di Jakarta dan kota besar, kenapa jaringan fiber optic cenderung lebih stabil daripada sinyal nirkabel atau kabel tembaga—dan bagian mana di modem ONT yang tetap rawan saat petir menyambar?',
+    targetKeyword: 'wifi fiber optic tahan hujan dan petir',
+    secondaryKeywords: [
+      'tips amankan modem ont saat petir',
+      'kenapa internet lemot saat hujan deras',
+      'mini ups dc 12v untuk modem wifi',
+      'perbedaan kabel fiber optic dan tembaga saat badai',
+    ],
+    metaTitle: 'WiFi Fiber Tahan Hujan & Petir? Ini Sains & Tips Modem ONT',
+    metaDescription:
+      'Puncak musim hujan Desember bikin koneksi HP drop? Pahami kenapa kabel kaca fiber optic lebih tahan badai, bagian ONT yang rentan petir, dan 5 tips aman.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/banners/hero-main-bg.webp',
+    coverWidth: 1280,
+    coverHeight: 714,
+    coverAlt: 'Ilustrasi jaringan kabel fiber optik tahan cuaca hujan deras dengan sistem proteksi modem ONT rumah',
+    isFeatured: false,
+    tawkContextLabel: 'Konsultasi Paket WiFi Fiber Optic & Cek Titik ODP Rumah',
+    midCtaHeading: 'Ingin Koneksi Rumah Lebih Stabil Menghadapi Musim Hujan?',
+    midCtaDescription:
+      'Hitung dulu kapasitas Mbps yang ideal untuk seluruh anggota keluarga lewat Kalkulator WiFi, atau tanyakan ketersediaan jalur fiber optik Oxygen.id di lokasi Anda via Live Chat.',
+    ctaHeading: 'Cek Ketersediaan Jalur 100% Fiber Optic Oxygen.id di Alamat Anda',
+    ctaDescription:
+      'Pastikan jalur ODP fiber optik tersedia di lingkungan rumah Anda melalui Live Chat atau WhatsApp resmi 0817 9088 885, dan hitung estimasi kebutuhan kecepatan rumah lewat Kalkulator WiFi.',
+    ctaPrimaryLabel: 'Cek Jalur Fiber via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Hitung di Kalkulator WiFi',
+    contentSections: [
+      {
+        id: 'kenapa-hujan-deras-bikin-koneksi-drop',
+        heading: 'Puncak Musim Hujan Desember: Mengapa Sinyal HP Kerap Drop Sementara Fiber Lebih Stabil?',
+        paragraphs: [
+          'Setiap memasuki pertengahan hingga akhir Desember di Jakarta, Bodetabek, Bandung, dan kota-kota besar lain di Indonesia, hujan lebat disertai kilat sore hari kerap menjadi pengganggu rapat kerja daring. Pengguna yang mengandalkan tethering seluler atau koneksi nirkabel luar ruang hampir pasti pernah melihat indikator sinyal tiba-tiba melemah, kecepatan melambat, dan video call berubah patah-patah begitu langit mendung gelap.',
+          'Di sisi lain, banyak rumah tangga yang telah beralih ke jaringan 100% fiber optik (FTTH) merasakan pengalaman yang jauh lebih tenang: selama listrik rumah tidak padam dan tidak ada dahan pohon yang secara fisik memutus kabel udara, laju unduh maupun unggah cenderung tetap konsisten di tengah hujan deras. Mengapa hal ini bisa terjadi? Jawabannya terletak pada fisika media penghantar datanya.',
+        ],
+      },
+      {
+        id: 'sains-sederhana-fiber-vs-tembaga-vs-seluler',
+        heading: 'Sains Sederhana: Perbandingan Kabel Fiber Optic, Kabel Tembaga, dan Sinyal Seluler Saat Badai',
+        paragraphs: [
+          'Kabel fiber optik modern mengalirkan informasi dalam bentuk pulsa cahaya melalui inti kaca silika ultra-murni yang bersifat dielektrik (non-konduktor listrik). Karena terlindung di dalam selubung kedap air dan tidak memancarkan gelombang radio di udara terbuka, air hujan tidak menyerap sinyal cahayanya, dan sambaran petir di dekat tiang tidak menginduksi lonjakan arus listrik melalui serat kacanya.',
+          'Bandingkan karakter tiga media koneksi utama yang biasa dipakai di rumah tangga Indonesia melalui diagram dan tabel berikut:',
+        ],
+        diagramId: 'fiber-vs-copper-storm',
+        table: {
+          caption: 'Perbandingan ketahanan cuaca dan risiko kelistrikan antara fiber optik, kabel tembaga, dan sinyal seluler',
+          headers: ['Aspek Ketahanan', 'Kabel Fiber Optic (FTTH)', 'Kabel Tembaga (Coaxial / DSL)', 'Sinyal Seluler / Nirkabel'],
+          rows: [
+            [
+              'Media Penghantar Data',
+              'Pulsa cahaya di dalam serat kaca dielektrik',
+              'Sinyal arus listrik di dalam kawat logam tembaga',
+              'Gelombang radio di udara terbuka (BTS ke perangkat)',
+            ],
+            [
+              'Ketahanan Terhadap Rain Fade (Redaman Hujan)',
+              'Tinggi — sinyal cahaya tertutup di dalam selubung kabel, tidak terpengaruh hujan langsung',
+              'Sedang — rentan rembesan air pada sambungan/splitter luar yang memicu korosi & noise',
+              'Lebih sensitif — hujan lebat menyerap gelombang frekuensi tinggi + lonjakan trafik pengguna indoor',
+            ],
+            [
+              'Risiko Lonjakan Petir Lewat Jalur Data',
+              'Sangat rendah di serat kaca (non-konduktor); tetap waspada jalur listrik PLN',
+              'Lebih tinggi — kabel logam dapat menghantarkan induksi tegangan ke port modem',
+              'Tidak melalui kabel data, namun tower BTS berisiko terdampak gangguan listrik wilayah',
+            ],
+            [
+              'Kestabilan Kecepatan Saat Jam Sibuk Hujan',
+              'Cenderung konsisten sepanjang jalur ODP & listrik rumah aman',
+              'Mudah fluktuatif bila sambungan basah atau terjadi interferensi elektromagnetik',
+              'Mudah turun karena semua orang berteduh dan memakai kuota seluler bersamaan',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Catatan Objektif',
+          text: 'Tahan terhadap hujan dan induksi elektromagnetik bukan berarti jaringan fiber kebal dari segala gangguan. Gangguan fisik seperti dahan pohon tumbang menimpa kabel udara, banjir di gardu distribusi, atau pemadaman listrik lokal tetap dapat memengaruhi layanan. Memahami kondisi titik tiang terdekat membantu mitigasi sejak awal — lihat panduan [[cara cek jalur ODP fiber optic sebelum pasang WiFi|/hot-news/cara-cek-jalur-odp-fiber-optic-sebelum-pasang-wifi]].',
+          tone: 'emerald',
+        },
+      },
+      {
+        id: 'titik-tetap-rentan-adaptor-listrik-ont',
+        heading: 'Bagian yang Tetap Rentan Saat Petir di Rumah Pelanggan Fiber: Adaptor Listrik & Port LAN',
+        paragraphs: [
+          'Kesalahpahaman paling umum pada pemilik rumah berlangganan fiber optik adalah mengira modem ONT aman sepenuhnya dari petir hanya karena kabel datanya terbuat dari kaca. Faktanya, modem ONT tetap membutuhkan listrik AC dari stopkontak PLN melalui adaptor DC 12V, dan sering terhubung via kabel tembaga LAN (UTP) ke PC desktop, Smart TV, atau kamera CCTV luar ruang.',
+          'Ketika petir menyambar dekat jaringan distribusi listrik perumahan, lonjakan tegangan sesaat (power surge) dapat merambat cepat melalui instalasi listrik PLN—terutama pada rumah yang stopkontaknya belum memiliki sistem pembumian (grounding) memadai. Lonjakan inilah yang paling sering membuat adaptor ONT mati mendadak atau merusak komponen daya di dalam modem meski kabel fiber kacanya sama sekali tidak tersentuh arus.',
+          'Risiko kedua datang dari kabel LAN panjang yang ditarik menempel dinding luar menuju kamera CCTV atau ruang kerja terpisah tanpa pelindung lonjakan, karena kabel UTP tetap berbahan logam tembaga.',
+        ],
+      },
+      {
+        id: 'lima-langkah-melindungi-modem-ont-musim-hujan',
+        heading: '5 Langkah Praktis Melindungi Modem ONT Selama Musim Hujan & Petir',
+        paragraphs: [
+          'Agar perangkat jaringan di rumah awet dan agenda WFH tidak langsung terputus saat listrik berkedip di tengah hujan deras, terapkan lima kebiasaan sederhana berikut:',
+        ],
+        bulletPoints: [
+          'Gunakan stopkontak dengan Surge Protector (pelindung lonjakan arus) berstandar SNI untuk mencolokkan adaptor ONT dan router tambahan, alih-alih stopkontak cabang tipis tanpa proteksi.',
+          'Pertimbangkan Mini UPS DC 12V khusus modem/router (tersedia luas di pasaran dengan harga terjangkau): selain menstabilkan tegangan DC, baterai cadangannya menjaga modem ONT tetap menyala 2–5 jam ketika listrik PLN padam singkat saat badai.',
+          'Jauhkan modem dan adaptor dari titik rembesan jendela, talang air, atau lantai rendah yang rawan tampias hujan agar kelembapan tidak memicu korsleting.',
+          'Jaga ruang sirkulasi udara di sekitar bodi ONT: jangan menumpuk kain, kardus, atau meletakkan modem di dalam laci tertutup rapat karena suhu lembap bercampur panas memperpendek umur adaptor.',
+          'Bila terjadi badai petir ekstrem tepat di atas kawasan rumah dan Anda belum memakai surge protector atau Mini UPS, mencabut sementara steker adaptor ONT dari stopkontak dinding adalah tindakan pencegahan paling aman.',
+        ],
+        subsections: [
+          {
+            heading: 'Siapkan Kapasitas Jaringan Fiber yang Lega untuk Aktivitas Indoor Saat Musim Hujan',
+            paragraphs: [
+              'Saat hujan deras turun sepanjang sore hingga malam, hampir seluruh anggota keluarga cenderung beraktivitas di dalam rumah secara bersamaan—rapat online, belajar daring, hingga menonton Smart TV. Anda dapat meninjau pilihan layanan 100% fiber optik di [[beranda resmi OxygenWiFi.id|/]] lalu mengukur estimasi Mbps yang paling pas untuk beban rumah Anda melalui [[Kalkulator Kecepatan WiFi interaktif|/kalkulator-wifi]]. Untuk mengecek ketersediaan titik ODP terdekat di lingkungan Anda secara langsung, tim kami siap membantu lewat Live Chat maupun WhatsApp resmi 0817 9088 885.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah hujan deras otomatis membuat kecepatan WiFi fiber optik menurun?',
+        answer:
+          'Secara umum tidak. Sinyal data pada kabel fiber optik berupa pulsa cahaya yang tertutup rapat di dalam serat kaca dan lapisan pelindung kabel, sehingga tidak mengalami redaman udara akibat tetesan hujan (rain fade) seperti sinyal seluler atau antena nirkabel luar ruang.',
+      },
+      {
+        question: 'Jika kabel fiber terbuat dari kaca, mengapa modem WiFi tetap bisa rusak saat ada petir?',
+        answer:
+          'Kerusakan modem ONT saat badai petir hampir selalu berasal dari lonjakan tegangan listrik (power surge) yang masuk melalui kabel daya PLN pada stopkontak rumah, atau induksi dari kabel tembaga LAN luar ruang—bukan dari kabel serat optik kacanya.',
+      },
+      {
+        question: 'Apakah Mini UPS DC 12V aman digunakan terus-menerus pada modem ONT fiber?',
+        answer:
+          'Ya, selama spesifikasi voltase (umumnya 12V DC) dan kapasitas arus (minimal sesuai label adaptor bawaan ONT, misalnya 1A atau 1,5A/2A) cocok. Mini UPS DC membantu menjaga WiFi tetap aktif saat mati lampu singkat sekaligus melindungi adaptor dari fluktuasi tegangan.',
+      },
+      {
+        question: 'Apakah saya harus mematikan modem ONT setiap kali turun hujan biasa?',
+        answer:
+          'Untuk hujan biasa tanpa badai petir berat, Anda tidak perlu mematikan modem—terutama jika adaptor sudah terpasang pada stopkontak berpelindung lonjakan (surge protector) atau Mini UPS. Mencabut daya sementara hanya disarankan saat terjadi petir sangat dekat dan stopkontak rumah belum dilengkapi grounding/proteksi.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/',
+        label: 'Beranda Resmi OxygenWiFi.id (100% Fiber Optic)',
+        description: 'Lihat ringkasan layanan internet fiber unlimited tanpa FUP untuk rumah & apartemen.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kebutuhan Kecepatan WiFi Rumah',
+        description: 'Hitung kebutuhan Mbps ideal saat seluruh keluarga beraktivitas indoor di musim hujan.',
+      },
+      {
+        href: '/hot-news/cara-cek-jalur-odp-fiber-optic-sebelum-pasang-wifi',
+        label: 'Cara Cek Jalur ODP Fiber Optic Sebelum Pasang WiFi',
+        description: 'Ketahui pentingnya jarak kabel dropcore dan kesiapan port ODP di depan rumah Anda.',
+      },
+    ],
+  },
+  {
+    id: 'hn-023',
+    slug: 'cara-aman-daftar-wifi-refund-100-persen-oxygen-circle',
+    title: 'Cara Aman Daftar WiFi Tanpa Takut Penipuan: Verifikasi Sales Resmi, Bayar VA/QRIS, Refund 100% & Bonus Oxygen Circle',
+    category: 'Promo & Penawaran',
+    publishedDate: '2026-12-17',
+    updatedDate: '2026-12-17',
+    readTime: '6 menit baca',
+    excerpt:
+      'Masih ragu mendaftar WiFi secara online karena takut modus transfer ke rekening pribadi atau pemasangan batal tanpa refund? Pelajari 4 tanda jalur resmi OxygenWiFi.id, cara bayar VA/QRIS, Jaminan Refund 100%, serta alur klaim Oxygen Circle Rp 100rb dan 14 hari terakhir Promo 12.12.',
+    targetKeyword: 'cara aman daftar wifi oxygen resmi',
+    secondaryKeywords: [
+      'verifikasi sales resmi oxygen wifi',
+      'jaminan refund 100 persen pasang wifi gagal',
+      'cara klaim bonus oxygen circle mgm 100 ribu',
+      'cara bayar resmi oxygen.id va qris',
+    ],
+    metaTitle: 'Cara Aman Daftar WiFi Resmi, Refund 100% & Oxygen Circle',
+    metaDescription:
+      'Ragu daftar WiFi online? Cek tanda sales resmi Oxygen.id, bayar aman lewat VA/QRIS, garansi refund 100%, bonus Oxygen Circle Rp 100rb & Promo 12.12.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/banners/banner-oxygen-circle.webp',
+    coverWidth: 1280,
+    coverHeight: 714,
+    coverAlt: 'Ilustrasi pendaftaran aman OxygenWiFi.id, pembayaran resmi VA dan QRIS, garansi refund 100 persen, dan program Oxygen Circle',
+    isFeatured: false,
+    tawkContextLabel: 'Verifikasi Pendaftaran Resmi, Refund 100% & Klaim Oxygen Circle / Promo 12.12',
+    midCtaHeading: 'Ingin Cek Titik ODP & Daftar Melalui Kanal Resmi Tanpa Rasa Waswas?',
+    midCtaDescription:
+      'Mulai percakapan langsung melalui Live Chat website ini atau WhatsApp resmi Yovi Oxygen (0817 9088 885) untuk verifikasi alamat, simulasi paket di Kalkulator WiFi, hingga klaim bonus Oxygen Circle.',
+    ctaHeading: 'Daftar Aman Lewat Kanal Resmi Sebelum Periode Promo 31 Desember 2026 Berakhir',
+    ctaDescription:
+      'Verifikasi ketersediaan ODP alamat Anda secara real-time melalui Live Chat atau WhatsApp resmi 0817 9088 885, lengkap dengan pembayaran resmi VA/QRIS dan Jaminan Pengembalian Dana 100%.',
+    ctaPrimaryLabel: 'Verifikasi Alamat & Daftar via Live Chat',
+    ctaSecondaryHref: '/promo-1212',
+    ctaSecondaryLabel: 'Lihat Promo 12.12 (s.d. 31 Des)',
+    contentSections: [
+      {
+        id: 'empat-tanda-jalur-pendaftaran-resmi',
+        heading: 'Checklist 4 Tanda Jalur Pendaftaran Resmi OxygenWiFi.id Sebelum Anda Mengirim Data',
+        paragraphs: [
+          'Kekhawatiran calon pelanggan saat hendak mendaftar pemasangan WiFi secara online sangat wajar. Di media sosial dan grup perumahan, kerap beredar penawaran tarif tidak masuk akal dari oknum tidak dikenal yang meminta uang muka ke rekening pribadi sebelum lokasi dicek. Untuk melindungi diri Anda, pastikan keempat identitas jalur resmi OxygenWiFi.id berikut terpenuhi sebelum melanjutkan proses pendaftaran:',
+        ],
+        bulletPoints: [
+          'Identitas korporasi jelas: layanan resmi berada di bawah naungan Oxygen.id — Powered by MoraRepublic (PT Ekamas Mora Republik Tbk) dengan alamat kantor pusat terverifikasi di Cervino Village, Jl. KH Abdullah Syafei No.27, Tebet, Jakarta Selatan 12820.',
+          'Kanal komunikasi resmi terpusat: konsultasi pendaftaran, pengecekan titik ODP real-time, dan klaim referral dilayani langsung melalui Live Chat di situs oxygenwifi.id serta nomor WhatsApp resmi Yovi Oxygen 0817 9088 885.',
+          'Verifikasi ODP dilakukan terlebih dahulu: sales resmi selalu meminta alamat lengkap atau pin sharelock untuk mengecek ketersediaan port fiber di lingkungan Anda sebelum menerbitkan rincian tagihan resmi.',
+          'Penerbitan Nomor ID Pelanggan resmi sebelum pembayaran: setiap pendaftar yang lolos pengecekan area akan menerima ID Pelanggan terdaftar yang digunakan sebagai nomor tujuan pembayaran di kanal perusahaan.',
+        ],
+      },
+      {
+        id: 'panduan-pembayaran-resmi-vs-red-flag-penipuan',
+        heading: 'Pembayaran Resmi (VA Bank, QRIS, E-Wallet, Ritel) vs Red Flag Penipuan',
+        paragraphs: [
+          'Aturan emas paling sederhana agar transaksi pendaftaran internet Anda selalu aman adalah memperhatikan nama penerima pembayaran. Seluruh tagihan perdana maupun iuran bulanan Oxygen.id dibayarkan lewat kanal terintegrasi atas nama perusahaan—meliputi Virtual Account Bank (BCA, Mandiri, BNI, BRI, Permata), QRIS resmi, E-Wallet (GoPay, OVO, DANA, ShopeePay), hingga gerai ritel modern (Alfamart, Alfamidi, Indomaret). Anda dapat melihat daftar lengkap kanal serta langkah verifikasinya pada [[halaman panduan resmi Info Cara Bayar OxygenWiFi.id|/bantuan/cara-bayar]].',
+          'Sebaliknya, anggap sebagai tanda bahaya (red flag) apabila ada pihak yang mendesak Anda mentransfer biaya instalasi, biaya deposit, atau promo Advance Payment ke rekening bank atas nama perorangan atau menjanjikan "aktivasi cepat tanpa ID Pelanggan". Jangan pernah mengirim uang ke rekening pribadi siapa pun dalam proses pendaftaran internet resmi.',
+        ],
+        callout: {
+          label: 'Jaminan Pengembalian Dana 100% Tanpa Potongan',
+          text: 'Bagaimana jika Anda sudah membayar lewat kanal resmi setelah verifikasi awal, namun pada hari kunjungan teknisi ternyata ada kendala lapangan yang membuat kabel fiber tidak dapat dipasang? OxygenWiFi.id menerapkan kebijakan Jaminan Pengembalian Dana 100% tanpa potongan (diproses maksimal 14 hari kerja). Rincian syarat dan alur pengajuannya tercantum transparan di [[halaman FAQ Pemasangan & Ketentuan ONT|/faq-pemasangan]].',
+          tone: 'emerald',
+        },
+      },
+      {
+        id: 'panduan-klaim-oxygen-circle-mgm-100-ribu',
+        heading: 'Panduan Lengkap Program MGM Oxygen Circle (Potongan Rp 100.000 — s.d. 31 Desember 2026)',
+        paragraphs: [
+          'Bagi Anda yang sudah menjadi pelanggan aktif atau sedang mendaftar bersama tetangga satu kompleks maupun satu lantai apartemen, tersedia program resmi Oxygen Circle (Member Get Member / MGM) yang masih berlaku hingga 31 Desember 2026. Setiap kali tetangga atau teman yang Anda rekomendasikan berhasil terpasang dan aktif, Anda berhak memperoleh potongan tagihan sebesar Rp 100.000 per referensi.',
+          'Ikuti alur 4 langkah resmi berikut agar pencatatan referral Anda tervalidasi rapi (info lengkap kampanye juga tersedia di [[halaman detail Program Oxygen Circle MGM|/promo/oxygen-circle-mgm]]):',
+        ],
+        diagramId: 'oxygen-circle-4-steps',
+        table: {
+          caption: 'Tabel 4 langkah resmi klaim bonus potongan tagihan Rp 100.000 Program Oxygen Circle (s.d. 31 Des 2026)',
+          headers: ['Tahap', 'Aksi yang Dilakukan', 'Data yang Perlu Disiapkan'],
+          rows: [
+            [
+              'Langkah 1',
+              'Hubungi WhatsApp resmi Yovi Oxygen di 0817 9088 885 atau buka Live Chat di website oxygenwifi.id',
+              'Sampaikan bahwa Anda ingin mendaftarkan referral Program Oxygen Circle beserta ID Pelanggan Anda',
+            ],
+            [
+              'Langkah 2',
+              'Lengkapi data kontak calon pelanggan (tetangga, kerabat, atau rekan kerja) yang direkomendasikan',
+              'Nama lengkap teman, nomor WhatsApp aktif, alamat email aktif, dan alamat/sharelock lokasi pasang',
+            ],
+            [
+              'Langkah 3',
+              'Sertakan bukti komunikasi rekomendasi agar sistem referral tercatat valid sejak awal pendaftaran',
+              'Siapkan tangkapan layar (screenshot) chat rekomendasi Anda dengan teman yang bersangkutan',
+            ],
+            [
+              'Langkah 4',
+              'Kirim data referral ke tim resmi dan pantau proses cek ODP hingga jadwal instalasi teknisi',
+              'Setelah teman berhasil terpasang & aktif sesuai syarat program, potongan tagihan Rp 100.000 diproses',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'tenggat-14-hari-terakhir-promo-12-12-dan-vidio',
+        heading: 'Catatan Penting: 14 Hari Terakhir Promo 12.12 (8–31 Des 2026) & Add-On Vidio Platinum',
+        paragraphs: [
+          'Per hari ini (17 Desember 2026), hanya tersisa 14 hari kalender menuju batas akhir pemesanan Promo 12.12 Oxygen.id pada 31 Desember 2026. Bagi penghuni rumah tapak yang ingin mengunci kecepatan tinggi tanpa FUP dengan biaya efektif paling hemat, Anda masih bisa memilih skema Advance Payment pada [[halaman resmi Promo 12.12|/promo-1212]]: Bayar 3 Gratis 1 (4 bulan aktif: Stream 300 Mbps Rp 827.027 sebelum PPN / estimasi Rp 918.000 after PPN 11%; Stream 400 Mbps Rp 962.162 sebelum PPN / estimasi Rp 1.068.000 after PPN 11%) atau Bayar 12 Gratis 12 (24 bulan aktif: Stream 300 Mbps Rp 3.308.108 sebelum PPN setara Rp 137.838/bln, estimasi Rp 3.672.000 after PPN atau Rp 153.000/bln; Stream 400 Mbps Rp 3.848.649 sebelum PPN setara Rp 160.360/bln, estimasi Rp 4.272.000 after PPN atau Rp 178.000/bln).',
+          'Peserta pendaftaran di periode Desember 2026 ini juga dapat menambahkan paket hiburan Add-On Vidio Platinum hanya Rp 39.000 untuk 3 bulan sebelum PPN (estimasi after PPN 11% sebesar Rp 43.290, setara Rp 13.000/bln sebelum PPN; mulai bulan ke-4 kembali ke tarif normal Rp 45.000/bulan sebelum PPN). Sementara bagi Anda yang tinggal di unit apartemen dan menginginkan fleksibilitas tanpa kontrak tahunan, tersedia opsi [[WiFi Apartemen Prabayar mulai Rp 297.000/bln all-in|/apartemen-prabayar]] yang sudah termasuk instalasi, sewa ONT, dan PPN 11%.',
+          'Seluruh pengecekan titik ODP dilakukan real-time melalui Live Chat atau WhatsApp resmi 0817 9088 885 agar jadwal pemasangan sebelum tutup tahun bisa segera diamankan secara aman dan transparan.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah pendaftaran WiFi Oxygen.id boleh dibayar lewat transfer ke rekening pribadi sales?',
+        answer:
+          'Tidak boleh. Seluruh pembayaran resmi Oxygen.id (baik biaya bulanan, Apartemen Prabayar, maupun Advance Payment Promo 12.12) hanya dilakukan melalui kanal resmi perusahaan seperti Virtual Account Bank, QRIS, E-Wallet, atau gerai ritel menggunakan Nomor ID Pelanggan terdaftar—bukan ke rekening perorangan.',
+      },
+      {
+        question: 'Bagaimana proses klaim Jaminan Pengembalian Dana 100% jika instalasi ternyata batal di lapangan?',
+        answer:
+          'Jika setelah verifikasi teknis lapangan pemasangan tidak dapat dilakukan karena kendala port ODP, jalur kabel, atau izin lokasi, pelanggan berhak mengajukan pengembalian dana 100% tanpa potongan melalui tim layanan resmi. Proses refund diselesaikan maksimal dalam 14 hari kerja.',
+      },
+      {
+        question: 'Siapa saja yang bisa mengikuti Program Oxygen Circle (potongan tagihan Rp 100.000)?',
+        answer:
+          'Pelanggan aktif Oxygen.id yang merekomendasikan tetangga, saudara, atau teman untuk pasang baru di area ter-cover hingga periode 31 Desember 2026. Cukup kirimkan data teman dan screenshot chat rekomendasi ke WhatsApp resmi 0817 9088 885 atau Live Chat website.',
+      },
+      {
+        question: 'Berapa biaya Add-On Vidio Platinum setelah 3 bulan masa promo berakhir?',
+        answer:
+          'Pada 3 bulan pertama dalam periode Promo 12.12 (8–31 Des 2026), Add-On Vidio Platinum dibayar di muka sebesar Rp 39.000 sebelum PPN (estimasi Rp 43.290 after PPN 11%). Mulai bulan ke-4, tarif berlangganan add-on kembali ke harga normal Rp 45.000/bulan sebelum PPN.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/promo-1212',
+        label: 'Halaman Resmi Promo 12.12 (Berlaku s.d. 31 Des 2026)',
+        description: 'Cek simulasi AP 3 Get 1, AP 12 Get 12, dan Add-On Vidio Platinum Rp 39rb / 3 bulan.',
+      },
+      {
+        href: '/bantuan/cara-bayar',
+        label: 'Panduan Resmi Info Cara Bayar (VA, QRIS & Ritel)',
+        description: 'Verifikasi daftar kanal pembayaran resmi OxygenWiFi.id yang aman dan terotomatisasi.',
+      },
+      {
+        href: '/apartemen-prabayar',
+        label: 'Paket WiFi Apartemen Prabayar Mulai Rp 297rb All-In',
+        description: 'Opsi internet apartemen tanpa kontrak 1 tahun, sudah termasuk instalasi, ONT & PPN 11%.',
+      },
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ Pemasangan & Jaminan Pengembalian Dana 100%',
+        description: 'Pelajari syarat pasang baru, ketentuan modem ONT, dan alur garansi gagal pasang.',
+      },
+    ],
+  },
+  {
     id: 'hn-018',
     slug: 'hitung-untung-promo-wifi-12-12-advance-payment',
     title: 'Simulasi Promo WiFi 12.12 Oxygen.id: Hitung Untung Bayar 1 Tahun Gratis 1 Tahun Penuh',
@@ -123,7 +622,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverWidth: 1280,
     coverHeight: 720,
     coverAlt: 'Ilustrasi Promo 12.12 Oxygen.id skema Advance Payment 3 Get 1 dan 12 Get 12 WiFi 300 hingga 400 Mbps',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Klaim Promo 12.12 Advance Payment (3 Get 1 / 12 Get 12) & Cek Area',
     midCtaHeading: 'Tertarik Mengunci Tarif 300 Mbps Rp 137 Ribuan/Bulan di Promo 12.12?',
     midCtaDescription:

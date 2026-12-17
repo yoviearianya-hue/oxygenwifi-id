@@ -29,6 +29,7 @@ import {
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { WhatsAppLogo } from '@/components/BrandLogos';
+import { HotNewsDiagram } from '@/components/HotNewsDiagram';
 
 export const dynamic = 'force-dynamic';
 
@@ -423,6 +424,8 @@ export default async function HotNewsDetailPage({
                               {renderInlineLinks(para)}
                             </p>
                           ))}
+
+                          {sec.diagramId && <HotNewsDiagram diagramId={sec.diagramId} />}
 
                           {sec.bulletPoints && sec.bulletPoints.length > 0 && (
                             <ul className="space-y-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 p-5">
