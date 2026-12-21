@@ -8,8 +8,8 @@ import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
-import { Promo1212Section } from '@/components/Promo1212Section';
 import { PromoNataruSection } from '@/components/PromoNataruSection';
+import { PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +29,7 @@ export async function generateMetadata({
       absolute: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
     },
     description:
-      'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
+      'Tarif Oxygen internet & Promo Nataru 2026 Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN (Pulau Jawa), Stream 75–400 Mbps & Apartemen Prabayar.',
     alternates: {
       canonical: PAGE_URL,
     },
@@ -37,7 +37,7 @@ export async function generateMetadata({
     openGraph: {
       title: 'Tarif & Harga Paket Oxygen WiFi 2026 | Promo Pasang Baru',
       description:
-        'Daftar tarif Oxygen internet & harga paket WiFi rumah terbaru mulai 75–400 Mbps unlimited tanpa FUP. Cek promo oxygen internet resmi & pasang sekarang!',
+        'Tarif Oxygen internet & Promo Nataru 2026 Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN (Pulau Jawa), Stream 75–400 Mbps & Apartemen Prabayar.',
       url: PAGE_URL,
       siteName: SITE_CONFIG.brandName,
       locale: 'id_ID',
@@ -71,7 +71,7 @@ const PAKET_TRANSACTIONAL_FAQS = [
   {
     question: 'Berapa tarif dan harga paket Oxygen internet rumah terbaru?',
     answer:
-      'Tarif resmi paket perumahan Oxygen WiFi (seri Stream 100% fiber optik unlimited tanpa FUP) dimulai dari Stream 75 Mbps Rp 185.000/bulan, Stream 100 Mbps Rp 199.000/bulan, Stream 200 Mbps Rp 242.000/bulan, Stream 300 Mbps Rp 306.000/bulan, hingga Stream 400 Mbps Rp 356.000/bulan. Spesial Promo 12.12 (8–31 Desember 2026), tersedia skema Advance Payment 3 Get 1 (Stream 300 Rp 827.027 / After PPN Rp 918.000; Stream 400 Rp 962.162 / After PPN Rp 1.068.000) dan 12 Get 12 untuk 24 bulan aktif (Stream 300 Rp 3.308.108 / After PPN Rp 3.672.000 setara Rp 137.838/bln; Stream 400 Rp 3.848.649 / After PPN Rp 4.272.000 setara Rp 160.360/bln). Untuk apartemen & close area, tersedia paket prabayar mulai Rp 297.000/bulan all-in.',
+      'Promo Nataru 2026 menghadirkan lini Oxylite 10–75 Mbps khusus Area Pulau Jawa dengan harga flat sudah termasuk pajak/PPN, gratis biaya instalasi, dan gratis sewa perangkat ONT: mulai Oxylite 10 Mbps Rp 116.550/bulan hingga Oxylite 75 Mbps Rp 179.820/bulan (termasuk Oxylite 50 Mbps Paling Laris Rp 138.750/bulan). Untuk kebutuhan kecepatan lebih tinggi, tersedia seri Perumahan Stream 75 Mbps Rp 185.000/bulan, Stream 100 Mbps Rp 199.000/bulan, Stream 200 Mbps Rp 242.000/bulan, Stream 300 Mbps Rp 306.000/bulan, hingga Stream 400 Mbps Rp 356.000/bulan. Untuk apartemen & close area, tersedia paket prabayar mulai Rp 297.000/bulan all-in.',
   },
   {
     question: 'Bagaimana cara daftar WiFi Oxygen dan alur pemasangannya?',
@@ -81,7 +81,7 @@ const PAKET_TRANSACTIONAL_FAQS = [
   {
     question: 'Apa saja promo pasang baru Oxygen internet yang berlaku bulan ini?',
     answer:
-      'Selama periode 8–31 Desember 2026 berlaku Promo 12.12 berupa Advance Payment 3 Get 1 dan 12 Get 12 untuk Stream 300 & 400 Mbps, serta Promo Add-On Vidio Platinum hanya Rp 39.000 per 3 bulan (After PPN Rp 43.290) yang berlaku untuk semua paket Oxygen.id. Selain itu tersedia program ajak tetangga Oxygen Circle (MGM) potongan tagihan Rp 100.000, opsi Apartemen Prabayar Yearly hemat setara 2 bulan, dan Jaminan Pengembalian Dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan sesuai syarat dan ketentuan.',
+      'Saat ini berlaku Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bulan hingga Rp 179.820/bulan, harga flat sudah termasuk pajak, gratis biaya pemasangan, gratis sewa perangkat, Unlimited Tanpa FUP, khusus Area Pulau Jawa). Selain itu tersedia program ajak tetangga Oxygen Circle (MGM) potongan tagihan Rp 100.000 per referral, opsi Apartemen Prabayar Yearly hemat setara 2 bulan, dan Jaminan Pengembalian Dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan sesuai syarat dan ketentuan.',
   },
   {
     question: 'Apakah layanan Oxygen WiFi tersedia di area Tendean Jakarta Selatan dan Bandung?',
@@ -121,6 +121,67 @@ export default async function PaketOverviewPage({
         ],
       },
       {
+        '@type': 'OfferCatalog',
+        '@id': `${PAGE_URL}#offer-catalog`,
+        name: 'Katalog Paket Oxygen WiFi — Promo Nataru 2026 Oxylite, Stream & Apartemen Prabayar',
+        url: PAGE_URL,
+        numberOfItems: PROMO_NATARU_PACKAGES.length + activePackages.length,
+        itemListElement: [
+          ...PROMO_NATARU_PACKAGES.map((pkg) => ({
+            '@type': 'Offer',
+            name: `Promo Nataru 2026 ${pkg.name} (${pkg.speedMbps} Mbps)`,
+            description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, harga flat all-in PPN, gratis pemasangan & sewa ONT (Khusus Area Pulau Jawa).`,
+            url: `${BASE_URL}/promo-nataru-2026`,
+            price: pkg.priceAllInIdr,
+            priceCurrency: 'IDR',
+            availability: 'https://schema.org/InStock',
+            areaServed: { '@type': 'AdministrativeArea', name: 'Pulau Jawa' },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: pkg.priceAllInIdr,
+              priceCurrency: 'IDR',
+              unitCode: 'MON',
+              unitText: 'bulan',
+              valueAddedTaxIncluded: true,
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: `${pkg.name} — ${pkg.speedMbps} Mbps`,
+              serviceType: 'Internet Fiber Optic Unlimited Tanpa FUP',
+              provider: { '@id': `${BASE_URL}/#organization` },
+            },
+            seller: { '@id': `${BASE_URL}/#organization` },
+          })),
+          ...activePackages.map((pkg) => ({
+            '@type': 'Offer',
+            name: pkg.name,
+            description: pkg.tagline,
+            url:
+              pkg.category === 'apartment_mall'
+                ? `${BASE_URL}/apartemen-prabayar`
+                : `${BASE_URL}/paket/stream`,
+            price: pkg.price_idr,
+            priceCurrency: 'IDR',
+            availability: 'https://schema.org/InStock',
+            areaServed: { '@type': 'Country', name: 'Indonesia' },
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: pkg.price_idr,
+              priceCurrency: 'IDR',
+              unitCode: pkg.billing_cycle === 'yearly' ? 'ANN' : 'MON',
+              unitText: pkg.billing_cycle === 'yearly' ? 'tahun' : 'bulan',
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: pkg.name,
+              serviceType: 'Internet Fiber Optic Unlimited Tanpa FUP',
+              provider: { '@id': `${BASE_URL}/#organization` },
+            },
+            seller: { '@id': `${BASE_URL}/#organization` },
+          })),
+        ],
+      },
+      {
         '@type': 'FAQPage',
         '@id': `${PAGE_URL}#faq`,
         mainEntity: PAKET_TRANSACTIONAL_FAQS.map((faq) => ({
@@ -150,7 +211,7 @@ export default async function PaketOverviewPage({
             ? 'Paket Internet Perumahan (Stream 75–400 Mbps)'
             : 'Katalog Lengkap Paket Perumahan & Apartemen'
         }
-        subtitle="Pilih WiFi Rumah Super Cepat (Stream 75–400 Mbps mulai Rp 185rb/bln) atau Paket Prabayar Apartemen & Close Area (Bulanan Rp 297rb & Yearly Rp 2,97jt). Semua 100% Fiber Optic Bebas FUP."
+        subtitle="Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550–Rp 179.820/bln all-in PPN, harga flat, khusus Area Pulau Jawa), WiFi Rumah Stream 75–400 Mbps, atau Prabayar Apartemen & Close Area. Semua 100% Fiber Optic Bebas FUP."
         bgImage="/images/banners/banner-stream-400.jpg"
         overlayGradient="from-[#090E1A]/95 via-[#0F172A]/85 to-[#1E293B]/60"
       >
@@ -174,9 +235,6 @@ export default async function PaketOverviewPage({
       <div className="oxy-container mt-10 space-y-10">
         {/* Promo Nataru 2026 Oxygen.id — Oxylite 10–75 Mbps All-In PPN (Khusus Area Pulau Jawa) */}
         <PromoNataruSection variant="full" trackingPrefix="paket" />
-
-        {/* Promo 12.12 Oxygen.id — AP 3 Get 1, AP 12 Get 12 & Add-On Vidio Platinum */}
-        <Promo1212Section variant="full" trackingPrefix="paket" />
 
         {/* Helper Banner -> /kalkulator-wifi */}
         <section
@@ -327,19 +385,19 @@ export default async function PaketOverviewPage({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
-              href="/hot-news/promo-wifi-75-mbps-185-ribu-desember-2026"
+              href="/hot-news/panduan-memilih-paket-oxylite-nataru-2026-area-jawa"
               className="group rounded-2xl bg-orange-50/60 border border-orange-200/80 p-4 hover:border-[#C23B00] transition-colors flex items-start justify-between gap-3"
             >
               <div>
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C23B00]">
-                  Ulasan Stream 75 Mbps
+                  Panduan Promo Nataru 2026
                 </span>
                 <div className="mt-1 text-sm font-extrabold text-[#1A1D20] group-hover:text-[#C23B00]">
-                  Rincian Promo WiFi 75 Mbps Rp 185 Ribu/Bulan &amp; Gratis Instalasi
+                  Cara Memilih Paket Oxylite Nataru 2026 di Area Pulau Jawa
                 </div>
                 <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                  Pelajari rincian biaya bulanan, kebijakan tanpa FUP, dan perbandingan hemat
-                  Stream 75 hingga 400 Mbps untuk perumahan.
+                  Pelajari skema tarif flat all-in pajak mulai 10 Mbps (Rp 116.550/bln) hingga
+                  75 Mbps (Rp 179.820/bln), tanpa FUP, gratis pasang &amp; sewa perangkat.
                 </p>
               </div>
               <ArrowRight

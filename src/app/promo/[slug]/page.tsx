@@ -82,7 +82,7 @@ const PROMO_EXTRAS: Record<string, PromoExtraContent> = {
     summaryHeading: 'Keunggulan Paket Perumahan Stream 75–400 Mbps 100% Fiber Tanpa FUP',
     summaryParagraphs: [
       'Promo WiFi Rumah Super Cepat Stream dirancang untuk rumah tapak dan keluarga modern yang menjalankan banyak aktivitas online secara bersamaan—mulai dari rapat WFH, kelas daring, streaming Smart TV 4K, gaming kompetitif, hingga kamera CCTV cloud 24 jam. Seluruh jajaran paket Stream (75 Mbps Rp 185.000/bln, 100 Mbps Rp 199.000/bln, 200 Mbps Rp 242.000/bln, 300 Mbps Rp 306.000/bln, hingga 400 Mbps Rp 356.000/bln sebelum PPN) berjalan di infrastruktur 100% Fiber to the Home (FTTH).',
-      'Berbeda dengan paket konvensional yang menurunkan kecepatan secara drastis di minggu ketiga saat ambang kuota terlewati, jaringan Stream menerapkan kebijakan True Unlimited tanpa FUP. Untuk penghematan lebih besar hingga 50%, pelanggan baru juga dapat memanfaatkan program Advance Payment Promo 12.12 pada varian Stream 300 Mbps dan 400 Mbps.',
+      'Berbeda dengan paket konvensional yang menurunkan kecepatan secara drastis di minggu ketiga saat ambang kuota terlewati, jaringan Stream menerapkan kebijakan True Unlimited tanpa FUP. Untuk pilihan paket ekonomis all-in pajak di Area Pulau Jawa, tersedia juga Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bln).',
     ],
     highlights: [
       { label: 'Harga Mulai', value: 'Rp 185.000 / bln', note: 'Stream 75 Mbps (sebelum PPN 11%)' },
@@ -93,7 +93,7 @@ const PROMO_EXTRAS: Record<string, PromoExtraContent> = {
       {
         question: 'Paket Stream berapa Mbps yang paling cocok untuk keluarga dengan 8–12 perangkat?',
         answer:
-          'Untuk 8–12 perangkat aktif (smartphone, laptop WFH, Smart TV 4K, dan 2 kamera CCTV cloud), paket Stream 100 Mbps hingga 200 Mbps memberikan kenyamanan stabil. Bila menginginkan tarif paling hemat untuk kecepatan tinggi, tersedia Promo 12.12 Stream 300 Mbps setara Rp 137 ribuan/bln.',
+          'Untuk 8–12 perangkat aktif (smartphone, laptop WFH, Smart TV 4K, dan 2 kamera CCTV cloud), paket Stream 100 Mbps hingga 200 Mbps memberikan kenyamanan stabil. Bila menginginkan tarif flat all-in PPN di Area Pulau Jawa, tersedia juga Oxylite 75 Mbps Promo Nataru 2026 Rp 179.820/bln.',
       },
       {
         question: 'Apakah kecepatan paket Stream akan turun di akhir bulan jika pemakaian melewati 1 TB?',
@@ -113,9 +113,9 @@ const PROMO_EXTRAS: Record<string, PromoExtraContent> = {
         desc: 'Bandingkan seluruh kecepatan dan fitur paket perumahan fiber optik tanpa FUP.',
       },
       {
-        href: '/promo-1212',
-        label: 'Promo 12.12: 300 Mbps Setara Rp 137rb/Bln',
-        desc: 'Lihat simulasi Advance Payment 3 Get 1 dan 12 Get 12 plus Add-On Vidio Platinum.',
+        href: '/promo-nataru-2026',
+        label: 'Promo Nataru 2026 Oxylite (Mulai Rp 116.550/Bln)',
+        desc: 'Paket Oxylite 10–75 Mbps harga flat all-in pajak, gratis pasang & sewa ONT khusus Pulau Jawa.',
       },
       {
         href: '/kalkulator-wifi',
@@ -210,9 +210,9 @@ const PROMO_EXTRAS: Record<string, PromoExtraContent> = {
         desc: 'Daftarkan referral Oxygen Circle dan cek jangkauan lokasi rekan Anda.',
       },
       {
-        href: '/promo-1212',
-        label: 'Promo 12.12 Advance Payment',
-        desc: 'Cek penawaran hemat 50% untuk paket 300 Mbps & 400 Mbps tanpa FUP.',
+        href: '/promo-nataru-2026',
+        label: 'Promo Nataru 2026 Oxylite',
+        desc: 'Tarif flat all-in PPN 10–75 Mbps mulai Rp 116.550/bln tanpa FUP khusus Area Pulau Jawa.',
       },
     ],
   },
@@ -240,7 +240,7 @@ export async function generateMetadata({
       title: promo.title,
       description: promo.excerpt,
       alternates: {
-        canonical: `${baseUrl}/promo-1212`,
+        canonical: `${baseUrl}/promo-nataru-2026`,
       },
       robots: {
         index: false,
@@ -299,7 +299,7 @@ export default async function PromoDetailPage({
   }
 
   if (promo.slug === 'promo-12-12-oxygen') {
-    permanentRedirect('/promo-1212');
+    permanentRedirect('/promo-nataru-2026');
   }
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');

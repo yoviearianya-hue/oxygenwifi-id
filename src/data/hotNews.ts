@@ -101,6 +101,376 @@ export interface HotNewsArticle {
 
 export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
   {
+    id: 'hn-025',
+    slug: 'panduan-memilih-paket-oxylite-nataru-2026-area-jawa',
+    title: 'Internet Rumah Tanpa Drama Akhir Tahun: Cara Memilih Paket Oxylite Nataru 2026 di Area Pulau Jawa',
+    category: 'Promo & Penawaran',
+    publishedDate: '2026-12-21',
+    updatedDate: '2026-12-21',
+    readTime: '6 menit baca',
+    excerpt:
+      'Panduan memilih paket Oxylite Nataru 2026 mulai 10 Mbps (Rp 116.550/bulan) hingga 75 Mbps (Rp 179.820/bulan) dengan tarif flat termasuk pajak, tanpa FUP, gratis instalasi dan sewa perangkat khusus area Pulau Jawa.',
+    targetKeyword: 'paket oxylite nataru 2026 area pulau jawa',
+    secondaryKeywords: [
+      'cara memilih paket oxylite oxygen',
+      'promo nataru 2026 internet rumah tanpa fup',
+      'wifi rumah 10 mbps 116550 pulau jawa',
+      'wifi rumah 75 mbps 179820 all in pajak',
+    ],
+    metaTitle: 'Cara Memilih Paket Oxylite Nataru 2026 di Area Pulau Jawa',
+    metaDescription:
+      'Panduan memilih paket Oxylite Nataru 2026 mulai 10 Mbps (Rp 116.550/bln) hingga 75 Mbps (Rp 179.820/bln) all-in pajak, tanpa FUP, khusus Pulau Jawa.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/promo-nataru/promo-nataru-2026-oxylite.webp',
+    coverWidth: 900,
+    coverHeight: 1200,
+    coverAlt:
+      'Promo Nataru 2026 Oxygen.id paket Oxylite 10 sampai 75 Mbps mulai Rp 116.550 per bulan all-in pajak khusus area Pulau Jawa',
+    isFeatured: true,
+    tawkContextLabel: 'Konsultasi Paket Oxylite Nataru 2026 (10–75 Mbps — Area Pulau Jawa)',
+    midCtaHeading: 'Ingin Cek Coverage Oxylite Nataru 2026 di Alamat Pulau Jawa Anda?',
+    midCtaDescription:
+      'Hitung kebutuhan Mbps rumah Anda lewat Kalkulator Wi-Fi atau kirim titik lokasi lengkap ke Live Chat Tawk.to dan WhatsApp Yovi (0817-9088-885) untuk pengecekan coverage cepat.',
+    ctaHeading: 'Cek Ketersediaan Jaringan Oxylite Nataru 2026 di Lokasi Anda',
+    ctaDescription:
+      'Hubungi agen resmi OxygenWiFi.id (Yovi — 0817-9088-885) lewat Live Chat atau WhatsApp dengan mengirimkan titik lokasi lengkap untuk verifikasi area Pulau Jawa.',
+    ctaPrimaryLabel: 'Cek Coverage via Live Chat',
+    ctaSecondaryHref: '/promo-nataru-2026',
+    ctaSecondaryLabel: 'Lihat Promo Nataru 2026',
+    contentSections: [
+      {
+        id: 'mengapa-unlimited-tanpa-fup-penting',
+        heading: 'Mengapa Internet Tanpa FUP Penting Saat Libur Akhir Tahun?',
+        paragraphs: [
+          'Banyak keluarga baru sadar pentingnya kuota benar-benar unlimited saat libur Natal dan Tahun Baru tiba. Di waktu normal, penggunaan internet terasa aman-aman saja—tetapi begitu seluruh anggota keluarga berada di rumah, menonton film resolusi tinggi, memperbarui gim konsol, dan menerima panggilan video seharian, kuota berbasis batas pemakaian wajar (FUP) biasanya langsung menurunkan kecepatan.',
+          'Promo Nataru 2026 melalui lini Oxylite hadir untuk menjawab masalah tersebut dengan skema yang jauh lebih mudah dihitung sejak hari pertama: tarif flat sudah termasuk pajak, tanpa FUP maupun batas kuota, serta gratis biaya instalasi dan sewa perangkat. Layanan promo ini berlaku khusus untuk area Pulau Jawa. Anda juga dapat melihat ringkasan penawarannya di [[halaman Promo Nataru 2026|/promo-nataru-2026]].',
+        ],
+      },
+      {
+        id: 'berapa-kisaran-biayanya',
+        heading: 'Berapa Kisaran Biayanya?',
+        paragraphs: [
+          'Untuk periode Nataru 2026, pilihan Oxylite tersedia mulai dari 10 Mbps seharga Rp 116.550/bulan sampai 75 Mbps seharga Rp 179.820/bulan. Karena pajak sudah masuk dalam nominal tagihan dan tidak ada biaya pasang awal yang mengejutkan, pengeluaran internet rumah selama memasuki 2027 jauh lebih terukur.',
+        ],
+        table: {
+          caption: 'Skenario Kebutuhan Rumah vs Rentang Kecepatan Oxylite Nataru 2026',
+          headers: ['Skenario Kebutuhan Rumah', 'Rentang Kecepatan yang Relevan', 'Alasan Praktis'],
+          rows: [
+            [
+              'Penghuni tunggal, chat, browsing, dan streaming HD ringan',
+              'Mulai 10 Mbps (Rp 116.550/bulan)',
+              'Hemat untuk pemakaian harian dasar tanpa takut kuota habis di minggu ketiga',
+            ],
+            [
+              'Keluarga kecil, 4K streaming, meeting online, dan gim ringan bersamaan',
+              'Tier menengah hingga 75 Mbps (sampai Rp 179.820/bulan)',
+              'Ruang bandwidth lebih lega agar perangkat yang aktif paralel tidak saling berebut sinyal',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Catatan Cakupan & Periode',
+          text: 'Ketersediaan paket, cakupan jaringan per titik alamat (termasuk apartemen dan perumahan), serta ketentuan periode promo mengikuti verifikasi area layanan terbaru.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'tiga-hal-wajib-dicek',
+        heading: 'Tiga Hal yang Sebaiknya Dicek Sebelum Mendaftar',
+        paragraphs: [
+          'Sebelum menjadwalkan instalasi teknisi, luangkan beberapa menit untuk memeriksa tiga hal berikut agar paket yang dipilih benar-benar pas untuk rumah Anda sepanjang 2027:',
+        ],
+        bulletPoints: [
+          'Hitung total perangkat aktif secara jujur. Jangan hanya menghitung ponsel. Masukkan Smart TV, tablet anak, laptop kerja, kamera keamanan, hingga perangkat pintar lain menggunakan halaman [[Kalkulator Wi-Fi|/kalkulator-wifi]] agar kapasitas Mbps tidak kurang sejak awal.',
+          'Cocokkan tipe hunian Anda. Tinggal di apartemen atau kost memiliki alur izin gedung dan opsi pembayaran tersendiri; cek panduan khusus di [[Halaman Apartemen Prabayar|/apartemen-prabayar]] dan [[FAQ Pemasangan|/faq-pemasangan]].',
+          'Pastikan jaringan rumah Anda di Pulau Jawa masuk cakupan. Promo Oxylite ini tidak berlaku di luar Pulau Jawa, sehingga pengecekan alamat di awal akan menghemat waktu sebelum jadwal teknisi dibuat.',
+        ],
+      },
+      {
+        id: 'cek-ketersediaan-jaringan-cepat',
+        heading: 'Langkah Cek Coverage Sebelum Jadwal Pasang',
+        paragraphs: [
+          'Jika Anda ingin membandingkan lini Oxylite Nataru 2026 dengan pilihan kecepatan lebih tinggi seperti Stream 75–400 Mbps maupun apartemen prabayar, kunjungi halaman [[Daftar Paket|/paket]], tekan live chat Tawk.to di pojok layar, atau hubungi langsung Yovi di 0817-9088-885 dengan mengirimkan titik lokasi lengkap untuk pengecekan coverage cepat.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah harga Rp 116.550 sampai Rp 179.820 per bulan sudah final?',
+        answer:
+          'Ya, skema promo ini menggunakan harga flat yang sudah termasuk pajak, gratis instalasi, dan gratis sewa alat untuk area Pulau Jawa sesuai ketentuan promo Nataru 2026 yang berlaku.',
+      },
+      {
+        question: 'Benarkah tidak ada FUP atau penurunan kecepatan di akhir bulan?',
+        answer:
+          'Paket Oxylite diposisikan sebagai internet unlimited tanpa FUP maupun batas kuota, sehingga pemakaian tinggi selama libur panjang akhir tahun tidak memicu penurunan kecepatan berbasis kuota bulanan.',
+      },
+      {
+        question: 'Bagaimana cara cek ketersediaan jaringan di alamat saya?',
+        answer:
+          'Anda dapat membuka halaman Daftar Paket (/paket), menekan live chat Tawk.to di pojok layar, atau menghubungi langsung Yovi di 0817-9088-885 dengan mengirimkan titik lokasi lengkap untuk pengecekan coverage cepat.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/promo-nataru-2026',
+        label: 'Pricelist Lengkap Promo Nataru 2026 Oxylite',
+        description: 'Tinjau seluruh pilihan Oxylite 10–75 Mbps all-in pajak khusus area Pulau Jawa.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kecepatan Wi-Fi',
+        description: 'Hitung kebutuhan Mbps gabungan ponsel, Smart TV, laptop kerja, dan CCTV.',
+      },
+      {
+        href: '/apartemen-prabayar',
+        label: 'Halaman Apartemen Prabayar',
+        description: 'Opsi internet apartemen dan kost tanpa kontrak tahunan.',
+      },
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ Pemasangan & ONT',
+        description: 'Pelajari syarat pasang, izin gedung, dan ketentuan perangkat ONT.',
+      },
+    ],
+  },
+  {
+    id: 'hn-026',
+    slug: 'cara-pisahkan-guest-wifi-aman-saat-ramai-tamu-2027',
+    title: 'Rumah Ramai Tamu Akhir Tahun? Ini Cara Memisahkan Guest Wi-Fi Agar Jaringan Utama Tetap Aman',
+    category: 'Panduan WiFi',
+    publishedDate: '2026-12-21',
+    updatedDate: '2026-12-21',
+    readTime: '5 menit baca',
+    excerpt:
+      'Aktifkan Guest Wi-Fi terpisah dengan AP Isolation, batas bandwidth, dan kode QR saat rumah ramai tamu akhir tahun agar kecepatan keluarga dan perangkat lokal seperti Smart TV, printer, serta CCTV tetap aman.',
+    targetKeyword: 'cara memisahkan guest wifi rumah',
+    secondaryKeywords: [
+      'pengaturan guest network router wifi',
+      'ap isolation wifi tamu aman',
+      'tips wifi rumah ramai tamu akhir tahun',
+      'kode qr wifi tamu router dual band',
+    ],
+    metaTitle: 'Cara Pisahkan Guest Wi-Fi Agar Jaringan Utama Tetap Aman',
+    metaDescription:
+      'Rumah ramai tamu saat akhir tahun? Pelajari 4 langkah memisahkan Guest Wi-Fi, AP Isolation, batas bandwidth, dan QR Code agar jaringan utama tetap aman.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/promo-1212/card-12get12-family.webp',
+    coverWidth: 1280,
+    coverHeight: 720,
+    coverAlt:
+      'Keluarga Indonesia berkumpul di ruang tamu menggunakan koneksi Wi-Fi rumah yang aman dan terpisah untuk tamu',
+    isFeatured: false,
+    tawkContextLabel: 'Tanya Pengaturan Wi-Fi Rumah & Upgrade Paket Unlimited',
+    midCtaHeading: 'Koneksi Tetap Sesak Meski Guest Wi-Fi Sudah Dipisah?',
+    midCtaDescription:
+      'Evaluasi kebutuhan bandwidth seluruh penghuni dan tamu lewat Kalkulator Wi-Fi, atau konsultasikan upgrade paket fiber tanpa FUP bersama tim kami di Live Chat.',
+    ctaHeading: 'Siapkan Wi-Fi Rumah Stabil untuk Tamu & Keluarga di 2027',
+    ctaDescription:
+      'Cek opsi paket fiber optik tanpa FUP atau tanyakan ketersediaan jaringan di alamat Anda lewat Live Chat Tawk.to dan WhatsApp Yovi (0817-9088-885).',
+    ctaPrimaryLabel: 'Konsultasi via Live Chat',
+    ctaSecondaryHref: '/paket',
+    ctaSecondaryLabel: 'Bandingkan Paket Internet',
+    contentSections: [
+      {
+        id: 'kenapa-guest-wifi-penting',
+        heading: 'Masalah Password Wi-Fi Utama Saat Acara Keluarga',
+        paragraphs: [
+          'Menjelang malam pergantian tahun, pertanyaan paling sering muncul dari tamu bukan soal makanan—melainkan password Wi-Fi. Memberikan kata sandi jaringan utama kepada puluhan perangkat tamu memang praktis dalam sekejap, tetapi berisiko membuat perangkat keluarga melambat dan membuka akses lokal ke Smart TV, printer, atau kamera CCTV di dalam rumah.',
+          'Solusi paling rapi adalah mengaktifkan Guest Wi-Fi (jaringan tamu) terpisah langsung dari halaman pengaturan router rumah Anda.',
+        ],
+      },
+      {
+        id: 'mengapa-jaringan-tamu-lebih-aman',
+        heading: 'Mengapa Jaringan Tamu Lebih Aman dari Satu SSID?',
+        paragraphs: [
+          'Sebagian besar router modern mengizinkan pembuatan dua nama Wi-Fi berbeda dari satu koneksi fiber yang sama. Ketika mode Guest Network atau AP Isolation diaktifkan, tamu tetap mendapatkan koneksi internet penuh, tetapi perangkat mereka tidak bisa melihat atau terhubung ke perangkat lokal Anda di jaringan utama. Selain itu, kata sandi utama rumah tidak perlu ikut dibagikan sehingga Anda tidak repot menyambungkan ulang seluruh TV dan perangkat pintar di awal Januari nanti.',
+        ],
+      },
+      {
+        id: 'empat-langkah-guest-wifi',
+        heading: 'Empat Langkah Cepat Menyiapkan Wi-Fi Tamu',
+        paragraphs: [
+          'Ikuti empat langkah praktis berikut langsung dari panel admin lokal router dual-band Anda sebelum tamu mulai berdatangan:',
+        ],
+        bulletPoints: [
+          'Aktifkan SSID khusus tamu dengan masa berlaku. Beri nama yang jelas seperti jaringan ruang tamu dan jadwalkan mati otomatis setelah libur selesai, atau nonaktifkan manual begitu acara berakhir.',
+          'Nyalakan fitur isolasi perangkat (Client/AP Isolation). Fitur ini mencegah komunikasi antar-perangkat tamu sekaligus memblokir akses ke perangkat penting keluarga di LAN rumah.',
+          'Batasi kecepatan maksimal bila perlu. Apabila router mendukung bandwidth control, alokasikan batas wajar untuk jaringan tamu agar unduhan aplikasi berukuran besar dari satu ponsel tidak mengganggu streaming TV utama atau panggilan video kerja.',
+          'Cetak atau simpan kode QR di ponsel. Membuat kode QR koneksi Guest Wi-Fi jauh lebih cepat dibanding mengeja kombinasi huruf dan angka satu per satu—cukup pindai, langsung terhubung.',
+        ],
+      },
+      {
+        id: 'kebiasaan-awal-2027',
+        heading: 'Kebiasaan Awal 2027 yang Layak Dilakukan',
+        paragraphs: [
+          'Setelah minggu pertama Januari, sempatkan mengevaluasi daftar perangkat yang tersambung di menu connected devices router. Jika ada perangkat lama yang tidak lagi dikenali, hapus aksesnya dan lakukan pembaruan firmware router apabila tersedia. Apabila saat rumah ramai koneksi tetap terasa sesak meski jaringan tamu sudah dipisah, evaluasi kebutuhan bandwidth rumah Anda melalui [[Kalkulator Wi-Fi|/kalkulator-wifi]] dan bandingkan opsi di halaman [[Paket Internet|/paket]].',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah mengaktifkan Guest Wi-Fi membuat kecepatan internet utama turun setengah?',
+        answer:
+          'Tidak secara otomatis. Bandwidth hanya terbagi saat perangkat tamu sedang aktif menggunakan data secara bersamaan; ketika tidak ada tamu yang terhubung, kapasitas penuh tetap dipakai jaringan utama.',
+      },
+      {
+        question: 'Apakah semua router bawaan ISP memiliki menu Guest Network?',
+        answer:
+          'Mayoritas router dual-band keluaran terbaru menyediakan menu tersebut di panel admin lokal. Jika tidak tersedia, Anda dapat menanyakan fitur perangkat atau menambahkan access point sekunder dengan mode isolasi tamu.',
+      },
+      {
+        question: 'Kapan sebaiknya mengganti password Wi-Fi utama?',
+        answer:
+          'Idealnya dilakukan setiap 3 hingga 6 bulan sekali atau segera setelah Anda merasa kata sandi utama pernah tersebar ke banyak perangkat di luar anggota keluarga inti.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Wi-Fi',
+        description: 'Ukur kebutuhan Mbps rumah saat ramai tamu dan banyak perangkat aktif.',
+      },
+      {
+        href: '/paket',
+        label: 'Paket Internet Oxygen.id',
+        description: 'Bandingkan paket Oxylite Nataru 2026 dan Stream 75–400 Mbps tanpa FUP.',
+      },
+      {
+        href: '/hot-news/audit-wifi-rumah-smart-home-wfh-2027',
+        label: 'Checklist Audit Wi-Fi Rumah 2027',
+        description: 'Lima langkah merapikan posisi router, pita frekuensi, dan kabel LAN.',
+      },
+    ],
+  },
+  {
+    id: 'hn-027',
+    slug: 'audit-wifi-rumah-smart-home-wfh-2027',
+    title: 'Checklist Audit Wi-Fi Rumah Sebelum Masuk 2027: Siap Smart Home, WFH Hybrid, dan Streaming 4K',
+    category: 'Teknologi & Jaringan',
+    publishedDate: '2026-12-21',
+    updatedDate: '2026-12-21',
+    readTime: '6 menit baca',
+    excerpt:
+      'Luangkan lima menit untuk menjalankan 5 langkah audit Wi-Fi rumah sebelum masuk 2027: cek posisi fisik router/ONT, pisahkan 2.4 GHz & 5 GHz, pakai kabel LAN Cat6, kenali dead zone vs bandwidth, dan sesuaikan paket fiber.',
+    targetKeyword: 'checklist audit wifi rumah 2027',
+    secondaryKeywords: [
+      'pengaturan 2.4 ghz vs 5 ghz smart home',
+      'bedakan dead zone dan kecepatan kurang',
+      'kabel lan cat6 untuk wfh dan smart tv',
+      'tips optimasi wifi rumah sebelum 2027',
+    ],
+    metaTitle: 'Checklist Audit Wi-Fi Rumah 2027: Smart Home, WFH & 4K',
+    metaDescription:
+      'Lakukan 5 langkah audit Wi-Fi rumah sebelum masuk 2027: posisi router, 2.4 GHz vs 5 GHz, LAN Cat6, cek dead zone, dan pilih paket fiber tanpa FUP.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/promo-1212/why-fiber-ecosystem.webp',
+    coverWidth: 1024,
+    coverHeight: 576,
+    coverAlt:
+      'Ilustrasi ekosistem rumah pintar 2 lantai dengan router Wi-Fi dual-band, perangkat Smart Home, WFH, dan Smart TV 4K',
+    isFeatured: false,
+    tawkContextLabel: 'Konsultasi Audit Kebutuhan Paket Wi-Fi Rumah 2027',
+    midCtaHeading: 'Mau Pastikan Kapasitas Paket Sudah Sesuai Denah Rumah Anda?',
+    midCtaDescription:
+      'Gunakan Kalkulator Wi-Fi untuk menghitung kebutuhan riil seluruh penghuni, lalu konsultasikan paket unlimited tanpa FUP bersama tim kami di Live Chat atau WA 0817-9088-885.',
+    ctaHeading: 'Sesuaikan Paket Wi-Fi Fiber dengan Pola Hidup 2027',
+    ctaDescription:
+      'Tersedia opsi Oxylite 10–75 Mbps (Pulau Jawa) dan Stream 75–400 Mbps tanpa FUP. Hubungi Yovi (0817-9088-885) atau buka Live Chat untuk cek coverage alamat Anda.',
+    ctaPrimaryLabel: 'Tanya Paket via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Buka Kalkulator Wi-Fi',
+    contentSections: [
+      {
+        id: 'pembuka-audit-wifi-2027',
+        heading: 'Mengapa Audit Konfigurasi Rumah Perlu Dilakukan Sebelum 2027?',
+        paragraphs: [
+          'Banyak orang langsung menyalahkan penyedia internet setiap kali panggilan video tersendat atau video 4K berhenti di tengah jalan. Padahal, penyebabnya sering kali berasal dari konfigurasi dalam rumah yang tidak pernah disentuh sejak hari pertama pemasangan. Sebelum memasuki tahun 2027, luangkan lima menit untuk menjalankan audit ringan berikut.',
+        ],
+      },
+      {
+        id: 'posisi-fisik-router-ont',
+        heading: '1. Periksa Posisi Fisik Router/ONT',
+        paragraphs: [
+          'Sinyal Wi-Fi melemah drastis saat terhalang dinding beton tebal, cermin besar, lemari logam, maupun perangkat elektronik berdaya tinggi seperti microwave. Letakkan router di ruang terbuka dengan posisi agak tinggi—mendekati tengah area aktivitas keluarga—bukan tersembunyi di belakang televisi atau di dalam kabinet tertutup.',
+        ],
+      },
+      {
+        id: 'pisahkan-24ghz-dan-5ghz',
+        heading: '2. Pisahkan Tugas Frekuensi 2.4 GHz dan 5 GHz',
+        paragraphs: [
+          'Router dual-band bukan hiasan; masing-masing pita punya peran berbeda:',
+        ],
+        bulletPoints: [
+          'Gunakan 2.4 GHz untuk perangkat Smart Home seperti lampu pintar, colokan otomatis, robot vakum, atau kamar yang terhalang tembok jauh karena jangkauannya lebih panjang.',
+          'Gunakan 5 GHz untuk laptop kerja, ponsel utama, tablet belajar, dan Smart TV agar latensi lebih rendah dan gangguan sinyal sekitar jauh lebih minim.',
+        ],
+      },
+      {
+        id: 'prioritaskan-kabel-lan',
+        heading: '3. Prioritaskan Kabel LAN untuk Perangkat Tetap',
+        paragraphs: [
+          'Perangkat yang tidak pernah berpindah tempat—seperti PC kerja, konsol gim, atau Smart TV ruang keluarga—jauh lebih stabil ketika memakai kabel LAN Cat5e atau Cat6 langsung ke router. Selain menurunkan risiko jitter saat rapat penting, memindahkan perangkat tetap ke kabel akan melonggarkan jalur udara Wi-Fi untuk ponsel dan tablet.',
+        ],
+      },
+      {
+        id: 'dead-zone-vs-kekurangan-kecepatan',
+        heading: '4. Bedakan Masalah Dead Zone vs Kekurangan Kecepatan',
+        paragraphs: [
+          'Lakukan uji kecepatan singkat tepat di dekat router, lalu ulangi di titik terjauh kamar kerja Anda.',
+        ],
+        bulletPoints: [
+          'Jika angka di dekat router bagus tetapi anjlok di kamar belakang, masalahnya adalah area jangkauan (dead zone)—solusinya penataan ulang posisi atau penambahan repeater/mesh.',
+          'Jika angka di dekat router sendiri memang mendekati batas penuh saat banyak perangkat menyala, barulah saatnya mempertimbangkan upgrade paket.',
+        ],
+      },
+      {
+        id: 'sesuaikan-paket-2027',
+        heading: '5. Sesuaikan Paket dengan Pola Hidup 2027',
+        paragraphs: [
+          'Hitung ulang kebutuhan riil seluruh penghuni melalui [[Kalkulator Wi-Fi|/kalkulator-wifi]]. Jika hunian Anda di area Pulau Jawa sedang mencari opsi unlimited tanpa FUP dengan anggaran terukur (mulai 10 Mbps hingga 75 Mbps), Anda dapat meninjau halaman [[Paket|/paket]] atau berkonsultasi langsung lewat Tawk.to dan WhatsApp Yovi (0817-9088-885) untuk menyesuaikan paket dengan denah rumah Anda.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah mengganti kabel LAN ke Cat6 otomatis menaikkan kecepatan dari ISP?',
+        answer:
+          'Tidak. Kabel Cat6 tidak menambah kuota atau batas paket langganan, tetapi menjaga koneksi lokal tetap stabil hingga gigabit sehingga performa paket fiber bisa tersalurkan tanpa hambatan interferensi Wi-Fi.',
+      },
+      {
+        question: 'Perlukah menyalakan ulang (restart) router secara rutin?',
+        answer:
+          'Melakukan restart singkat sebulan sekali biasanya cukup untuk menyegarkan memori internal router dan memilih ulang kanal frekuensi yang lebih bersih di lingkungan padat seperti apartemen.',
+      },
+      {
+        question: 'Apakah Smart Home membuat tagihan atau bandwidth cepat habis?',
+        answer:
+          'Konsumsi data perangkat pintar harian relatif kecil, namun jumlah perangkat yang banyak dapat membebani kemampuan manajemen router lama. Menempatkannya pada jalur 2.4 GHz menjaga kestabilan perangkat utama.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Wi-Fi',
+        description: 'Hitung ulang kebutuhan bandwidth rumah untuk WFH, 4K, dan Smart Home.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Paket Oxygen.id',
+        description: 'Tinjau paket Oxylite 10–75 Mbps (Pulau Jawa) dan Stream 75–400 Mbps.',
+      },
+      {
+        href: '/hot-news/cara-pisahkan-guest-wifi-aman-saat-ramai-tamu-2027',
+        label: 'Cara Memisahkan Guest Wi-Fi',
+        description: 'Amankan perangkat lokal dan Smart Home saat rumah ramai tamu.',
+      },
+    ],
+  },
+  {
     id: 'hn-024',
     slug: 'pricelist-promo-nataru-2026-oxylite-pulau-jawa',
     title: 'Pricelist Promo Nataru 2026 Oxygen.id: Oxylite 10–75 Mbps Mulai Rp 116.550/Bln All-In PPN',
@@ -126,7 +496,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverWidth: 900,
     coverHeight: 1200,
     coverAlt: 'Flyer pricelist Promo Nataru 2026 Oxygen.id Oxylite 10 sampai 75 Mbps mulai Rp 116.550 per bulan khusus Area Pulau Jawa',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Daftar Promo Nataru 2026 Oxylite (Mulai Rp 116.550/bln — Area Pulau Jawa)',
     midCtaHeading: 'Ingin Cek Apakah Alamat Anda di Pulau Jawa Ter-cover Promo Nataru Oxylite?',
     midCtaDescription:

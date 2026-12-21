@@ -15,6 +15,27 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/bantuan/tips-tutorial',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Tips & Tutorial — Panduan Teknis Mandiri OxygenWiFi.id',
+    description:
+      'Panduan pengaturan password WiFi ONT, optimasi sinyal Dual Band, promo MGM Oxygen Circle, dan penggunaan Modem ONT OxygenWiFi.id.',
+    url: '/bantuan/tips-tutorial',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/banners/banner-stream-400.webp', width: 1280, height: 714, alt: 'Tips & Tutorial OxygenWiFi.id' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tips & Tutorial — Panduan Teknis Mandiri OxygenWiFi.id',
+    description:
+      'Panduan pengaturan WiFi ONT, optimasi sinyal Dual Band, dan tips teknis OxygenWiFi.id.',
+    images: ['/images/banners/banner-stream-400.webp'],
+  },
 };
 
 export default async function TipsTutorialPage() {

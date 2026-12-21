@@ -17,7 +17,6 @@ import type {
   TutorialArticle,
 } from '@/types/cms';
 import { DEFAULT_CMS_DATA, DEFAULT_CUSTOMERS } from './default-cms-data';
-import { PROMO_1212_CAMPAIGN, PROMO_1212_HERO_SLIDE } from '@/data/promo1212';
 import { PROMO_NATARU_CAMPAIGN, PROMO_NATARU_HERO_SLIDE } from '@/data/promoNataru';
 import { createPublicPb, withPbRetry } from './pb-client';
 import { hasSuperuserCredentials, isPocketBaseEnabled, withAdminPb } from './pb-admin';
@@ -246,44 +245,65 @@ function normalizePublicCtaHref(href: string): string {
   if (href.startsWith('/berlangganan?')) return '/berlangganan';
   if (href.startsWith('/paket?segment=apartemen')) return '/apartemen-prabayar';
   if (href.startsWith('/paket?segment=rumah')) return '/paket/stream';
-  if (href === '/promo/promo-12-12-oxygen') return '/promo-1212';
-  if (href === '/promo/promo-nataru-2026-oxylite') return '/promo-nataru-2026';
+  if (
+    href === '/promo/promo-12-12-oxygen' ||
+    href === '/promo-1212' ||
+    href === '/promo/promo-nataru-2026-oxylite'
+  ) {
+    return '/promo-nataru-2026';
+  }
   return href;
 }
 
+function isExpired1212Slide(s: HeroSlide): boolean {
+  const hay = `${s.id} ${s.campaign_code} ${s.cta_href} ${s.title}`.toLowerCase();
+  return hay.includes('12-12') || hay.includes('1212') || hay.includes('12.12');
+}
+
+function isExpired1212Promo(p: PromoCampaign): boolean {
+  const hay = `${p.id} ${p.slug} ${p.title}`.toLowerCase();
+  return hay.includes('12-12') || hay.includes('1212') || hay.includes('12.12');
+}
+
 function withActiveCampaignOverrides(store: CmsDataStore): CmsDataStore {
-  const normalizedSlides = store.hero_slides.map((s) => ({
-    ...s,
-    cta_href: normalizePublicCtaHref(s.cta_href),
-  }));
-  const has1212Slide = normalizedSlides.some(
-    (s) => s.id === PROMO_1212_HERO_SLIDE.id || s.campaign_code === PROMO_1212_HERO_SLIDE.campaign_code
-  );
-  const with1212Slides = has1212Slide
-    ? normalizedSlides
-    : [PROMO_1212_HERO_SLIDE, ...normalizedSlides];
-  const hasNataruSlide = with1212Slides.some(
+  const normalizedSlides = store.hero_slides
+    .filter((s) => !isExpired1212Slide(s))
+    .map((s) => ({
+      ...s,
+      cta_href: normalizePublicCtaHref(s.cta_href),
+    }));
+  const hasNataruSlide = normalizedSlides.some(
     (s) =>
       s.id === PROMO_NATARU_HERO_SLIDE.id ||
       s.campaign_code === PROMO_NATARU_HERO_SLIDE.campaign_code
   );
   const hero_slides = hasNataruSlide
-    ? with1212Slides
-    : [PROMO_NATARU_HERO_SLIDE, ...with1212Slides];
+    ? normalizedSlides
+    : [PROMO_NATARU_HERO_SLIDE, ...normalizedSlides];
 
-  const normalizedPromos = store.promos.map((p) => ({
-    ...p,
-    cta_target_url: normalizePublicCtaHref(p.cta_target_url),
+  const normalizedPromos = store.promos
+    .filter((p) => !isExpired1212Promo(p))
+    .map((p) => ({
+      ...p,
+      cta_target_url: normalizePublicCtaHref(p.cta_target_url),
+    }));
+  const hasNataruPromo = normalizedPromos.some((p) => p.slug === PROMO_NATARU_CAMPAIGN.slug);
+  const promos = hasNataruPromo ? normalizedPromos : [PROMO_NATARU_CAMPAIGN, ...normalizedPromos];
+
+  const packages = store.packages.map((pkg) => ({
+    ...pkg,
+    features: pkg.features.map((feat) =>
+      /12\.12|1212|12\s*get\s*12|3\s*get\s*1/i.test(feat)
+        ? 'Gratis Cek Jalur ODP & Dukungan Teknis 24 Jam'
+        : feat
+    ),
   }));
-  const has1212Promo = normalizedPromos.some((p) => p.slug === PROMO_1212_CAMPAIGN.slug);
-  const with1212Promos = has1212Promo ? normalizedPromos : [PROMO_1212_CAMPAIGN, ...normalizedPromos];
-  const hasNataruPromo = with1212Promos.some((p) => p.slug === PROMO_NATARU_CAMPAIGN.slug);
-  const promos = hasNataruPromo ? with1212Promos : [PROMO_NATARU_CAMPAIGN, ...with1212Promos];
 
   return {
     ...store,
     hero_slides,
     promos,
+    packages,
   };
 }
 

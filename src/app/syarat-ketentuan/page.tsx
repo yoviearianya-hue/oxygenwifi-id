@@ -11,6 +11,27 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/syarat-ketentuan',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Syarat & Ketentuan Layanan OxygenWiFi.id',
+    description:
+      'Syarat ketentuan berlangganan layanan internet OxygenWiFi.id, Jaminan Pengembalian Dana 100%, Program Oxygen Circle (MGM), dan kebijakan privasi UU PDP.',
+    url: '/syarat-ketentuan',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/banners/hero-main-bg.webp', width: 1280, height: 714, alt: 'Syarat & Ketentuan OxygenWiFi.id' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Syarat & Ketentuan OxygenWiFi.id',
+    description:
+      'Syarat ketentuan layanan, Jaminan Pengembalian Dana 100%, dan kebijakan privasi UU PDP OxygenWiFi.id.',
+    images: ['/images/banners/hero-main-bg.webp'],
+  },
 };
 
 const SECTIONS = [

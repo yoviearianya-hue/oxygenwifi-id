@@ -95,14 +95,6 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/promo-1212"
-                  className="text-orange-300 font-semibold hover:text-[#FF6B24] transition-colors"
-                >
-                  Promo 12.12 (300 Mbps Rp 137rb)
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/promo-wifi-oxygen-185-ribu"
                   className="hover:text-[#FF6B24] transition-colors"
                 >
@@ -292,11 +284,8 @@ export function Footer() {
             <Link href="/bantuan/hubungi-kami" className="hover:text-white transition-colors">
               Kontak Resmi
             </Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
             <Link href="/syarat-ketentuan" className="hover:text-white transition-colors">
-              Syarat &amp; Ketentuan
+              Kebijakan Privasi &amp; Syarat
             </Link>
             <button
               type="button"

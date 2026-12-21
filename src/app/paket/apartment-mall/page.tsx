@@ -18,6 +18,27 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/paket/apartment-mall',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Apartemen & Close Area (Sistem Prabayar) — Bulanan & Yearly Bebas FUP',
+    description:
+      'Paket Internet Only Apartemen & Close Area Sistem Prabayar OxygenWiFi.id: Bulanan 75–200 Mbps (Rp 297rb–540rb) & Yearly (Rp 2,97jt–5,4jt). Bebas FUP, Gratis Instalasi Rp 400rb, Sewa ONT & PPN 11%.',
+    url: '/paket/apartment-mall',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/hero-fiber.webp', width: 1280, height: 714, alt: 'Paket Internet Apartemen & Close Area OxygenWiFi.id' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Apartemen & Close Area Prabayar OxygenWiFi.id',
+    description:
+      'Internet Apartemen & Close Area Prabayar 75–200 Mbps mulai Rp 297rb/bln all-in PPN 11%, gratis instalasi & sewa ONT.',
+    images: ['/images/hero-fiber.webp'],
+  },
 };
 
 export default async function ApartmentMallPage() {
@@ -67,8 +88,12 @@ export default async function ApartmentMallPage() {
         <section className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 bg-gradient-to-br from-orange-50 via-white to-emerald-50 p-5 sm:p-7 flex justify-center">
             <img
-              src="/images/promo-apartemen-prabayar.jpg"
+              src="/images/promo-apartemen-prabayar.webp"
               alt="Daftar Harga Paket Internet Prabayar Apartemen & Close Area OxygenWiFi.id"
+              width={520}
+              height={794}
+              loading="lazy"
+              decoding="async"
               className="w-full max-w-[380px] rounded-2xl object-contain shadow-lg ring-1 ring-slate-200"
             />
           </div>

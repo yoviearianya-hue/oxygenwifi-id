@@ -294,8 +294,8 @@ export function PromoNataruSection({
                 Promo Nataru Oxylite berlaku khusus wilayah tercover Oxygen.id di Pulau Jawa
                 (Jabodetabek, Bandung, Semarang, Yogyakarta, Surabaya, Malang &amp; sekitarnya).
                 Butuh 100–400 Mbps? Cek juga{' '}
-                <Link href="/promo-1212" className="font-bold text-amber-300 underline">
-                  Promo 12.12 Stream 300–400 Mbps
+                <Link href="/paket/stream" className="font-bold text-amber-300 underline">
+                  Paket Perumahan Stream 75–400 Mbps
                 </Link>
                 .
               </p>

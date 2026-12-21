@@ -86,14 +86,9 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
                 {formatBillingCycle(pkg.billing_cycle)}
               </span>
             </div>
-            {pkg.category === 'stream' && pkg.speed_mbps === 300 && (
-              <p className="mt-2 rounded-lg bg-indigo-50 border border-indigo-200/80 px-2.5 py-1.5 text-[11px] font-bold text-[#4C1D95]">
-                Promo 12.12 AP 12 Get 12: setara Rp 137.838/bln* • AP 3 Get 1: Rp 918rb (After PPN)
-              </p>
-            )}
-            {pkg.category === 'stream' && pkg.speed_mbps === 400 && (
-              <p className="mt-2 rounded-lg bg-indigo-50 border border-indigo-200/80 px-2.5 py-1.5 text-[11px] font-bold text-[#4C1D95]">
-                Promo 12.12 AP 12 Get 12: setara Rp 160.360/bln* • AP 3 Get 1: Rp 1,068jt (After PPN)
+            {pkg.category === 'stream' && pkg.speed_mbps >= 300 && (
+              <p className="mt-2 rounded-lg bg-emerald-50 border border-emerald-200/80 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800">
+                100% Fiber Optic • Unlimited Tanpa FUP &amp; Gratis Pinjam ONT
               </p>
             )}
           </div>
@@ -132,10 +127,10 @@ export function PackageCard({ pkg }: { pkg: PackageItem }) {
         </TawkChatButton>
         {pkg.category === 'stream' && pkg.speed_mbps >= 300 && (
           <Link
-            href="/promo-1212"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-[11px] font-bold text-[#4C1D95] hover:bg-indigo-100/80 transition-colors text-center"
+            href="/promo-nataru-2026"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] font-bold text-amber-900 hover:bg-amber-100/80 transition-colors text-center"
           >
-            <span>Lihat Promo 12.12 AP 3 Get 1 &amp; 12 Get 12</span>
+            <span>Lihat Promo Nataru 2026 Oxylite (Pulau Jawa)</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         )}

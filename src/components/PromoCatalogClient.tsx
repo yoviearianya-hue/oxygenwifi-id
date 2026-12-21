@@ -45,11 +45,9 @@ export function PromoCatalogClient({ promos }: { promos: PromoCampaign[] }) {
             promo.banner_desktop_url.includes('promo-apartemen-prabayar') ||
             promo.banner_desktop_url.includes('promo-nataru-2026-oxylite');
           const targetHref =
-            promo.slug === 'promo-12-12-oxygen'
-              ? '/promo-1212'
-              : promo.slug === 'promo-nataru-2026-oxylite'
-                ? '/promo-nataru-2026'
-                : `/promo/${promo.slug}`;
+            promo.slug === 'promo-nataru-2026-oxylite'
+              ? '/promo-nataru-2026'
+              : `/promo/${promo.slug}`;
           return (
             <Link
               key={promo.id}

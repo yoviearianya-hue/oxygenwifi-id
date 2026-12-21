@@ -361,7 +361,7 @@ export function getPackageProductVisual(
     return {
       src: '/images/products/product-stream-ultra.webp',
       alt: `Ilustrasi perangkat WiFi fiber ultra cepat ${pkg.name}`,
-      label: 'Ultra Speed • Promo 12.12 Ready',
+      label: 'Ultra Speed • 100% Fiber Optic',
     };
   }
   return {

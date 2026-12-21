@@ -32,6 +32,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: PAGE_URL,
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: 'Promo WiFi Oxygen 185 Ribu — Stream 75 Mbps Tanpa FUP | OxygenWiFi.id',
     description:

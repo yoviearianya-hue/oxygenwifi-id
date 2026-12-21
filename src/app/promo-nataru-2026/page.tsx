@@ -379,20 +379,20 @@ export default function PromoNataru2026Page() {
         {/* Contextual Internal Links */}
         <section aria-label="Tautan layanan terkait" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link
-            href="/promo-1212"
+            href="/paket/stream"
             className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] transition-colors flex flex-col justify-between gap-2"
           >
             <div>
               <div className="text-xs font-extrabold text-[#C23B00] uppercase">Kecepatan Ultra</div>
               <div className="mt-1 text-sm font-extrabold text-[#1A1D20] group-hover:text-[#C23B00]">
-                Promo 12.12 (300–400 Mbps)
+                Paket Stream (75–400 Mbps)
               </div>
               <p className="mt-1 text-xs text-slate-600">
-                Bayar 12 Gratis 12 setara Rp 137 ribuan/bln sebelum PPN.
+                Pilihan rumah tapak mulai Rp 185.000/bln Unlimited Tanpa FUP.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C23B00]">
-              <span>Lihat Promo 12.12</span>
+              <span>Lihat Paket Stream</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </Link>

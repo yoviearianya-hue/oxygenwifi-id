@@ -14,6 +14,27 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/news',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'News — Berita, Pengumuman & Siaran Pers OxygenWiFi.id',
+    description:
+      'Kabar terbaru seputar paket Stream 75–400 Mbps, Promo Oxygen Circle, perluasan jaringan fiber optik, dan siaran pers resmi OxygenWiFi.id MoraRepublic.',
+    url: '/news',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/oxygen/hero-tvc-2026.webp', width: 1280, height: 714, alt: 'Newsroom OxygenWiFi.id' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'News — Berita & Siaran Pers OxygenWiFi.id',
+    description:
+      'Kabar terbaru seputar layanan internet fiber optik dan pengumuman resmi OxygenWiFi.id.',
+    images: ['/images/oxygen/hero-tvc-2026.webp'],
+  },
 };
 
 export default async function NewsPage() {

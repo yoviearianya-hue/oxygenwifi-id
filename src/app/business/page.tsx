@@ -12,6 +12,27 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/business',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Oxygen.id Business — Solusi Internet Fiber B2B & Korporasi',
+    description:
+      'Layanan internet dedicated dan broadband business 100% Fiber Optic Oxygen.id untuk UKM, perkantoran, hotel, dan enterprise.',
+    url: '/business',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/hero-fiber.webp', width: 1280, height: 714, alt: 'Oxygen.id Business Fiber Optic' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Oxygen.id Business — Solusi Internet Fiber B2B & Korporasi',
+    description:
+      'Layanan internet dedicated & broadband business 100% Fiber Optic untuk UKM, kantor, dan enterprise.',
+    images: ['/images/hero-fiber.webp'],
+  },
 };
 
 export default function BusinessPage() {

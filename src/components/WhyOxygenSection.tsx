@@ -19,9 +19,9 @@ const ADVANTAGES = [
   },
   {
     icon: Lock,
-    title: 'Kunci Tarif Hingga 2 Tahun (Hemat 50%)',
+    title: 'Harga Flat All-In Pajak (Promo Nataru 2026)',
     description:
-      'Lewat skema Bayar 12 Gratis 12, biaya 300 Mbps setara Rp 137 ribuan/bln (sebelum PPN) bebas kenaikan tarif.',
+      'Lewat paket Oxylite 10–75 Mbps (khusus Area Pulau Jawa), tarif mulai Rp 116.550/bln sudah termasuk PPN, gratis pasang, & sewa ONT.',
     accent: 'bg-indigo-50 text-[#4C1D95] border-indigo-200/80',
   },
   {

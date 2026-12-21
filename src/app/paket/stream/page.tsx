@@ -6,7 +6,6 @@ import { readCmsStore } from '@/lib/cms-store';
 import { toJsonLd } from '@/lib/structured-data';
 import { PackageCard, buildPackageJsonLd } from '@/components/PackageCard';
 import { OxygenPoweredLogo, SubBrandBadge } from '@/components/BrandLogos';
-import { Promo1212Section } from '@/components/Promo1212Section';
 import { PromoNataruSection } from '@/components/PromoNataruSection';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +16,27 @@ export const metadata: Metadata = {
     'Paket Stream OxygenWiFi.id: Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), dan Stream 400 (Rp 356rb) Unlimited tanpa FUP.',
   alternates: {
     canonical: '/paket/stream',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Stream — WiFi Rumah Super Cepat Up to 400 Mbps',
+    description:
+      'Paket Stream OxygenWiFi.id: Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), dan Stream 400 (Rp 356rb) Unlimited tanpa FUP.',
+    url: '/paket/stream',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/banners/banner-stream-400.webp', width: 1280, height: 714, alt: 'Paket Stream OxygenWiFi.id Up to 400 Mbps' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Stream — WiFi Rumah Super Cepat Up to 400 Mbps',
+    description:
+      'Paket Stream 75–400 Mbps Unlimited Tanpa FUP mulai Rp 185.000/bulan + Promo Nataru 2026 Oxylite khusus Pulau Jawa.',
+    images: ['/images/banners/banner-stream-400.webp'],
   },
 };
 
@@ -82,7 +102,6 @@ export default async function StreamPage() {
 
       <div className="oxy-container mt-12 space-y-12">
         <PromoNataruSection variant="full" trackingPrefix="stream" />
-        <Promo1212Section variant="full" trackingPrefix="stream" />
 
         <div>
           <div className="mb-6">

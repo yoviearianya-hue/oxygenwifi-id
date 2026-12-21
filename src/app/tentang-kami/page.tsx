@@ -13,6 +13,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/tentang-kami',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Tentang Kami — Profil OxygenWiFi.id & MoraRepublic',
+    description: `Profil resmi OxygenWiFi.id di bawah naungan ${SITE_CONFIG.legalCorporateName} (MoraRepublic) — penyedia layanan internet 100% Fiber Optic Unlimited Tanpa FUP di Indonesia.`,
+    url: '/tentang-kami',
+    siteName: SITE_CONFIG.brandName,
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/banners/hero-main-bg.webp', width: 1280, height: 714, alt: 'Tentang OxygenWiFi.id MoraRepublic' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tentang Kami — OxygenWiFi.id & MoraRepublic',
+    description: `Profil resmi OxygenWiFi.id (${SITE_CONFIG.legalCorporateName}) penyedia internet 100% Fiber Optic Unlimited Tanpa FUP.`,
+    images: ['/images/banners/hero-main-bg.webp'],
+  },
 };
 
 export default function TentangKamiPage() {

@@ -145,12 +145,12 @@ export default function HotNewsPage() {
             <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
               <div className="font-extrabold text-[#C23B00]">Simulasi Promo &amp; Tarif 2026</div>
               <p className="text-slate-600 leading-relaxed">
-                Hitungan nyata penghematan{' '}
+                Panduan memilih{' '}
                 <Link
-                  href="/hot-news/hitung-untung-promo-wifi-12-12-advance-payment"
+                  href="/hot-news/panduan-memilih-paket-oxylite-nataru-2026-area-jawa"
                   className="font-bold text-[#1A1D20] underline hover:text-[#C23B00]"
                 >
-                  Promo 12.12 Advance Payment 12 Get 12
+                  Promo Nataru 2026 Oxylite Pulau Jawa
                 </Link>
                 , paket Stream mulai Rp 185rb/bln, hingga total biaya internet setahun penuh.
               </p>
@@ -187,7 +187,7 @@ export default function HotNewsPage() {
         {/* Cross-linking ke halaman utama layanan */}
         <section aria-label="Tautan layanan terkait" className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link
-            href="/promo-1212"
+            href="/promo-nataru-2026"
             className="group rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C23B00] hover:shadow-md transition-all flex items-center justify-between gap-3"
           >
             <div className="flex items-start gap-3">
@@ -195,9 +195,9 @@ export default function HotNewsPage() {
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#C23B00] uppercase">Flash Promo 12.12</div>
+                <div className="text-xs font-extrabold text-[#C23B00] uppercase">Promo Nataru 2026</div>
                 <div className="mt-0.5 text-sm font-extrabold text-[#1A1D20] group-hover:text-[#C23B00]">
-                  300 Mbps Rp 137rb/bln (12 Get 12)
+                  Oxylite 10–75 Mbps Mulai Rp 116.550/bln
                 </div>
               </div>
             </div>

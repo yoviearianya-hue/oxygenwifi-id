@@ -11,6 +11,27 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/bantuan/cara-bayar',
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Info Cara Bayar Tagihan OxygenWiFi.id',
+    description:
+      'Panduan lengkap cara pembayaran resmi tagihan OxygenWiFi.id melalui Virtual Account Bank, Transfer, E-Wallet, QRIS, dan Gerai Ritel Modern.',
+    url: '/bantuan/cara-bayar',
+    siteName: 'OxygenWiFi.id',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/images/promo-banner-bg.webp', width: 1280, height: 714, alt: 'Cara Bayar OxygenWiFi.id' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Info Cara Bayar Tagihan OxygenWiFi.id',
+    description:
+      'Panduan pembayaran resmi OxygenWiFi.id via VA Bank, Transfer, E-Wallet, QRIS, dan Gerai Ritel.',
+    images: ['/images/promo-banner-bg.webp'],
+  },
 };
 
 export default function CaraBayarPage() {

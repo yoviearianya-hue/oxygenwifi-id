@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   description:
     'Kebijakan perlindungan data pribadi (UU PDP) serta syarat & ketentuan layanan internet OxygenWiFi.id (PT Ekamas Mora Republik Tbk).',
   alternates: {
-    canonical: '/privacy',
+    canonical: '/syarat-ketentuan',
+  },
+  robots: {
+    index: false,
+    follow: true,
   },
 };
 

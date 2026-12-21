@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from './site-config';
+import { PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
 
 /**
  * Structured data (Schema.org JSON-LD) untuk OxygenWiFi.id.
@@ -20,24 +21,20 @@ type CatalogPackage = {
   price: number;
   url: string;
   isStartingPrice?: boolean;
+  taxIncluded?: boolean;
+  areaServedName?: string;
 };
 
 export const OFFER_CATALOG_PACKAGES: CatalogPackage[] = [
-  {
-    name: 'Oxylite 10 (Promo Nataru 2026)',
-    description:
-      'WiFi Rumah Oxylite 10 Mbps Unlimited Tanpa FUP — Harga Flat All-In PPN, Gratis Pasang & Sewa ONT (Khusus Area Pulau Jawa)',
-    price: 116550,
+  ...PROMO_NATARU_PACKAGES.map((pkg, idx) => ({
+    name: `${pkg.name}${pkg.badge ? ` (${pkg.badge})` : ''} — Promo Nataru 2026`,
+    description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP — Harga Flat All-In PPN, Gratis Pasang & Sewa ONT (Khusus Area Pulau Jawa)`,
+    price: pkg.priceAllInIdr,
     url: `${SITE_URL}/promo-nataru-2026`,
-    isStartingPrice: true,
-  },
-  {
-    name: 'Oxylite 50 Paling Laris (Promo Nataru 2026)',
-    description:
-      'WiFi Rumah Oxylite 50 Mbps Unlimited Tanpa FUP — Harga Flat All-In PPN, Gratis Pasang & Sewa ONT (Khusus Area Pulau Jawa)',
-    price: 138750,
-    url: `${SITE_URL}/promo-nataru-2026`,
-  },
+    isStartingPrice: idx === 0,
+    taxIncluded: true,
+    areaServedName: 'Pulau Jawa',
+  })),
   {
     name: 'Stream 75',
     description: 'WiFi Rumah 75 Mbps Unlimited Tanpa FUP — 100% Fiber Optic',
@@ -82,12 +79,12 @@ export const HOME_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'Apakah internet OxygenWiFi.id benar-benar Unlimited Tanpa FUP?',
     answer:
-      'Ya. Seluruh paket Perumahan (Stream 75–400 Mbps) maupun Apartemen / Close Area Prabayar menggunakan jaringan 100% Fiber Optic (FTTH) True Unlimited Tanpa FUP, tanpa pembatasan kuota harian maupun bulanan.',
+      'Ya. Seluruh paket Promo Nataru 2026 Oxylite (10–75 Mbps khusus Area Pulau Jawa), paket Perumahan Stream (75–400 Mbps), maupun Apartemen / Close Area Prabayar menggunakan jaringan 100% Fiber Optic (FTTH) Unlimited Tanpa FUP, tanpa pembatasan kuota harian maupun bulanan.',
   },
   {
     question: 'Apakah ada biaya instalasi dan biaya sewa modem ONT?',
     answer:
-      'Untuk paket Apartemen & Close Area Prabayar, biaya instalasi (normal Rp 400.000) GRATIS dan modem WiFi ONT dipinjamkan tanpa biaya sewa, sudah termasuk PPN 11%. Untuk paket Perumahan Stream, modem WiFi ONT dipinjamkan selama masa berlangganan aktif.',
+      'Untuk Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550–Rp 179.820/bln, khusus Area Pulau Jawa), biaya pemasangan dan sewa perangkat ONT GRATIS dengan harga flat sudah termasuk pajak/PPN. Untuk paket Apartemen & Close Area Prabayar, biaya instalasi (normal Rp 400.000) GRATIS dan modem WiFi ONT dipinjamkan tanpa biaya sewa, sudah termasuk PPN 11%. Untuk paket Perumahan Stream, modem WiFi ONT dipinjamkan selama masa berlangganan aktif.',
   },
   {
     question: 'Bagaimana cara mendapatkan potongan tagihan Rp 100.000 dari Promo Oxygen Circle?',
@@ -111,7 +108,7 @@ export const SITE_JSON_LD = {
       alternateName: ['OxygenWiFi.id', 'Oxygen.id', 'MoraRepublic'],
       legalName: SITE_CONFIG.legalCorporateName,
       description:
-        'Penyedia layanan internet (ISP) 100% Fiber Optic Unlimited Tanpa FUP untuk WiFi Rumah (Stream 75–400 Mbps) dan Apartemen & Close Area Prabayar.',
+        'Penyedia layanan internet (ISP) 100% Fiber Optic Unlimited Tanpa FUP: Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bln all-in PPN, khusus Area Pulau Jawa), WiFi Rumah Stream (75–400 Mbps), dan Apartemen & Close Area Prabayar.',
       url: SITE_URL_SLASH,
       logo: {
         '@type': 'ImageObject',
@@ -131,7 +128,10 @@ export const SITE_JSON_LD = {
         postalCode: '12820',
         addressCountry: 'ID',
       },
-      areaServed: { '@type': 'Country', name: 'Indonesia' },
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Pulau Jawa' },
+        { '@type': 'Country', name: 'Indonesia' },
+      ],
       sameAs: [SITE_CONFIG.whatsappUrl],
       contactPoint: {
         '@type': 'ContactPoint',
@@ -157,6 +157,9 @@ export const SITE_JSON_LD = {
         price: pkg.price,
         priceCurrency: 'IDR',
         availability: 'https://schema.org/InStock',
+        areaServed: pkg.areaServedName
+          ? { '@type': 'AdministrativeArea', name: pkg.areaServedName }
+          : { '@type': 'Country', name: 'Indonesia' },
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
           price: pkg.price,
@@ -164,6 +167,7 @@ export const SITE_JSON_LD = {
           priceCurrency: 'IDR',
           unitCode: 'MON',
           unitText: 'bulan',
+          ...(pkg.taxIncluded ? { valueAddedTaxIncluded: true } : {}),
         },
         itemOffered: {
           '@type': 'Service',

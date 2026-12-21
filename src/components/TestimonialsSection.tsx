@@ -16,31 +16,31 @@ const TESTIMONIALS: TestimonialCase[] = [
     id: 'testi-raka',
     imageSrc: '/images/promo-1212/testimonial-gamer-creator.webp',
     imageAlt: 'Raka gamer dan kreator konten di Jakarta Selatan menggunakan Stream 400 Mbps Oxygen.id',
-    packageBadge: 'Stream 400 Mbps • 3 Get 1',
+    packageBadge: 'Stream 400 Mbps • Unlimited',
     badgeTone: 'bg-[#4C1D95] text-white',
     name: 'Raka — Gamer & Kreator Konten (Jakarta Selatan)',
     quote:
-      'Sebelumnya tiap upload video ke Drive sambil mabar pasti ping loncat. Pindah ke Stream 400 Mbps ambil skema 3 Gratis 1, upload ngebut dan ping tetap anteng di jam sibuk malam.',
+      'Sebelumnya tiap upload video ke Drive sambil mabar pasti ping loncat. Pindah ke Stream 400 Mbps fiber optik tanpa FUP, upload ngebut dan ping tetap anteng di jam sibuk malam.',
   },
   {
     id: 'testi-nadia',
     imageSrc: '/images/promo-1212/card-3get1-wfh.webp',
     imageAlt: 'Nadia pekerja remote WFH di Bekasi bekerja lancar dengan WiFi fiber Stream 300 Mbps',
-    packageBadge: 'Stream 300 Mbps • 3 Get 1',
+    packageBadge: 'Oxylite 50 Mbps • Nataru 2026',
     badgeTone: 'bg-sky-700 text-white',
     name: 'Nadia — Remote Worker WFH (Bekasi)',
     quote:
-      'Awalnya mau coba dulu 4 bulan tanpa komitmen panjang. Ternyata meeting 6 jam sehari sambil TV ruang tamu nyala terus tidak pernah putus. Total bayarnya jauh lebih hemat.',
+      'Pilihan harga flat sudah termasuk pajak bikin anggaran rumah tenang. Meeting 6 jam sehari sambil TV ruang tamu menyala terus tetap lancar tanpa penurunan kecepatan di akhir bulan.',
   },
   {
     id: 'testi-hendra',
     imageSrc: '/images/promo-1212/card-12get12-family.webp',
-    imageAlt: 'Keluarga Hendra di Tangerang menikmati WiFi Stream 300 Mbps 12 Get 12 dan Vidio Platinum bersama',
-    packageBadge: 'Stream 300 Mbps • 12 Get 12 + Vidio',
+    imageAlt: 'Keluarga Hendra di Tangerang menikmati WiFi fiber Unlimited tanpa FUP Oxygen.id bersama',
+    packageBadge: 'Oxylite 75 Mbps • Area Pulau Jawa',
     badgeTone: 'bg-[#C23B00] text-white',
-    name: 'Keluarga Hendra — 15+ Perangkat (Tangerang)',
+    name: 'Keluarga Hendra — 10+ Perangkat (Tangerang)',
     quote:
-      'Langsung ambil Bayar 12 Gratis 12 biar tidak repot bayar tiap bulan. Hitungannya cuma Rp 153 ribu/bln sudah termasuk PPN buat 300 Mbps, ditambah Vidio Platinum buat nonton bola bareng anak-anak.',
+      'Sejak pasang paket Oxylite 75 Mbps di Promo Nataru 2026, seluruh keluarga streaming dan video call bersamaan tetap nyaman. Gratis pasang, gratis sewa alat, dan tagihan all-in pajak Rp 179.820/bln.',
   },
 ];
 
@@ -66,7 +66,7 @@ export function TestimonialsSection() {
           </div>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md">
             Pengalaman pelanggan perumahan dan keluarga aktif yang beralih ke jaringan fiber optik
-            tanpa FUP Oxygen.id dengan skema Promo 12.12.
+            tanpa FUP Oxygen.id dan Promo Nataru 2026 Oxylite (Pulau Jawa).
           </p>
         </div>
 

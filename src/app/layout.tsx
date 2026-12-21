@@ -70,12 +70,6 @@ export default async function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        {isHomePage && (
-          <link
-            rel="canonical"
-            href={`${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/`}
-          />
-        )}
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <script

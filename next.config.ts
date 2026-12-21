@@ -29,7 +29,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/promo/promo-12-12-oxygen',
-        destination: '/promo-1212',
+        destination: '/promo-nataru-2026',
+        permanent: true,
+      },
+      {
+        source: '/promo-1212',
+        destination: '/promo-nataru-2026',
         permanent: true,
       },
       {
@@ -70,6 +75,41 @@ const nextConfig: NextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/sitemap.xml',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/xml; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/robots.txt',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/plain; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/google5777e50acc88e9eb.html',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/html; charset=utf-8',
           },
         ],
       },

@@ -32,7 +32,6 @@ import { PromoHighlightSection } from '@/components/PromoHighlightSection';
 import { MoraRepublicLogo } from '@/components/BrandLogos';
 import { TawkChatButton } from '@/components/TawkChatButton';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
-import { Promo1212Section } from '@/components/Promo1212Section';
 import { PromoNataruSection } from '@/components/PromoNataruSection';
 import { WhyOxygenSection } from '@/components/WhyOxygenSection';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
@@ -47,6 +46,9 @@ export const metadata: Metadata = {
     absolute: SITE_CONFIG.seo.homeTitle,
   },
   description: SITE_CONFIG.seo.homeDescription,
+  alternates: {
+    canonical: HOME_CANONICAL_URL,
+  },
   robots: {
     index: true,
     follow: true,
@@ -120,8 +122,11 @@ export default async function HomePage() {
         name: 'OxygenWiFi.id 100% Fiber Optic Broadband Internet',
         serviceType: 'Fiber Optic Broadband Internet (FTTH)',
         description:
-          'Layanan internet 100% Fiber Optic Unlimited Tanpa FUP untuk Perumahan (Stream 75–400 Mbps) serta Apartemen & Close Area Sistem Prabayar (Bulanan & Yearly).',
-        areaServed: { '@type': 'Country', name: 'Indonesia' },
+          'Layanan internet 100% Fiber Optic Unlimited Tanpa FUP: Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bln all-in PPN, khusus Area Pulau Jawa), Perumahan Stream (75–400 Mbps), serta Apartemen & Close Area Sistem Prabayar.',
+        areaServed: [
+          { '@type': 'AdministrativeArea', name: 'Pulau Jawa' },
+          { '@type': 'Country', name: 'Indonesia' },
+        ],
         provider: {
           '@id': `${baseUrl}/#organization`,
         },
@@ -228,10 +233,7 @@ export default async function HomePage() {
       {/* 4A. Promo Nataru 2026 Oxygen.id — Pricelist Oxylite 10–75 Mbps All-In PPN (Pulau Jawa) */}
       <PromoNataruSection variant="home" trackingPrefix="home" />
 
-      {/* 4B. Promo 12.12 Oxygen.id — Redesigned Hero, 2 Kartu Paket & Strip Vidio Platinum */}
-      <Promo1212Section variant="home" trackingPrefix="home" />
-
-      {/* 4C. Keunggulan Jaringan Fiber Oxygen.id (WhyOxygenSection) */}
+      {/* 4B. Keunggulan Jaringan Fiber Oxygen.id (WhyOxygenSection) */}
       <WhyOxygenSection />
 
       {/* 4D. Testimoni & Studi Kasus Pengguna (TestimonialsSection) */}
@@ -314,14 +316,9 @@ export default async function HomePage() {
                             {formatBillingCycle(pkg.billing_cycle)}
                           </span>
                         </div>
-                        {pkg.speed_mbps === 300 && (
-                          <p className="mt-1 text-[10px] font-bold text-[#4C1D95]">
-                            Promo 12.12 AP 12+12: setara Rp 137rb/bln*
-                          </p>
-                        )}
-                        {pkg.speed_mbps === 400 && (
-                          <p className="mt-1 text-[10px] font-bold text-[#4C1D95]">
-                            Promo 12.12 AP 12+12: setara Rp 160rb/bln*
+                        {pkg.speed_mbps >= 300 && (
+                          <p className="mt-1 text-[10px] font-bold text-emerald-700">
+                            Unlimited Tanpa FUP • 100% Fiber Optic
                           </p>
                         )}
                       </div>
@@ -925,12 +922,6 @@ export default async function HomePage() {
                 className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
               >
                 Syarat &amp; Ketentuan (Terms &amp; Legal)
-              </Link>
-              <Link
-                href="/privacy"
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:border-[#FF5500] hover:text-[#C23B00] transition-colors"
-              >
-                Kebijakan Privasi (Privacy)
               </Link>
             </div>
           </div>

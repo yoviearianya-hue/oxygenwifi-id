@@ -19,14 +19,44 @@ export async function generateMetadata({
   const { slug } = await params;
   const cms = await readCmsStore();
   const article = cms.news.find((n) => n.slug === slug);
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   if (!article) {
-    return { title: 'Berita Tidak Ditemukan', alternates: { canonical: `/news/${slug}` } };
+    return {
+      title: 'Berita Tidak Ditemukan',
+      alternates: { canonical: `${baseUrl}/news/${slug}` },
+      robots: { index: false, follow: true },
+    };
   }
+  const canonicalUrl = `${baseUrl}/news/${article.slug}`;
+  const coverUrl = `${baseUrl}${toWebpSrc(article.cover_image || '/images/banners/hero-main-bg.webp')}`;
+  const isoDate = toIsoDateWib(article.published_at);
   return {
     title: article.title,
     description: article.excerpt,
     alternates: {
-      canonical: `/news/${article.slug}`,
+      canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      url: canonicalUrl,
+      siteName: SITE_CONFIG.brandName,
+      locale: 'id_ID',
+      type: 'article',
+      publishedTime: isoDate,
+      modifiedTime: isoDate,
+      authors: [article.author],
+      images: [{ url: coverUrl, width: 720, height: 402, alt: article.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.excerpt,
+      images: [coverUrl],
     },
   };
 }

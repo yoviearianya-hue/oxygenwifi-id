@@ -25,7 +25,7 @@ const PILLARS: ProductPillar[] = [
     key: 'stream',
     categoryLabel: 'Paket Perumahan',
     headline: 'WiFi Rumah Super Cepat 75–400 Mbps',
-    copy: 'Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), hingga Stream 400 (Rp 356rb) — plus Promo 12.12 AP 12 Get 12 mulai setara Rp 137rb/bln!',
+    copy: 'Stream 75 (Rp 185rb), Stream 100 (Rp 199rb), Stream 200 (Rp 242rb), Stream 300 (Rp 306rb), hingga Stream 400 (Rp 356rb) — plus Promo Nataru 2026 Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN (Pulau Jawa)!',
     href: '/paket/stream',
     posterSrc: '/images/products/product-stream-home.webp',
     accentBorder: 'hover:border-[#C23B00]',
