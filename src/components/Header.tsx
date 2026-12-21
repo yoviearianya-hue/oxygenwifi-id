@@ -214,7 +214,6 @@ export function Header() {
               <Link
                 href="/paket"
                 onClick={() => setOpenDropdown(null)}
-                aria-expanded={openDropdown === 'paket'}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith('/paket') ||
                   pathname.startsWith('/apartemen-prabayar') ||
@@ -388,7 +387,6 @@ export function Header() {
               <Link
                 href="/faq-pemasangan"
                 onClick={() => setOpenDropdown(null)}
-                aria-expanded={openDropdown === 'bantuan'}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith('/bantuan') ||
                   pathname.startsWith('/faq-pemasangan') ||

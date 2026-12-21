@@ -97,6 +97,7 @@ export function TestimonialsSection() {
 
                 <div className="p-6">
                   <div
+                    role="img"
                     className="flex items-center gap-0.5 text-amber-400 mb-3"
                     aria-label="Rating 5 dari 5 bintang"
                   >
