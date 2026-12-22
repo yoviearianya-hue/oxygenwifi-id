@@ -555,9 +555,9 @@ export const DEFAULT_CMS_DATA: CmsDataStore = {
             'Pastikan laptop atau smartphone Anda sudah tersambung ke jaringan WiFi modem ONT OxygenWiFi.id.',
         },
         {
-          title: 'Buka Alamat Konfigurasi ONT',
+          title: 'Buka Alamat Konfigurasi ONT Sesuai Merek',
           detail:
-            'Buka browser dan masukkan alamat IP gateway pada stiker belakang modem (umumnya 192.168.1.1 atau 192.168.100.1), lalu masuk dengan username & password admin perangkat.',
+            'Buka browser lalu masukkan IP gateway modem: 192.168.55.1 untuk ONT Dasan (admin/oxygen), 192.168.100.1 untuk ONT Huawei (user/user), atau 192.168.1.1 untuk ONT ZTE (user/user).',
         },
         {
           title: 'Simpan Nama SSID & Password Baru yang Kuat',

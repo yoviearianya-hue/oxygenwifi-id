@@ -101,7 +101,7 @@ const BANTUAN_ITEMS: BantuanNavItem[] = [
   {
     href: '/bantuan/tips-tutorial',
     title: 'Tips & Tutorial',
-    subtitle: 'Pengaturan ONT WiFi, Dual Band & Promo MGM',
+    subtitle: 'Setting ONT Dasan, Huawei, ZTE & 14 Video Panduan',
   },
   {
     href: '/bantuan/hubungi-kami',

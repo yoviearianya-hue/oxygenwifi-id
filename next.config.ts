@@ -8,7 +8,7 @@ const CONTENT_SECURITY_POLICY = [
   "font-src 'self' data: https://*.tawk.to https://fonts.gstatic.com",
   "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://cloudflareinsights.com https://c0-6fa785b9720f4f63a070b585fe6b7723.ecs.us-east-2.on.aws https://snofje0za8n8.cloud.run https://tawk.to https://*.tawk.to wss://*.tawk.to",
   "media-src 'self' blob: https://*.tawk.to",
-  "frame-src 'self' https://www.facebook.com https://tawk.to https://*.tawk.to",
+  "frame-src 'self' https://www.facebook.com https://tawk.to https://*.tawk.to https://www.youtube.com https://www.youtube-nocookie.com",
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -40,6 +40,26 @@ const nextConfig: NextConfig = {
       {
         source: '/promo/promo-nataru-2026-oxylite',
         destination: '/promo-nataru-2026',
+        permanent: true,
+      },
+      {
+        source: '/tips-tutorial',
+        destination: '/bantuan/tips-tutorial',
+        permanent: true,
+      },
+      {
+        source: '/tips-tutorial/tutorial-setting-ont-dasan',
+        destination: '/bantuan/tips-tutorial/tutorial-setting-ont-dasan',
+        permanent: true,
+      },
+      {
+        source: '/tips-tutorial/tutorial-setting-ont-huawei',
+        destination: '/bantuan/tips-tutorial/tutorial-setting-ont-huawei',
+        permanent: true,
+      },
+      {
+        source: '/tips-tutorial/tutorial-setting-ont-zte',
+        destination: '/bantuan/tips-tutorial/tutorial-setting-ont-zte',
         permanent: true,
       },
     ];
