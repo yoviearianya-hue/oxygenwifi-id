@@ -144,33 +144,58 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Endpoint publik AI discovery & protokol standar boleh dibaca lintas-origin
+        // Endpoint publik AI discovery & protokol standar boleh dibaca lintas-origin, tetapi tidak diindeks Google Search
         source: '/.well-known/:path*',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/openapi.json',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/llms.txt',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/server/mcp',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/server/acp/:path*',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/server/x402/:path*',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/server/openapi.json',
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
+        source: '/server/cms',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
         // Lindungi halaman admin & endpoint data pelanggan dari caching dan indexing

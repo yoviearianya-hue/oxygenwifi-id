@@ -142,6 +142,21 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Redirect URL heuristik keliru dari teks harga (mis. /bln, /bln*, /bln)) secara permanen ke /paket
+  const decodedPath = safeDecode(pathname);
+  const phantomBlnPaths = new Set(['/bln', '/bln*', '/bln)', '/bln,', '/bln.']);
+  if (phantomBlnPaths.has(pathname) || phantomBlnPaths.has(decodedPath)) {
+    const forwardedHost = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').split(',')[0].trim();
+    const rawProto = request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '');
+    const forwardedProto = (rawProto.split(',')[0].trim() || 'https');
+    const destUrl = forwardedHost
+      ? new URL('/paket', `${forwardedProto}://${forwardedHost}`)
+      : new URL('/paket', request.url);
+    const redirectResponse = NextResponse.redirect(destUrl, 308);
+    redirectResponse.headers.set('X-Robots-Tag', 'noindex, follow');
+    return redirectResponse;
+  }
+
   // Izinkan bypass markdown-negotiation untuk route API, PocketBase, discovery, dan aset statis
   if (
     pathname.startsWith('/_next') ||
