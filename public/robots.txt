@@ -1,7 +1,9 @@
 # robots.txt - OxygenWiFi.id
 User-agent: *
 Allow: /
-Disallow: /admin
+Allow: /hot-news/
+Allow: /images/
+Disallow: /admin/
 Disallow: /server/
 Disallow: /api/
 Disallow: /_/

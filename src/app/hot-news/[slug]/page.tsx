@@ -18,7 +18,7 @@ import {
   Tag,
   User,
 } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/site-config';
 import { toIsoDateWib, toJsonLd } from '@/lib/structured-data';
 import {
   formatHotNewsDate,
@@ -30,6 +30,7 @@ import { TawkChatButton } from '@/components/TawkChatButton';
 import { ShareButtonClient } from '@/components/ShareButtonClient';
 import { WhatsAppLogo } from '@/components/BrandLogos';
 import { HotNewsDiagram } from '@/components/HotNewsDiagram';
+import { HotNewsInteractiveWidget } from '@/components/HotNewsInteractiveWidget';
 
 export const dynamic = 'force-dynamic';
 
@@ -192,6 +193,9 @@ export default async function HotNewsDetailPage({
 
   const relatedArticles = getRelatedHotNews(article.slug, 3);
   const canonicalUrl = `${BASE_URL}/hot-news/${article.slug}`;
+  const articleWhatsAppUrl = buildWhatsAppUrl(
+    `Halo Yovi Oxygen, saya baru membaca artikel "${article.title}" di oxygenwifi.id dan ingin konsultasi paket atau cek ketersediaan jaringan di alamat saya.`
+  );
   const datePublishedValue = toIsoDateWib(article.publishedDate);
   const dateModifiedValue = toIsoDateWib(article.updatedDate ?? article.publishedDate);
   const publisherDisplayName = article.publisherName ?? SITE_CONFIG.legalCorporateName;
@@ -426,6 +430,8 @@ export default async function HotNewsDetailPage({
                           ))}
 
                           {sec.diagramId && <HotNewsDiagram diagramId={sec.diagramId} />}
+
+                          {sec.widgetId && <HotNewsInteractiveWidget widgetId={sec.widgetId} />}
 
                           {sec.bulletPoints && sec.bulletPoints.length > 0 && (
                             <ul className="space-y-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 p-5">
@@ -717,8 +723,17 @@ export default async function HotNewsDetailPage({
                       <span>{article.ctaSecondaryLabel ?? 'Lihat Daftar Paket Oxygen'}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#C23B00]" aria-hidden="true" />
                     </Link>
+                    {article.ctaSecondaryHref && article.ctaSecondaryHref !== '/paket' && (
+                      <Link
+                        href="/paket"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/30 bg-white/10 text-white px-4 py-2.5 text-xs font-extrabold hover:bg-white/20 transition-colors"
+                      >
+                        <span>Lihat /paket</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-orange-300" aria-hidden="true" />
+                      </Link>
+                    )}
                     <a
-                      href={SITE_CONFIG.whatsappUrl}
+                      href={articleWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#12783C] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
@@ -761,7 +776,7 @@ export default async function HotNewsDetailPage({
                 <span>Mulai Live Chat Sekarang</span>
               </TawkChatButton>
               <a
-                href={SITE_CONFIG.whatsappUrl}
+                href={articleWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#12783C] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#0E6030] transition-colors"
@@ -813,10 +828,10 @@ export default async function HotNewsDetailPage({
               <ul className="space-y-2 text-xs font-bold">
                 <li>
                   <Link
-                    href="/promo-1212"
+                    href="/promo-nataru-2026"
                     className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-slate-800 hover:border-[#C23B00] hover:text-[#C23B00] transition-colors"
                   >
-                    <span>Promo 12.12 — 300 Mbps Rp 137rb</span>
+                    <span>Promo Nataru 2026 Oxylite (Rp 116rb)</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </li>

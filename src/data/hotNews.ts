@@ -10,6 +10,7 @@
  */
 
 import type { HotNewsDiagramId } from '@/components/HotNewsDiagram';
+import type { HotNewsWidgetId } from '@/components/HotNewsInteractiveWidget';
 
 export const HOT_NEWS_CATEGORIES = [
   'Promo & Penawaran',
@@ -49,6 +50,7 @@ export interface HotNewsSection {
   heading: string;
   paragraphs: string[];
   diagramId?: HotNewsDiagramId;
+  widgetId?: HotNewsWidgetId;
   bulletPoints?: string[];
   subsections?: HotNewsSubsection[];
   table?: HotNewsTable;
@@ -101,6 +103,388 @@ export interface HotNewsArticle {
 
 export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
   {
+    id: 'hn-028',
+    slug: 'tes-kecepatan-vs-stabilitas-jam-sibuk-malam-tahun-baru-2026',
+    title: "Speedtest 100 Mbps Tapi Video Call Patah-Patah? Cek 3 Angka 'Tersembunyi' Sebelum Malam Tahun Baru",
+    category: 'Teknologi & Jaringan',
+    publishedDate: '2026-12-22',
+    updatedDate: '2026-12-22',
+    readTime: '6 menit baca',
+    excerpt:
+      'Angka download kencang di siang hari belum tentu stabil saat jam 19.00–22.00 WIB. Gunakan panduan Log Uji 3 Hari dan kalkulator mini ping & jitter untuk membaca kesehatan jalur internet rumah sebelum malam tahun baru.',
+    targetKeyword: 'internet lemot jam sibuk',
+    secondaryKeywords: [
+      'cara cek ping jitter wifi',
+      'packet loss video call patah patah',
+      'bufferbloat wifi malam hari',
+      'wifi fiber tanpa fup stabil jam sibuk',
+    ],
+    metaTitle: 'Speedtest Tinggi Tapi Lemot? Cek Ping, Jitter & Packet Loss di Jam Sibuk | OxygenWiFi',
+    metaDescription:
+      'Angka Mbps tinggi belum tentu stabil jam 19.00–22.00 WIB. Pakai panduan Log Uji 3 Hari untuk cek ping, jitter, dan packet loss di rumah + opsi Oxylite tanpa FUP mulai Rp 116.550/bln.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/promo-1212/testimonial-gamer-creator.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt:
+      'Pengguna Wi-Fi fiber mengecek ping, jitter, dan kestabilan video call pada jam sibuk malam hari',
+    isFeatured: true,
+    tawkContextLabel: 'Konsultasi Wi-Fi Stabil Jam Sibuk & Paket Oxylite Nataru 2026',
+    midCtaHeading: 'Ping Melonjak di Malam Hari? Cek Jalur Alternatif Fiber Tanpa FUP',
+    midCtaDescription:
+      'Kirim alamat rumah atau apartemen Anda di area Pulau Jawa lewat Live Chat atau WA Yovi (0817-9088-885) untuk pengecekan titik ODP real-time.',
+    ctaHeading: 'Siap Ganti ke Koneksi Fiber Stabil Sebelum Malam Tahun Baru?',
+    ctaDescription:
+      'Tinjau paket Oxylite Nataru 2026 (10 Mbps Rp 116.550/bln hingga 75 Mbps Rp 179.820/bln all-in pajak, tanpa FUP, gratis pasang & sewa alat) atau konsultasi langsung via Live Chat.',
+    ctaPrimaryLabel: 'Cek Jaringan via Live Chat',
+    ctaSecondaryHref: '/paket',
+    ctaSecondaryLabel: 'Lihat Paket Oxylite',
+    contentSections: [
+      {
+        id: 'hook-jam-sibuk',
+        heading: 'Mengapa Speedtest Tinggi Belum Menjamin Video Call Mulus di Malam Hari?',
+        paragraphs: [
+          'Banyak orang baru sadar Wi-Fi rumahnya "tidak sehat" tepat saat malam pergantian tahun atau rapat mendadak malam hari: angka download terlihat kencang di siang hari, tapi begitu jam 19.00 WIB tiba, video call membeku dan game loncat-loncat. Masalahnya biasanya bukan di besaran Mbps, melainkan kestabilan jalur saat trafik lingkungan padat.',
+          'Kondisi ini paling sering dirasakan di kawasan hunian padat, kos, dan gedung apartemen—misalnya koridor Jakarta Selatan seperti Tebet dan sekitarnya maupun pusat kota lain di Pulau Jawa—ketika puluhan router tetangga serentak aktif streaming dan mengunduh pembaruan perangkat.',
+        ],
+      },
+      {
+        id: 'tiga-angka-kunci',
+        heading: '3 Angka Kunci yang Sering Dilewatkan Saat Tes Kecepatan',
+        paragraphs: [
+          'Selain angka download dan upload, catat tiga indikator stabilitas berikut saat menjalankan pengujian dari browser atau aplikasi speedtest:',
+        ],
+        table: {
+          caption: 'Panduan Membaca Ping, Jitter, dan Packet Loss di Jaringan Rumah',
+          headers: ['Metrik Jaringan', 'Kondisi Umumnya Nyaman', 'Tanda Jalur Mulai Padat', 'Dampak Nyata di Rumah'],
+          rows: [
+            [
+              'Ping (Latensi)',
+              'Sekitar 5–30 ms (server lokal)',
+              'Di atas 60–100 ms & naik turun',
+              'Pesan lambat masuk, respons game terasa telat',
+            ],
+            [
+              'Jitter',
+              'Di bawah 5–10 ms',
+              'Di atas 20 ms',
+              'Suara Zoom/Meet patah-patah walau gambar masih jalan',
+            ],
+            [
+              'Packet Loss',
+              '0%',
+              'Mulai 1% ke atas',
+              'Layar video freeze, halaman gagal dimuat sempurna',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Apa Itu Bufferbloat?',
+          text: 'Bufferbloat terjadi ketika antrean data di router membengkak saat satu perangkat mengunduh atau mengunggah file besar, sehingga ping perangkat lain ikut melonjak drastis meski kuota Mbps masih tersisa.',
+          tone: 'sky',
+        },
+      },
+      {
+        id: 'metode-log-uji-3-hari',
+        heading: 'Metode Log Uji 3 Hari (09.00 WIB vs 20.00 WIB)',
+        paragraphs: [
+          'Ambil catatan selama 3 hari berturut-turut di dua jam berbeda—pukul 09.00 WIB (sepi) dan pukul 20.00 WIB (ramai)—menggunakan kabel LAN atau Wi-Fi 5 GHz berjarak 2 meter dari router. Bandingkan selisih ping dan jitter: jika angka malam hari melompat lebih dari 3 kali lipat dibanding pagi hari, koneksi tersebut kemungkinan mengalami kepadatan node lokal atau gangguan FUP/pembatasan jam sibuk.',
+          'Gunakan mini-alat interaktif di bawah ini untuk langsung menghitung rasio lonjakan ping dan status stabilitas jalur rumah Anda:',
+        ],
+        widgetId: 'ping-jitter-checker',
+      },
+      {
+        id: 'tindak-lanjut-dan-rekomendasi',
+        heading: 'Langkah Perbaikan Sebelum Menyalahkan Kecepatan Paket',
+        paragraphs: [
+          'Sebelum menyalahkan perangkat, baca juga panduan [[Audit Wi-Fi Rumah untuk Smart Home & Streaming 4K|/hot-news/audit-wifi-rumah-smart-home-wfh-2027]] dan [[Cara Pisahkan Guest Wi-Fi Saat Ramai Tamu|/hot-news/cara-pisahkan-guest-wifi-aman-saat-ramai-tamu-2027]] agar interferensi internal rumah sudah dibereskan terlebih dahulu.',
+          'Bila kamu mencari koneksi fiber tanpa FUP untuk menggantikan layanan yang sering drop di jam ramai, cek rentang paket Oxylite Nataru 2026 (10 Mbps Rp 116.550/bulan hingga 75 Mbps Rp 179.820/bulan, sudah termasuk pajak, gratis pasang & sewa alat, khusus area Pulau Jawa) di [[halaman daftar paket|/paket]], simulasikan kebutuhan perangkat di [[Kalkulator Wi-Fi|/kalkulator-wifi]], atau chat lewat widget Tawk.to dan WhatsApp Yovi di 0817-9088-885.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Kenapa Speedtest pagi dan malam bisa beda jauh?',
+        answer:
+          'Umumnya karena beban penggunaan bersama di lingkungan sekitar memuncak pukul 19.00–22.00 WIB, ditambah interferensi kanal Wi-Fi dari router tetangga.',
+      },
+      {
+        question: 'Apakah ganti paket Mbps lebih besar otomatis menghilangkan jitter?',
+        answer:
+          'Tidak selalu. Jitter tinggi biasanya dipengaruhi kualitas jaringan upstream, kepadatan router, atau penggunaan Wi-Fi 2,4 GHz dibanding 5 GHz/LAN.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/paket',
+        label: 'Paket Oxylite Nataru 2026 & Stream',
+        description: 'Cek tarif transparan 10–75 Mbps all-in pajak tanpa FUP untuk area Pulau Jawa.',
+      },
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Kecepatan Wi-Fi',
+        description: 'Hitung kapasitas Mbps ideal seluruh perangkat keluarga dan fitur split-bill.',
+      },
+      {
+        href: '/hot-news/audit-wifi-rumah-smart-home-wfh-2027',
+        label: 'Audit Wi-Fi Rumah untuk Smart Home & 4K',
+        description: 'Checklist 5 langkah merapikan posisi router, frekuensi, dan kabel LAN.',
+      },
+      {
+        href: '/hot-news/cara-pisahkan-guest-wifi-aman-saat-ramai-tamu-2027',
+        label: 'Cara Pisahkan Guest Wi-Fi Saat Ramai Tamu',
+        description: 'Amankan perangkat lokal dan batasi trafik tamu saat malam tahun baru.',
+      },
+    ],
+  },
+  {
+    id: 'hn-029',
+    slug: 'biaya-hotspot-hp-vs-wifi-flat-oxylite-2027',
+    title: "Tethering Kuota HP 'Kelihatan Murah' Sampai Baterai Drop: Simulasi Pengeluaran Setahun vs Wi-Fi Flat Rp 116 Ribuan",
+    category: 'Penggunaan Internet',
+    publishedDate: '2026-12-22',
+    updatedDate: '2026-12-22',
+    readTime: '6 menit baca',
+    excerpt:
+      'Bandingkan biaya riil 12 bulan tethering hotspot HP (termasuk top-up darurat dan degradasi baterai) dengan tarif tetap Wi-Fi fiber Oxylite Nataru 2026 mulai Rp 116.550/bulan all-in pajak tanpa FUP.',
+    targetKeyword: 'lebih hemat paket data atau wifi',
+    secondaryKeywords: [
+      'wifi murah tanpa fup',
+      'biaya hotspot hp vs wifi rumah 2027',
+      'simulasi split bill wifi kos',
+      'oxylite nataru 116550 setahun',
+    ],
+    metaTitle: 'Hotspot HP vs Wi-Fi Flat Mulai Rp 116.550/Bln: Hitung Biaya Riil Setahun | OxygenWiFi',
+    metaDescription:
+      'Tethering kuota HP terasa hemat sampai baterai drop dan kuota habis di tengah bulan. Lihat simulasi pengeluaran setahun vs Wi-Fi Oxylite tanpa FUP (pajak termasuk) + Kalkulator Split-Bill.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/promo-1212/card-3get1-wfh.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt:
+      'Pekerja remote di kos atau apartemen membandingkan biaya tethering kuota HP dengan Wi-Fi fiber flat Oxylite',
+    isFeatured: false,
+    tawkContextLabel: 'Tanya Paket Wi-Fi Flat Oxylite Nataru 2026 vs Kuota HP',
+    midCtaHeading: 'Patungan Wi-Fi Bareng Teman Kos atau Pasangan?',
+    midCtaDescription:
+      'Hitung kebutuhan kecepatan dan estimasi biaya per orang di fitur split-bill Kalkulator Wi-Fi, atau cek jangkauan alamat Pulau Jawa langsung via Live Chat.',
+    ctaHeading: 'Beralih ke Wi-Fi Flat Rp 116.550/Bln Tanpa Takut Kuota Habis',
+    ctaDescription:
+      'Oxylite Nataru 2026 area Pulau Jawa: 10–75 Mbps sudah termasuk pajak, gratis pasang & sewa alat, Unlimited tanpa FUP. Konsultasi gratis via Live Chat atau WA Yovi (0817-9088-885).',
+    ctaPrimaryLabel: 'Cek Area Pulau Jawa via Live Chat',
+    ctaSecondaryHref: '/kalkulator-wifi',
+    ctaSecondaryLabel: 'Buka Kalkulator Split-Bill',
+    contentSections: [
+      {
+        id: 'hook-biaya-tersembunyi-tethering',
+        heading: 'Kenapa Tethering HP Terasa Murah di Awal Bulan Tapi Boros di Akhir Tahun?',
+        paragraphs: [
+          'Untuk penghuni kos, kontrakan, atau keluarga kecil di kota padat seperti Jakarta Selatan (Tebet dan sekitarnya) maupun area lain di Pulau Jawa, mengandalkan tethering dari HP sering terasa paling praktis di awal bulan. Namun, saat dihitung 12 bulan penuh—termasuk isi ulang darurat di minggu ketiga, kuota dibagi ke laptop dan TV, hingga siklus baterai HP yang lebih cepat panas—biaya riilnya sering melampaui langganan fiber optic tanpa FUP.',
+          'Selain uang tunai untuk membeli paket data tambahan, degradasi baterai smartphone pribadi akibat hotspot berjam-jam juga memunculkan biaya penggantian baterai atau perangkat lebih cepat dari jadwal normal.',
+        ],
+      },
+      {
+        id: 'tabel-simulasi-12-bulan',
+        heading: 'Ilustrasi Perbandingan Biaya 12 Bulan (1–3 Pengguna Aktif)',
+        paragraphs: [
+          'Berikut simulasi pengeluaran setahun penuh antara skenario hotspot HP gabungan 1–2 pengguna aktif dibanding tarif flat Promo Nataru 2026 seri Oxylite untuk area Pulau Jawa:',
+        ],
+        table: {
+          caption: 'Simulasi Biaya 12 Bulan: Hotspot HP vs Wi-Fi Fiber Oxylite Nataru 2026',
+          headers: [
+            'Komponen Pengeluaran',
+            'Skenario Hotspot HP (Estimasi Pasar)',
+            'Skenario Wi-Fi Fiber Oxylite Nataru 2026',
+          ],
+          rows: [
+            [
+              'Biaya per bulan',
+              '~Rp 120.000–Rp 250.000/bulan (1–2 orang beli paket kuota besar + top up darurat)',
+              'Rp 116.550/bulan (10 Mbps) hingga Rp 179.820/bulan (75 Mbps) — sudah termasuk pajak',
+            ],
+            [
+              'Estimasi 12 bulan',
+              '~Rp 1.440.000 – Rp 3.000.000',
+              'Rp 1.398.600 (10 Mbps) hingga Rp 2.157.840 (75 Mbps)',
+            ],
+            [
+              'Biaya pasang & alat',
+              'Rp 0 (tapi risiko degradasi baterai HP pribadi)',
+              'Gratis pasang & sewa alat (harga flat promo Nataru)',
+            ],
+            [
+              'Batas kuota / FUP',
+              'Dibatasi kuota utama, tethering, atau jam malam',
+              'Unlimited tanpa FUP',
+            ],
+            [
+              'Kenyamanan multi-perangkat',
+              'HP cepat panas, koneksi putus saat telepon masuk',
+              'Stabil dipakai paralel di HP, laptop, Smart TV',
+            ],
+          ],
+        },
+        callout: {
+          label: 'Catatan Transparansi',
+          text: 'Angka skenario hotspot merupakan ilustrasi rata-rata pengeluaran kombinasi kuota harian/bulanan; biaya riil tiap pengguna bisa berbeda sesuai operator dan pola pemakaian.',
+          tone: 'orange',
+        },
+      },
+      {
+        id: 'simulasi-split-bill-dan-hunian-sewa',
+        heading: 'Hitung Patungan (Split-Bill) & Aturan Pemasangan di Hunian Sewa',
+        paragraphs: [
+          'Ingin tahu berapa iuran per orang jika patungan bareng teman kos atau pasangan? Langsung simulasi di [[fitur split-bill pada Kalkulator Wi-Fi|/kalkulator-wifi]] sekaligus cek rekomendasi Mbps sesuai jumlah perangkat Anda.',
+          'Jika Anda tinggal di gedung apartemen atau bangunan sewa yang memiliki ketentuan izin kerja pengelola, pelajari opsinya di [[Halaman Apartemen Prabayar|/apartemen-prabayar]] dan [[FAQ Pemasangan|/faq-pemasangan]], serta tinjau perbandingan kecepatan lengkap di [[panduan pemilihan paket Oxylite Nataru 2026|/hot-news/panduan-memilih-paket-oxylite-nataru-2026-area-jawa]]. Untuk melihat seluruh katalog aktif, buka [[Daftar Paket|/paket]] atau hubungi Yovi di 0817-9088-885 (maupun live chat Tawk.to) untuk cek ketersediaan area Pulau Jawa.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Apakah harga Rp 116.550/bulan sudah bersih tanpa tambahan biaya PPN?',
+        answer:
+          'Ya, skema promo Oxylite Nataru 2026 area Pulau Jawa sudah termasuk pajak, gratis instalasi, dan gratis sewa alat.',
+      },
+      {
+        question: 'Kalau tinggal sendiri di kamar kos, cukup pakai kecepatan berapa?',
+        answer:
+          'Lihat perbandingan detailnya pada panduan pemilihan paket Oxylite terbaru kami, atau sesuaikan jumlah perangkat langsung di /kalkulator-wifi.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/kalkulator-wifi',
+        label: 'Kalkulator Wi-Fi & Fitur Split-Bill',
+        description: 'Simulasi kebutuhan Mbps dan estimasi patungan per orang bersama teman kos.',
+      },
+      {
+        href: '/apartemen-prabayar',
+        label: 'Wi-Fi Apartemen Prabayar Tanpa Kontrak',
+        description: 'Solusi fleksibel untuk penghuni apartemen dan hunian sewa jangka pendek.',
+      },
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ Pemasangan & Ketentuan ONT',
+        description: 'Cek syarat izin gedung, instalasi kabel, dan jaminan pengembalian dana.',
+      },
+      {
+        href: '/hot-news/panduan-memilih-paket-oxylite-nataru-2026-area-jawa',
+        label: 'Panduan Memilih Paket Oxylite Nataru 2026',
+        description: 'Perbandingan lengkap skenario kebutuhan 10 Mbps hingga 75 Mbps di Pulau Jawa.',
+      },
+    ],
+  },
+  {
+    id: 'hn-030',
+    slug: 'checklist-persiapan-teknisi-pasang-wifi-fiber-rapi',
+    title: 'Jangan Langsung Tanda Tangan! 7 Cek Wajib Sebelum Teknisi Pasang Wi-Fi Pulang',
+    category: 'Panduan Pemasangan',
+    publishedDate: '2026-12-22',
+    updatedDate: '2026-12-22',
+    readTime: '6 menit baca',
+    excerpt:
+      'Gunakan checklist interaktif 7 poin sebelum serah terima instalasi Wi-Fi fiber baru: penempatan ONT bebas interferensi, kerapian jalur kabel indoor, pisah SSID 2,4/5 GHz, uji dua titik, hingga foto label SN.',
+    targetKeyword: 'persiapan pasang wifi baru',
+    secondaryKeywords: [
+      'tips instalasi kabel fiber rumah',
+      'checklist serah terima teknisi wifi',
+      'penempatan modem ont bebas interferensi',
+      'cara pasang wifi rapi apartemen tebet',
+    ],
+    metaTitle: '7 Cek Wajib Sebelum Teknisi Pasang Wi-Fi Pulang (Biar Sinyal Maksimal) | OxygenWiFi',
+    metaDescription:
+      'Panduan lapangan memilih posisi router, jalur kabel fiber rapi, dan 7 tes wajib sebelum serah terima instalasi Wi-Fi baru agar tidak menyesal sinyal lemah.',
+    author: 'Tim Redaksi OxygenWiFi.id',
+    publisherName: 'OxygenWiFi.id — MoraRepublic',
+    coverImage: '/images/products/product-stream-home.webp',
+    coverWidth: 960,
+    coverHeight: 540,
+    coverAlt:
+      'Instalasi modem ONT fiber optik rapi di ruang keluarga agar sinyal Wi-Fi menjangkau seluruh ruangan',
+    isFeatured: false,
+    tawkContextLabel: 'Jadwal Pasang Wi-Fi Fiber & Cek Area Pulau Jawa',
+    midCtaHeading: 'Masih Menyiapkan Izin Pasang dari Pengelola Gedung?',
+    midCtaDescription:
+      'Pastikan jalur shaft, dokumen izin kerja, dan jadwal kunjungan teknisi sudah sinkron bersama tim sales resmi kami melalui Live Chat atau WA 0817-9088-885.',
+    ctaHeading: 'Siap Jadwalkan Pemasangan Promo Oxylite Nataru 2026?',
+    ctaDescription:
+      'Gratis pasang & sewa alat, mulai Rp 116.550/bulan pajak termasuk untuk area Pulau Jawa. Konsultasi langsung lewat Tawk.to atau WhatsApp Yovi (0817-9088-885).',
+    ctaPrimaryLabel: 'Jadwalkan via Live Chat',
+    ctaSecondaryHref: '/faq-pemasangan',
+    ctaSecondaryLabel: 'Baca FAQ Pemasangan',
+    contentSections: [
+      {
+        id: 'hook-serah-terima-instalasi',
+        heading: 'Mengapa 15 Menit Saat Teknisi di Lokasi Sangat Menentukan Kualitas Sinyal?',
+        paragraphs: [
+          'Banyak keluhan "Wi-Fi baru kok tidak sampai kamar belakang" ternyata bukan karena paketnya kurang cepat, melainkan posisi router yang ditaruh seadanya di sudut dekat colokan pertama. Luangkan 15 menit saat teknisi berada di rumah agar instalasi rapi dan sinyal menjangkau area kerja utamamu.',
+          'Gunakan checklist interaktif di bawah ini saat teknisi sedang menyelesaikan pemasangan di rumah, kontrakan, maupun apartemen Anda—dan baru tanda tangani berita acara setelah ketujuh poin selesai.',
+        ],
+        widgetId: 'technician-checklist',
+      },
+      {
+        id: 'rincian-7-checklist-wajib',
+        heading: 'Rincian 7 Checklist Wajib Sebelum Serah Terima Instalasi',
+        paragraphs: [
+          'Di rumah petak, kontrakan, maupun apartemen padat di Jakarta Selatan (seperti Tebet dan sekitarnya) serta kota besar lain di Pulau Jawa, keterbatasan ruang sering membuat jalur kabel dan posisi ONT diputuskan terburu-buru. Perhatikan ketujuh hal berikut secara berurutan:',
+        ],
+        bulletPoints: [
+          'Hindari "Penjara Sinyal" Saat Tentukan Titik ONT: Minta router ditempatkan di area terbuka dan cukup tinggi (~1,2–1,5 meter dari lantai). Hindari dalam lemari besi, belakang TV besar, tepat di sebelah microwave, atau area dinding lembap.',
+          'Sepakati Jalur Kabel Indoor Sebelum Pengeboran: Di rumah petak, kontrakan, maupun apartemen padat di Jakarta Selatan dan kota besar Pulau Jawa, jalur kabel mengikuti sudut plafon atau conduit/klip rapi jauh lebih aman dari risiko terinjak atau tertekuk tajam (kabel fiber sensitif terhadap tekukan ekstrem).',
+          'Pisahkan Nama SSID 2,4 GHz dan 5 GHz (Jika Mendukung Dual-Band): Memudahkan HP dan laptop kerja mengunci frekuensi 5 GHz yang lebih minim interferensi, sementara perangkat smart home tetap di 2,4 GHz.',
+          'Uji Kecepatan di Dua Titik Berbeda: Lakukan satu tes tepat di samping router (atau via kabel LAN jika memungkinkan) dan satu tes di kamar/ruang kerja terjauh dengan pintu tertutup agar tahu blind spot sejak awal.',
+          'Cek Kerapian Konektor & Adaptor: Pastikan kabel patch cord tidak menggantung tegang dan colokan adaptor punya ventilasi udara yang cukup agar perangkat tidak cepat panas.',
+          'Foto Label Belakang Router & Nomor Layanan: Simpan foto serial number (SN), alamat IP admin, serta nomor pelanggan di galeri HP—sangat menghemat waktu bila suatu saat perlu reset atau laporan kendala teknis.',
+          'Simpan Bukti Konfirmasi & Cek Kesiapan Aktif: Pastikan status koneksi sudah aktif stabil untuk membuka beberapa situs dan streaming video singkat sebelum menandatangani berita acara pemasangan.',
+        ],
+      },
+      {
+        id: 'izin-gedung-dan-jadwal-pasang',
+        heading: 'Persiapan Izin Pengelola Gedung & Penjadwalan Teknisi',
+        paragraphs: [
+          'Masih menyiapkan perizinan ke pengelola gedung? Baca detail teknis di [[FAQ Pemasangan|/faq-pemasangan]] dan [[Halaman Apartemen Prabayar|/apartemen-prabayar]], serta lengkapi penataan perangkat harian Anda melalui panduan [[Checklist Audit Wi-Fi Rumah 2027|/hot-news/audit-wifi-rumah-smart-home-wfh-2027]].',
+          'Siap jadwalkan pemasangan promo Oxylite Nataru 2026 (gratis pasang & sewa alat, mulai Rp 116.550/bulan pajak termasuk khusus area Pulau Jawa)? Tinjau seluruh opsi di [[halaman paket|/paket]] atau hubungi langsung lewat Tawk.to dan WhatsApp Yovi di 0817-9088-885.',
+        ],
+      },
+    ],
+    faqItems: [
+      {
+        question: 'Berapa jarak aman router dari dinding dan perangkat elektronik?',
+        answer:
+          'Usahakan tidak terjepit lemari tertutup dan beri jarak sekitar 1–2 meter dari sumber interferensi kuat seperti microwave atau power strip bertumpuk.',
+      },
+      {
+        question: 'Bagaimana jika setelah instalasi saya perlu bantuan pengaturan password Wi-Fi?',
+        answer:
+          'Gunakan panduan resmi di /faq-pemasangan atau hubungi layanan dukungan resmi yang tercatat di lembar instalasi.',
+      },
+    ],
+    relatedLinks: [
+      {
+        href: '/faq-pemasangan',
+        label: 'FAQ Pemasangan & ONT',
+        description: 'Pelajari syarat pasang baru, izin gedung, dan panduan teknis dasar ONT.',
+      },
+      {
+        href: '/apartemen-prabayar',
+        label: 'Wi-Fi Apartemen Prabayar',
+        description: 'Solusi internet unit apartemen tanpa kontrak 1 tahun dan gratis instalasi.',
+      },
+      {
+        href: '/paket',
+        label: 'Daftar Paket Oxylite & Stream',
+        description: 'Bandingkan seluruh tarif resmi Wi-Fi fiber tanpa FUP sebelum menjadwalkan pasang.',
+      },
+      {
+        href: '/hot-news/audit-wifi-rumah-smart-home-wfh-2027',
+        label: 'Checklist Audit Wi-Fi Rumah 2027',
+        description: 'Panduan lanjutan menata pita 2,4/5 GHz dan kabel LAN setelah instalasi selesai.',
+      },
+    ],
+  },
+  {
     id: 'hn-025',
     slug: 'panduan-memilih-paket-oxylite-nataru-2026-area-jawa',
     title: 'Internet Rumah Tanpa Drama Akhir Tahun: Cara Memilih Paket Oxylite Nataru 2026 di Area Pulau Jawa',
@@ -127,7 +511,7 @@ export const HOT_NEWS_ARTICLES: HotNewsArticle[] = [
     coverHeight: 1200,
     coverAlt:
       'Promo Nataru 2026 Oxygen.id paket Oxylite 10 sampai 75 Mbps mulai Rp 116.550 per bulan all-in pajak khusus area Pulau Jawa',
-    isFeatured: true,
+    isFeatured: false,
     tawkContextLabel: 'Konsultasi Paket Oxylite Nataru 2026 (10–75 Mbps — Area Pulau Jawa)',
     midCtaHeading: 'Ingin Cek Coverage Oxylite Nataru 2026 di Alamat Pulau Jawa Anda?',
     midCtaDescription:
