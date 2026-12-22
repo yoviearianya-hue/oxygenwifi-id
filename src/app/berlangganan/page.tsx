@@ -25,7 +25,7 @@ const REGISTRATION_STEPS = [
   {
     step: '01',
     title: 'Pilih Paket & Segmen Hunian',
-    desc: 'Tentukan kebutuhan rumah tapak (Stream 75–400 Mbps / Promo 12.12) atau unit apartemen prabayar tanpa kontrak 1 tahun.',
+    desc: 'Tentukan kebutuhan rumah tapak (Promo Nataru 2026 Oxylite 10–75 Mbps atau Stream 75–400 Mbps) maupun unit apartemen prabayar tanpa kontrak 1 tahun.',
   },
   {
     step: '02',
@@ -63,7 +63,7 @@ const REGISTRATION_FAQS = [
   {
     question: 'Bisakah saya mengganti pilihan kecepatan paket sebelum teknisi datang memasang?',
     answer:
-      'Bisa. Sebelum aktivasi dilakukan, Anda dapat berkonsultasi ulang dengan tim sales via Live Chat atau WhatsApp 0817 9088 885 untuk menyesuaikan kecepatan maupun memilih skema Promo 12.12 Advance Payment.',
+      'Bisa. Sebelum aktivasi dilakukan, Anda dapat berkonsultasi ulang dengan tim sales via Live Chat atau WhatsApp 0817 9088 885 untuk menyesuaikan kecepatan maupun memilih Promo Nataru 2026 Oxylite (10–75 Mbps all-in pajak).',
   },
 ];
 
@@ -182,10 +182,10 @@ export default async function BerlanggananPage({
               </Link>{' '}
               atau melihat{' '}
               <Link
-                href="/promo-1212"
+                href="/promo-nataru-2026"
                 className="font-bold text-[#C23B00] underline decoration-[#C23B00]/45 underline-offset-2 hover:text-[#A63200]"
               >
-                Promo 12.12 Advance Payment
+                Promo Nataru 2026 Oxylite (Mulai Rp 116.550/bln)
               </Link>
               .
             </p>

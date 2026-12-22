@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { readCmsStore } from '@/lib/cms-store';
 import { checkRateLimit, getClientIp } from '@/lib/security';
+import { PROMO_NATARU_META, PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
 import { SITE_CONFIG, buildWhatsAppUrl, formatBillingCycle, formatIdr } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -57,12 +58,16 @@ export async function GET(request: Request) {
     const normalized = slug === 'mgm-july-2026' ? 'oxygen-circle-mgm' : slug;
     const promo = cms.promos.find((p) => p.slug === normalized || p.slug === slug);
     if (promo) {
+      const canonicalPromoUrl =
+        promo.slug === 'promo-nataru-2026-oxylite'
+          ? `${baseUrl}/promo-nataru-2026`
+          : `${baseUrl}/promo/${promo.slug}`;
       const md = [
         `# ${promo.title}`,
         '',
         `> ${promo.excerpt}`,
         '',
-        `- Canonical URL: ${baseUrl}/promo/${promo.slug}`,
+        `- Canonical URL: ${canonicalPromoUrl}`,
         `- Direct WhatsApp: [${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})](${SITE_CONFIG.whatsappUrl})`,
         '',
         '## Steps',
@@ -94,11 +99,11 @@ export async function GET(request: Request) {
     }
   }
 
-  if (cleanPath === '/bantuan/faq') {
+  if (cleanPath === '/faq-pemasangan' || cleanPath === '/bantuan/faq') {
     const md = [
       '# Frequently Asked Questions (FAQ) — OxygenWiFi.id',
       '',
-      `> Canonical URL: ${baseUrl}/bantuan/faq`,
+      `> Canonical URL: ${baseUrl}/faq-pemasangan`,
       '',
       ...cms.faqs.flatMap((f) => [`## ${f.question}`, `**Topic:** ${f.topic}`, '', f.answer, '']),
       `Direct WhatsApp Support: [${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})](${SITE_CONFIG.whatsappUrl})`,
@@ -153,6 +158,13 @@ export async function GET(request: Request) {
     `- Direct WhatsApp Contact: [${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay})](${buildWhatsAppUrl('Halo Yovi Oxygen, saya ingin daftar paket WiFi OxygenWiFi.id.')})`,
     `- About: ${baseUrl}/tentang-kami | Contact: ${baseUrl}/bantuan/hubungi-kami | Legal/Terms: ${baseUrl}/syarat-ketentuan`,
     '',
+    '## Promo Nataru 2026 Oxylite (Khusus Area Pulau Jawa — All-In PPN, Harga Flat, Gratis Pasang & ONT)',
+    '| Paket | Kecepatan | Harga / Bulan |',
+    '| --- | --- | --- |',
+    ...PROMO_NATARU_PACKAGES.map(
+      (p) => `| ${p.name}${p.badge ? ` (${p.badge})` : ''} | ${p.speedMbps} Mbps | ${formatIdr(p.priceAllInIdr)}/bulan |`
+    ),
+    '',
     '## Paket Perumahan (Stream Unlimited Tanpa FUP)',
     '| Paket | Kecepatan | Harga / Bulan |',
     '| --- | --- | --- |',
@@ -185,12 +197,16 @@ export async function GET(request: Request) {
     '## Navigation & Agent Resources',
     `- [Tentang Kami / About](${baseUrl}/tentang-kami)`,
     `- [Semua Paket & Harga](${baseUrl}/paket)`,
+    `- [Promo Nataru 2026 Oxylite (${PROMO_NATARU_META.regionNotice})](${baseUrl}/promo-nataru-2026)`,
     `- [Paket Perumahan Stream](${baseUrl}/paket/stream)`,
+    `- [Apartemen Prabayar Tanpa Kontrak](${baseUrl}/apartemen-prabayar)`,
     `- [Paket Apartemen & Close Area](${baseUrl}/paket/apartment-mall)`,
+    `- [Kalkulator WiFi](${baseUrl}/kalkulator-wifi)`,
     `- [Promo & Oxygen Circle](${baseUrl}/promo)`,
+    `- [Hot News & Panduan WiFi](${baseUrl}/hot-news)`,
     `- [Berlangganan Online](${baseUrl}/berlangganan)`,
     `- [Info Cara Bayar](${baseUrl}/bantuan/cara-bayar)`,
-    `- [FAQ](${baseUrl}/bantuan/faq)`,
+    `- [FAQ Pemasangan](${baseUrl}/faq-pemasangan)`,
     `- [Hubungi Kami / Contact](${baseUrl}/bantuan/hubungi-kami)`,
     `- [Syarat & Ketentuan / Terms](${baseUrl}/syarat-ketentuan)`,
     `- [llms.txt](${baseUrl}/llms.txt) | [API Catalog](${baseUrl}/.well-known/api-catalog) | [OpenAPI/MPP](${baseUrl}/openapi.json) | [Agent Skills](${baseUrl}/.well-known/agent-skills/index.json) | [ARD](${baseUrl}/.well-known/ai-catalog.json) | [MCP](${baseUrl}/.well-known/mcp/server-card.json) | [UCP](${baseUrl}/.well-known/ucp) | [ACP](${baseUrl}/.well-known/acp.json) | [x402](${baseUrl}/.well-known/x402)`,

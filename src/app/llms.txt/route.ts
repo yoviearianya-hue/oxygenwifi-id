@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readCmsStore } from '@/lib/cms-store';
+import { PROMO_NATARU_META, PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
 import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -28,6 +29,12 @@ export async function GET() {
     '',
     '## Packages & Pricing',
     '',
+    `### Promo Nataru 2026 Oxylite (${PROMO_NATARU_META.regionNotice} — All-In PPN, Free Install, Free ONT, Flat Price, No FUP)`,
+    ...PROMO_NATARU_PACKAGES.map(
+      (p) =>
+        `- **${p.name}** (${p.speedMbps} Mbps): ${formatIdr(p.priceAllInIdr)}/bulan — ${p.idealFor}`
+    ),
+    '',
     '### Residential Perumahan (Stream Unlimited Tanpa FUP)',
     ...residential.map(
       (p) =>
@@ -41,28 +48,36 @@ export async function GET() {
     ),
     '',
     '## Active Promotions',
-    ...cms.promos.map(
-      (pr) => `- [${pr.title}](${baseUrl}/promo/${pr.slug}): ${pr.excerpt}`
-    ),
+    ...cms.promos.map((pr) => {
+      const targetUrl =
+        pr.slug === 'promo-nataru-2026-oxylite'
+          ? `${baseUrl}/promo-nataru-2026`
+          : `${baseUrl}/promo/${pr.slug}`;
+      return `- [${pr.title}](${targetUrl}): ${pr.excerpt}`;
+    }),
     '',
     '## Key Pages',
-    `- [Home](${baseUrl}/): Main portal featuring Perumahan Stream, Apartment Prepaid, Oxygen Circle MGM Rp 100.000, and registration flow`,
+    `- [Home](${baseUrl}/): Main portal featuring Promo Nataru 2026 Oxylite (Pulau Jawa), Perumahan Stream, Apartment Prepaid, Oxygen Circle MGM Rp 100.000, and registration flow`,
     `- [About Us (Tentang Kami)](${baseUrl}/tentang-kami): Corporate profile of ${SITE_CONFIG.legalCorporateName} / MoraRepublic & FTTH network commitments`,
-    `- [All Packages](${baseUrl}/paket): Complete comparison of Residential Stream & Prepaid Apartment packages`,
+    `- [All Packages](${baseUrl}/paket): Complete comparison of Oxylite Nataru 2026, Residential Stream & Prepaid Apartment packages`,
+    `- [Promo Nataru 2026 Oxylite](${baseUrl}/promo-nataru-2026): Pricelist 10–75 Mbps starting Rp 116.550/bln all-in PPN (Pulau Jawa)`,
     `- [Perumahan Stream Packages](${baseUrl}/paket/stream): Stream 75–400 Mbps plans and Alur Registrasi`,
-    `- [Apartment & Close Area Packages](${baseUrl}/paket/apartment-mall): Monthly & Yearly prepaid packages and partner buildings directory`,
-    `- [Promo & Oxygen Circle MGM](${baseUrl}/promo): Promo Ajak Tetangga Rp 100.000 and guarantees`,
+    `- [Apartemen Prabayar](${baseUrl}/apartemen-prabayar): Prepaid apartment WiFi without 1-year contract starting Rp 297.000/bln`,
+    `- [Apartment & Close Area Catalog](${baseUrl}/paket/apartment-mall): Monthly & Yearly prepaid packages and partner buildings directory`,
+    `- [Kalkulator WiFi](${baseUrl}/kalkulator-wifi): Bandwidth & split-bill calculator for homes, shared kos, and apartments`,
+    `- [Promo & Oxygen Circle MGM](${baseUrl}/promo): Active promotions, Oxylite Nataru 2026, and Oxygen Circle Rp 100.000 bill discount`,
+    `- [Hot News](${baseUrl}/hot-news): Practical fiber optic guides, latency checklists, and promo breakdowns`,
     `- [Subscribe Online](${baseUrl}/berlangganan): 4-step online registration wizard with direct WhatsApp coordination`,
     `- [Payment Methods Guide (Info Cara Bayar)](${baseUrl}/bantuan/cara-bayar): Official payment channels (Virtual Account, QRIS, E-Wallet, Retail Stores, Auto-Debit) and WhatsApp confirmation`,
     `- [Oxygen.id Business](${baseUrl}/business): Enterprise & SME dedicated fiber solutions`,
-    `- [FAQ](${baseUrl}/bantuan/faq): Frequently asked questions on pricing, installation, refund guarantee, and support`,
+    `- [FAQ Pemasangan](${baseUrl}/faq-pemasangan): Frequently asked questions on pricing, installation, ONT rules, refund guarantee, and support`,
     `- [Contact Us (Hubungi Kami)](${baseUrl}/bantuan/hubungi-kami): Direct WhatsApp to Yovi Oxygen (${SITE_CONFIG.contactPhoneDisplay}) & support ticket form`,
     `- [Terms & Privacy Policy](${baseUrl}/syarat-ketentuan): Terms of Service, 100% Refund Guarantee (max 14 business days), and UU PDP privacy compliance`,
     `- [News](${baseUrl}/news): Official announcements and product releases`,
     '',
     '## Agent & Discovery Endpoints',
-    `- [Sitemap XML](${baseUrl}/sitemap.xml): Static XML sitemap (public/sitemap.xml) of all public pages, packages, promos, and news`,
-    `- [Robots & Content Signals](${baseUrl}/robots.txt): Crawl permissions (allow all), Sitemap pointer, and Content-Signal policy`,
+    `- [Sitemap XML](${baseUrl}/sitemap.xml): Static XML sitemap (public/sitemap.xml) of all 56 canonical public pages, promos, and Hot News articles`,
+    `- [Robots](${baseUrl}/robots.txt): Crawl permissions and Sitemap pointer`,
     `- [API Catalog (RFC 9727)](${baseUrl}/.well-known/api-catalog): Machine-readable API catalog in application/linkset+json format`,
     `- [OpenAPI & MPP Discovery](${baseUrl}/openapi.json): OpenAPI 3.1.0 specification with x-payment-info MPP metadata`,
     `- [Agent Skills Index (RFC v0.2.0)](${baseUrl}/.well-known/agent-skills/index.json): Verified SKILL.md index with SHA-256 digests`,
