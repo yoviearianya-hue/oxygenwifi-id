@@ -14,9 +14,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
+  OXYLITE_JAWA_PACKAGES,
+  OXYLITE_NON_JAWA_PACKAGES,
   PROMO_NATARU_FAQS,
   PROMO_NATARU_META,
-  PROMO_NATARU_PACKAGES,
 } from '@/data/promoNataru';
 import { SITE_CONFIG, buildWhatsAppUrl, formatIdr } from '@/lib/site-config';
 import { toJsonLd } from '@/lib/structured-data';
@@ -31,10 +32,10 @@ const PAGE_URL = `${BASE_URL}/promo-nataru-2026`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Promo Nataru 2026 Oxygen WiFi: Oxylite Mulai Rp 116.550/Bln',
+    absolute: 'Promo Nataru & 12:12 Oxygen WiFi: Oxylite Mulai Rp 116rb',
   },
   description:
-    'Pricelist Promo Nataru 2026 Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN, harga flat, gratis pasang & ONT, tanpa FUP. Khusus Area Pulau Jawa.',
+    'Pricelist Desember 2026: Oxylite Jawa Rp 116.550 & Non-Jawa Rp 127.650 all-in pajak, Stream Bulan Ke-2 Rp 134.561, & Spesial 12:12 Bayar 12 Gratis 12.',
   alternates: {
     canonical: PAGE_URL,
   },
@@ -43,28 +44,28 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'Promo Nataru 2026 Oxygen WiFi: Oxylite Mulai Rp 116.550/Bln',
+    title: 'Promo Nataru & 12:12 Oxygen WiFi: Oxylite Mulai Rp 116rb',
     description:
-      'Pricelist Promo Nataru 2026 Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN, harga flat selama berlangganan, gratis pasang & sewa ONT, tanpa FUP. Khusus Area Pulau Jawa.',
+      'Promo Internet Rumah s.d. 31 Des 2026: Oxylite Jawa & Non-Jawa sudah termasuk pajak & gratis pasang, Stream 200/300/400 Bulan Kedua Rp 134.561, serta Spesial 12:12.',
     url: PAGE_URL,
     siteName: SITE_CONFIG.brandName,
     locale: 'id_ID',
     type: 'website',
     images: [
       {
-        url: `${BASE_URL}${PROMO_NATARU_META.flyerJpg}`,
-        width: 1200,
-        height: 1600,
+        url: `${BASE_URL}/images/dashboard/hero-festive-nataru.webp`,
+        width: 1600,
+        height: 720,
         alt: PROMO_NATARU_META.flyerAlt,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Promo Nataru 2026 Oxygen WiFi: Oxylite Mulai Rp 116.550/Bln',
+    title: 'Promo Nataru & 12:12 Oxygen WiFi: Oxylite Mulai Rp 116rb',
     description:
-      'Oxylite 10–75 Mbps mulai Rp 116.550/bln all-in PPN, harga flat, gratis pasang & sewa ONT, Unlimited Tanpa FUP. Khusus Area Pulau Jawa.',
-    images: [`${BASE_URL}${PROMO_NATARU_META.flyerJpg}`],
+      'Oxylite Jawa/Non-Jawa mulai Rp 116.550 all-in pajak, Stream Bulan Ke-2 Rp 134.561 & 12:12 Bayar 12 Gratis 12 s.d. 31 Des 2026.',
+    images: [`${BASE_URL}/images/dashboard/hero-festive-nataru.webp`],
   },
 };
 
@@ -72,7 +73,7 @@ const CLAIM_STEPS = [
   {
     step: '01',
     title: 'Kirim Alamat / Sharelock',
-    desc: 'Kirim nama jalan, RT/RW, atau pin Google Maps alamat rumah Anda di Area Pulau Jawa via Live Chat atau WA 0817 9088 885.',
+    desc: 'Kirim nama jalan, RT/RW, atau pin Google Maps alamat rumah Anda (Area Jawa atau Non-Jawa) via Live Chat atau WA 0817 9088 885.',
   },
   {
     step: '02',
@@ -81,17 +82,18 @@ const CLAIM_STEPS = [
   },
   {
     step: '03',
-    title: 'Pilih Paket Oxylite (10–75 Mbps)',
-    desc: 'Tentukan kecepatan yang pas (Oxylite 50 Mbps Paling Laris Rp 138.750/bln all-in PPN) dan atur jadwal kunjungan teknisi.',
+    title: 'Pilih Paket Sesuai Kebutuhan',
+    desc: 'Pilih Oxylite (10–75 Mbps), Stream (75–400 Mbps + Bulan Ke-2 Rp 134.561), atau Spesial 12:12 Bayar 12 Gratis 12.',
   },
   {
     step: '04',
-    title: 'Gratis Pasang & Aktif Flat',
-    desc: 'Teknisi memasang modem ONT gratis; koneksi langsung aktif Unlimited Tanpa FUP dengan tarif flat setiap bulan.',
+    title: 'Gratis Pasang & Garansi 100%',
+    desc: 'Teknisi memasang modem ONT gratis tanpa FUP; dilindungi Jaminan Pengembalian Dana 100% tanpa potongan.',
   },
 ];
 
 export default function PromoNataru2026Page() {
+  const allOxyliteOffers = [...OXYLITE_JAWA_PACKAGES, ...OXYLITE_NON_JAWA_PACKAGES];
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -100,19 +102,19 @@ export default function PromoNataru2026Page() {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Promo', item: `${BASE_URL}/promo` },
-          { '@type': 'ListItem', position: 3, name: 'Promo Nataru 2026 Oxylite', item: PAGE_URL },
+          { '@type': 'ListItem', position: 3, name: 'Promo Nataru & Desember 2026', item: PAGE_URL },
         ],
       },
       {
         '@type': 'OfferCatalog',
         '@id': `${PAGE_URL}#offer-catalog`,
-        name: 'Pricelist Promo Nataru 2026 Oxygen.id — Oxylite 10–75 Mbps (Khusus Pulau Jawa)',
+        name: 'Pricelist Promo Internet Rumah Desember & Nataru 2026 — Oxylite Jawa & Non-Jawa',
         url: PAGE_URL,
-        numberOfItems: PROMO_NATARU_PACKAGES.length,
-        itemListElement: PROMO_NATARU_PACKAGES.map((pkg) => ({
+        numberOfItems: allOxyliteOffers.length,
+        itemListElement: allOxyliteOffers.map((pkg) => ({
           '@type': 'Offer',
-          name: `Promo Nataru 2026 ${pkg.name} (${pkg.speedMbps} Mbps)`,
-          description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, harga flat all-in PPN, gratis pemasangan & sewa ONT (Khusus Area Pulau Jawa).`,
+          name: `${pkg.name} (${pkg.region === 'jawa' ? 'Area Jawa' : 'Area Non-Jawa'})`,
+          description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, gratis pemasangan & sudah termasuk pajak.`,
           url: PAGE_URL,
           price: pkg.priceAllInIdr,
           priceCurrency: 'IDR',
@@ -190,22 +192,22 @@ export default function PromoNataru2026Page() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Tabel Pricelist Lengkap All-In PPN
+                Tabel Pricelist Lengkap Area Jawa vs Area Non-Jawa
               </span>
               <h2
                 id="tabel-pricelist-nataru"
                 className="mt-2 text-xl sm:text-2xl font-extrabold text-[#1A1D20]"
               >
-                Perbandingan 7 Paket Oxylite Promo Nataru 2026 (Khusus Area Pulau Jawa)
+                Perbandingan Tarif Oxylite (Sudah Termasuk Pajak &amp; Gratis Pemasangan)
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Seluruh nominal di bawah adalah harga bersih per bulan (sudah termasuk PPN/pajak,
-                gratis pemasangan, gratis sewa ONT, dan flat selama berlangganan).
+                Seluruh nominal di bawah adalah harga bersih per bulan, unlimited, tanpa FUP, dan
+                sudah termasuk pajak. Berlaku hingga 31 Desember 2026.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-3.5 py-1.5 text-xs font-extrabold text-rose-800 shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-xs font-extrabold text-emerald-800 shrink-0">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              Hanya Area Pulau Jawa
+              Area Jawa &amp; Non-Jawa
             </span>
           </div>
 
@@ -214,56 +216,59 @@ export default function PromoNataru2026Page() {
               <thead className="bg-[#0F172A] text-white">
                 <tr>
                   <th scope="col" className="px-4 py-3.5 font-extrabold uppercase text-xs">
-                    Paket
+                    Kecepatan / Paket
                   </th>
                   <th scope="col" className="px-4 py-3.5 font-extrabold uppercase text-xs">
-                    Kecepatan
+                    Harga Area Jawa / Bln
                   </th>
                   <th scope="col" className="px-4 py-3.5 font-extrabold uppercase text-xs">
-                    Harga Flat / Bulan (All-In PPN)
+                    Harga Area Non-Jawa / Bln
                   </th>
                   <th scope="col" className="px-4 py-3.5 font-extrabold uppercase text-xs">
                     Kapasitas Ideal
                   </th>
-                  <th scope="col" className="px-4 py-3.5 font-extrabold uppercase text-xs">
-                    Keterangan
-                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
-                {PROMO_NATARU_PACKAGES.map((pkg) => (
-                  <tr
-                    key={pkg.id}
-                    className={
-                      pkg.isBestSeller
-                        ? 'bg-orange-50/85 font-semibold'
-                        : 'hover:bg-slate-50/70 transition-colors'
-                    }
-                  >
-                    <td className="px-4 py-3.5 font-extrabold text-[#1A1D20]">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span>{pkg.name}</span>
-                        {pkg.badge && (
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
-                              pkg.isBestSeller
-                                ? 'bg-[#C23B00] text-white'
-                                : 'bg-amber-100 text-amber-900 border border-amber-300'
-                            }`}
-                          >
-                            {pkg.badge}
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3.5 font-bold text-slate-800">{pkg.speedMbps} Mbps*</td>
-                    <td className="px-4 py-3.5 font-black text-[#C23B00]">
-                      {formatIdr(pkg.priceAllInIdr)} / bln
-                    </td>
-                    <td className="px-4 py-3.5 text-slate-700">{pkg.recommendedDevices}</td>
-                    <td className="px-4 py-3.5 text-slate-600">{pkg.idealFor}</td>
-                  </tr>
-                ))}
+                {OXYLITE_JAWA_PACKAGES.map((pkgJawa, idx) => {
+                  const pkgNonJawa = OXYLITE_NON_JAWA_PACKAGES[idx];
+                  return (
+                    <tr
+                      key={pkgJawa.id}
+                      className={
+                        pkgJawa.isBestSeller
+                          ? 'bg-orange-50/85 font-semibold'
+                          : 'hover:bg-slate-50/70 transition-colors'
+                      }
+                    >
+                      <td className="px-4 py-3.5 font-extrabold text-[#1A1D20]">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span>{pkgJawa.name}</span>
+                          {pkgJawa.badge && (
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                                pkgJawa.isBestSeller
+                                  ? 'bg-[#C23B00] text-white'
+                                  : 'bg-emerald-700 text-white'
+                              }`}
+                            >
+                              {pkgJawa.badge}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3.5 font-black text-[#C23B00]">
+                        {formatIdr(pkgJawa.priceAllInIdr)}
+                      </td>
+                      <td className="px-4 py-3.5 font-black text-slate-900">
+                        {pkgNonJawa ? formatIdr(pkgNonJawa.priceAllInIdr) : '-'}
+                      </td>
+                      <td className="px-4 py-3.5 text-slate-600">
+                        {pkgJawa.recommendedDevices} — {pkgJawa.idealFor}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

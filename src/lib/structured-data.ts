@@ -1,5 +1,8 @@
 import { SITE_CONFIG } from './site-config';
-import { PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
+import {
+  OXYLITE_JAWA_PACKAGES,
+  OXYLITE_NON_JAWA_PACKAGES,
+} from '@/data/promoNataru';
 
 /**
  * Structured data (Schema.org JSON-LD) untuk OxygenWiFi.id.
@@ -26,14 +29,22 @@ type CatalogPackage = {
 };
 
 export const OFFER_CATALOG_PACKAGES: CatalogPackage[] = [
-  ...PROMO_NATARU_PACKAGES.map((pkg, idx) => ({
-    name: `${pkg.name}${pkg.badge ? ` (${pkg.badge})` : ''} — Promo Nataru 2026`,
-    description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP — Harga Flat All-In PPN, Gratis Pasang & Sewa ONT (Khusus Area Pulau Jawa)`,
+  ...OXYLITE_JAWA_PACKAGES.map((pkg, idx) => ({
+    name: `${pkg.name} — Area Jawa`,
+    description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, Gratis Pemasangan & Sudah Termasuk Pajak (Area Jawa)`,
     price: pkg.priceAllInIdr,
     url: `${SITE_URL}/promo-nataru-2026`,
     isStartingPrice: idx === 0,
     taxIncluded: true,
-    areaServedName: 'Pulau Jawa',
+    areaServedName: 'Jawa (Indonesia)',
+  })),
+  ...OXYLITE_NON_JAWA_PACKAGES.map((pkg) => ({
+    name: `${pkg.name} — Area Non-Jawa`,
+    description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, Gratis Pemasangan & Sudah Termasuk Pajak (Area Non-Jawa)`,
+    price: pkg.priceAllInIdr,
+    url: `${SITE_URL}/promo-nataru-2026`,
+    taxIncluded: true,
+    areaServedName: 'Luar Jawa (Indonesia)',
   })),
   {
     name: 'Stream 75',
@@ -42,26 +53,29 @@ export const OFFER_CATALOG_PACKAGES: CatalogPackage[] = [
     url: `${SITE_URL}/paket/stream`,
   },
   {
-    name: 'Stream 100',
+    name: 'Stream 100 Promo',
     description: 'WiFi Rumah 100 Mbps Unlimited Tanpa FUP — 100% Fiber Optic',
     price: 199000,
     url: `${SITE_URL}/paket/stream`,
   },
   {
     name: 'Stream 200',
-    description: 'WiFi Rumah 200 Mbps Unlimited Tanpa FUP — 100% Fiber Optic',
+    description:
+      'WiFi Rumah 200 Mbps Unlimited Tanpa FUP (Promo Desember: Bulan kedua hanya Rp 134.561)',
     price: 242000,
     url: `${SITE_URL}/paket/stream`,
   },
   {
     name: 'Stream 300',
-    description: 'WiFi Rumah 300 Mbps Unlimited Tanpa FUP — 100% Fiber Optic',
+    description:
+      'WiFi Rumah 300 Mbps Unlimited Tanpa FUP (Promo Desember: Bulan kedua Rp 134.561 & 12:12 Bayar 12 Gratis 12 Rp 3.672.000)',
     price: 306000,
     url: `${SITE_URL}/paket/stream`,
   },
   {
     name: 'Stream 400',
-    description: 'WiFi Rumah 400 Mbps Unlimited Tanpa FUP — 100% Fiber Optic',
+    description:
+      'WiFi Rumah 400 Mbps Unlimited Tanpa FUP (Promo Desember: Bulan kedua Rp 134.561 & 12:12 Bayar 12 Gratis 12 Rp 4.272.000)',
     price: 356000,
     url: `${SITE_URL}/paket/stream`,
   },
@@ -79,12 +93,12 @@ export const HOME_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'Apakah internet OxygenWiFi.id benar-benar Unlimited Tanpa FUP?',
     answer:
-      'Ya. Seluruh paket Promo Nataru 2026 Oxylite (10–75 Mbps khusus Area Pulau Jawa), paket Perumahan Stream (75–400 Mbps), maupun Apartemen / Close Area Prabayar menggunakan jaringan 100% Fiber Optic (FTTH) Unlimited Tanpa FUP, tanpa pembatasan kuota harian maupun bulanan.',
+      'Ya. Seluruh paket Oxylite Area Jawa & Non-Jawa (10–75 Mbps), paket Perumahan Stream (75–400 Mbps), Promo Spesial 12:12, maupun Apartemen / Close Area Prabayar menggunakan jaringan 100% Fiber Optic (FTTH) Unlimited Tanpa FUP.',
   },
   {
-    question: 'Apakah ada biaya instalasi dan biaya sewa modem ONT?',
+    question: 'Berapa tarif Paket Oxylite & Promo Desember 2026 terbaru?',
     answer:
-      'Untuk Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550–Rp 179.820/bln, khusus Area Pulau Jawa), biaya pemasangan dan sewa perangkat ONT GRATIS dengan harga flat sudah termasuk pajak/PPN. Untuk paket Apartemen & Close Area Prabayar, biaya instalasi (normal Rp 400.000) GRATIS dan modem WiFi ONT dipinjamkan tanpa biaya sewa, sudah termasuk PPN 11%. Untuk paket Perumahan Stream, modem WiFi ONT dipinjamkan selama masa berlangganan aktif.',
+      'Paket Oxylite sudah termasuk pajak & gratis pemasangan: Area Jawa mulai Rp 116.550/bln (10 Mbps) hingga 50 Mbps Rp 138.750/bln & 75 Mbps (Upgrade) Rp 152.070/bln; Area Non-Jawa mulai Rp 127.650/bln hingga 75 Mbps (Upgrade) Rp 179.820/bln. Untuk Stream 200, 300, dan 400 Mbps (Rp 242rb–Rp 356rb/bln), tersedia Promo Bulan Kedua hanya Rp 134.561 serta Promo Spesial 12:12 Bayar 12 Gratis 12 hingga 31 Desember 2026.',
   },
   {
     question: 'Bagaimana cara mendapatkan potongan tagihan Rp 100.000 dari Promo Oxygen Circle?',
@@ -94,7 +108,7 @@ export const HOME_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'Apakah ada jaminan uang kembali jika pemasangan gagal?',
     answer:
-      'Ada. OxygenWiFi.id memberikan Jaminan Pengembalian Dana 100%: jika pemasangan tidak dapat dilakukan, dana dikembalikan 100% tanpa potongan maksimal 14 hari kerja.',
+      'Ada. OxygenWiFi.id memberikan Jaminan Pengembalian Dana 100% tanpa potongan: jika pemasangan tidak dapat dilakukan, dana dikembalikan penuh maksimal 14 hari kerja sesuai ketentuan.',
   },
 ];
 
@@ -108,7 +122,7 @@ export const SITE_JSON_LD = {
       alternateName: ['OxygenWiFi.id', 'Oxygen.id', 'MoraRepublic'],
       legalName: SITE_CONFIG.legalCorporateName,
       description:
-        'Penyedia layanan internet (ISP) 100% Fiber Optic Unlimited Tanpa FUP: Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bln all-in PPN, khusus Area Pulau Jawa), WiFi Rumah Stream (75–400 Mbps), dan Apartemen & Close Area Prabayar.',
+        'Penyedia layanan internet (ISP) 100% Fiber Optic Unlimited Tanpa FUP: Paket Oxylite Area Jawa & Non-Jawa mulai Rp 116.550/bln all-in pajak, WiFi Rumah Stream 75–400 Mbps (Bulan ke-2 Rp 134.561), Promo Spesial 12:12, dan Apartemen Prabayar.',
       url: SITE_URL_SLASH,
       logo: {
         '@type': 'ImageObject',
@@ -116,7 +130,7 @@ export const SITE_JSON_LD = {
         width: 900,
         height: 223,
       },
-      image: `${SITE_URL}/images/banners/hero-main-bg.jpg`,
+      image: `${SITE_URL}/images/dashboard/hero-festive-nataru.webp`,
       telephone: '+628179088885',
       priceRange: 'Rp 116.550 – Rp 540.000 / bulan',
       currenciesAccepted: 'IDR',

@@ -36,11 +36,11 @@ const TESTIMONIALS: TestimonialCase[] = [
     id: 'testi-hendra',
     imageSrc: '/images/promo-1212/card-12get12-family.webp',
     imageAlt: 'Keluarga Hendra di Tangerang menikmati WiFi fiber Unlimited tanpa FUP Oxygen.id bersama',
-    packageBadge: 'Oxylite 75 Mbps • Area Pulau Jawa',
+    packageBadge: 'Oxylite 75 Mbps • Upgrade Jawa',
     badgeTone: 'bg-[#C23B00] text-white',
     name: 'Keluarga Hendra — 10+ Perangkat (Tangerang)',
     quote:
-      'Sejak pasang paket Oxylite 75 Mbps di Promo Nataru 2026, seluruh keluarga streaming dan video call bersamaan tetap nyaman. Gratis pasang, gratis sewa alat, dan tagihan all-in pajak Rp 179.820/bln.',
+      'Sejak pasang paket Oxylite 75 Mbps (Upgrade) Area Jawa di promo akhir tahun, seluruh keluarga streaming dan video call bersamaan tetap nyaman. Gratis pasang dan sudah termasuk pajak Rp 152.070/bln.',
   },
 ];
 
@@ -66,7 +66,7 @@ export function TestimonialsSection() {
           </div>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md">
             Pengalaman pelanggan perumahan dan keluarga aktif yang beralih ke jaringan fiber optik
-            tanpa FUP Oxygen.id dan Promo Nataru 2026 Oxylite (Pulau Jawa).
+            tanpa FUP Oxygen.id dan Promo Oxylite Akhir Tahun.
           </p>
         </div>
 

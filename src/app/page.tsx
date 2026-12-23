@@ -26,6 +26,8 @@ import {
   toWebpSrc,
 } from '@/lib/site-config';
 import { HeroCarousel } from '@/components/HeroCarousel';
+import { QuickActionStrip } from '@/components/QuickActionStrip';
+import { HomeIntroShowcase } from '@/components/HomeIntroShowcase';
 import { CoreProductShowcase } from '@/components/CoreProductShowcase';
 import { ValuePropositions } from '@/components/ValuePropositions';
 import { PromoHighlightSection } from '@/components/PromoHighlightSection';
@@ -62,10 +64,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/images/banners/hero-main-bg.jpg`,
-        width: 1280,
-        height: 714,
-        alt: 'Oxygen WiFi & Internet Rumah Unlimited Fiber Optik',
+        url: `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/images/dashboard/hero-festive-nataru.webp`,
+        width: 1600,
+        height: 720,
+        alt: 'Oxygen WiFi — Promo Internet Rumah Akhir Tahun & Unlimited Tanpa FUP',
       },
     ],
   },
@@ -73,7 +75,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_CONFIG.seo.homeTitle,
     description: SITE_CONFIG.seo.homeDescription,
-    images: [`${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/images/banners/hero-main-bg.jpg`],
+    images: [`${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}/images/dashboard/hero-festive-nataru.webp`],
   },
 };
 
@@ -122,7 +124,7 @@ export default async function HomePage() {
         name: 'OxygenWiFi.id 100% Fiber Optic Broadband Internet',
         serviceType: 'Fiber Optic Broadband Internet (FTTH)',
         description:
-          'Layanan internet 100% Fiber Optic Unlimited Tanpa FUP: Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bln all-in PPN, khusus Area Pulau Jawa), Perumahan Stream (75–400 Mbps), serta Apartemen & Close Area Sistem Prabayar.',
+          'Layanan internet 100% Fiber Optic Unlimited Tanpa FUP: Paket Oxylite Area Jawa & Non-Jawa (10–75 Mbps mulai Rp 116.550/bln all-in pajak), Perumahan Stream (75–400 Mbps, Bulan ke-2 Rp 134.561), Promo Spesial 12:12, serta Apartemen Prabayar.',
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Pulau Jawa' },
           { '@type': 'Country', name: 'Indonesia' },
@@ -218,25 +220,31 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(homeSchemaGraph) }}
       />
-      {/* 1. Hero Section, Carousel Kampanye & Quick Package Finder */}
+      {/* 1. Hero Full-Bleed Promotional Festive Carousel */}
       <HeroCarousel slides={cms.hero_slides} />
 
-      {/* 2. Core Product Showcase — 3 Pilar Produk Utama (Resmi oxygen.id Visuals) */}
-      <CoreProductShowcase />
+      {/* 2. Quick Action 5-Card Strip + Inline Cek Lokasi Bar */}
+      <QuickActionStrip />
 
-      {/* 3. Key Value Propositions Grid — 6 Pilar Keunggulan */}
-      <ValuePropositions />
+      {/* 3. Brand Intro & Interactive Fiber Showcase */}
+      <HomeIntroShowcase />
 
-      {/* 4. Promo Highlight Section — Promo Ajak Tetangga Oxygen Circle MGM */}
-      {highlightPromo && <PromoHighlightSection promo={highlightPromo} />}
-
-      {/* 4A. Promo Nataru 2026 Oxygen.id — Pricelist Oxylite 10–75 Mbps All-In PPN (Pulau Jawa) */}
+      {/* 4. Promo Internet Rumah Natal & Tahun Baru (Oxylite Jawa/Non-Jawa, Stream Bln Ke-2 Rp 134.561 & 12:12) */}
       <PromoNataruSection variant="home" trackingPrefix="home" />
 
-      {/* 4B. Keunggulan Jaringan Fiber Oxygen.id (WhyOxygenSection) */}
+      {/* 5. Alternating Z-Pattern Frosted Glass Showcases */}
+      <CoreProductShowcase />
+
+      {/* 6. 6 Jaminan Koneksi Fiber Premium (Dark Luxury Grid) */}
+      <ValuePropositions />
+
+      {/* 7. Promo Highlight Section — Promo Ajak Tetangga Oxygen Circle MGM */}
+      {highlightPromo && <PromoHighlightSection promo={highlightPromo} />}
+
+      {/* 7B. Keunggulan Jaringan Fiber Oxygen.id (WhyOxygenSection) */}
       <WhyOxygenSection />
 
-      {/* 4D. Testimoni & Studi Kasus Pengguna (TestimonialsSection) */}
+      {/* 7C. Testimoni & Studi Kasus Pengguna (TestimonialsSection) */}
       <TestimonialsSection />
 
       {/* 5. Katalog Resmi Stream 75–400 Mbps + Alur Registrasi & Jaminan 100% */}
@@ -553,75 +561,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Official oxygen.id 3D Visual Action Cards (Tanpa Selfcare) */}
-      <section className="py-14 bg-white">
+      {/* 6. Utility Action Strip (Live Chat, Info Cara Bayar, Oxygen Circle) */}
+      <section className="py-10 bg-white border-t border-slate-200/70">
         <div className="oxy-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <TawkChatButton
-              trackingSource="home_3d_card_rumah_daftar"
-              packageName="Internet Perumahan (Stream)"
-              aria-label="Internet Rumah — Daftar Sekarang via Live Chat"
-              className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
-            >
-              <img
-                src="/images/oxygen/card-home.webp"
-                alt="Internet Rumah — Daftar Sekarang"
-                width={640}
-                height={340}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-cover"
-              />
-            </TawkChatButton>
-            <TawkChatButton
-              trackingSource="home_3d_card_apt_daftar"
-              packageName="Internet Apartemen & Close Area (Prabayar)"
-              aria-label="Internet Apartemen & Close Area — Daftar Sekarang via Live Chat"
-              className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
-            >
-              <img
-                src="/images/oxygen/card-apartment.webp"
-                alt="Internet Apartemen & Close Area — Daftar Sekarang"
-                width={640}
-                height={340}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-cover"
-              />
-            </TawkChatButton>
-            <Link
-              href="/paket"
-              className="group overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5"
-            >
-              <img
-                src="/images/oxygen/card-caripaket.webp"
-                alt="Cek Paket Internet — Lihat Paket"
-                width={640}
-                height={340}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-cover"
-              />
-            </Link>
-            <TawkChatButton
-              trackingSource="home_3d_card_live_chat"
-              aria-label="Berlangganan Sekarang — Buka Live Chat Sales Yovi Oxygen"
-              className="group block w-full overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 text-left"
-            >
-              <img
-                src="/images/oxygen/card-whatsapp.webp"
-                alt="Berlangganan Sekarang — Live Chat Sales OxygenWiFi.id"
-                width={640}
-                height={340}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-cover"
-              />
-            </TawkChatButton>
-          </div>
-
-          {/* Utility Action Strip */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <TawkChatButton
               trackingSource="home_utility_daftar"
               trackingEvent="click_cek_area"

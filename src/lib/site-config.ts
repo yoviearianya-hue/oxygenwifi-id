@@ -92,6 +92,13 @@ const OPTIMIZED_WEBP_BASES = new Set([
   '/images/promo-1212/why-fiber-ecosystem',
   '/images/promo-1212/testimonial-gamer-creator',
   '/images/promo-nataru/promo-nataru-2026-oxylite',
+  '/images/dashboard/hero-festive-nataru',
+  '/images/dashboard/hero-december-deals',
+  '/images/dashboard/showcase-stream-home',
+  '/images/dashboard/showcase-entertainment-family',
+  '/images/dashboard/showcase-apartment-flex',
+  '/images/dashboard/tvc-holiday-studio',
+  '/images/dashboard/festive-promo-art',
 ]);
 
 const SMALL_WEBP_BASES = new Set([
@@ -99,6 +106,8 @@ const SMALL_WEBP_BASES = new Set([
   '/images/banners/banner-oxygen-circle',
   '/images/hero-fiber',
   '/images/oxygen/hero-tvc-2026',
+  '/images/dashboard/hero-festive-nataru',
+  '/images/dashboard/hero-december-deals',
 ]);
 
 /** Mengarahkan gambar lokal teroptimasi ke varian WebP tanpa mematahkan URL eksternal / CMS baru. */

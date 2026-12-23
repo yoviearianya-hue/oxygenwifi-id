@@ -82,10 +82,10 @@ const PROMO_EXTRAS: Record<string, PromoExtraContent> = {
     summaryHeading: 'Keunggulan Paket Perumahan Stream 75–400 Mbps 100% Fiber Tanpa FUP',
     summaryParagraphs: [
       'Promo WiFi Rumah Super Cepat Stream dirancang untuk rumah tapak dan keluarga modern yang menjalankan banyak aktivitas online secara bersamaan—mulai dari rapat WFH, kelas daring, streaming Smart TV 4K, gaming kompetitif, hingga kamera CCTV cloud 24 jam. Seluruh jajaran paket Stream (75 Mbps Rp 185.000/bln, 100 Mbps Rp 199.000/bln, 200 Mbps Rp 242.000/bln, 300 Mbps Rp 306.000/bln, hingga 400 Mbps Rp 356.000/bln sebelum PPN) berjalan di infrastruktur 100% Fiber to the Home (FTTH).',
-      'Berbeda dengan paket konvensional yang menurunkan kecepatan secara drastis di minggu ketiga saat ambang kuota terlewati, jaringan Stream menerapkan kebijakan True Unlimited tanpa FUP. Untuk pilihan paket ekonomis all-in pajak di Area Pulau Jawa, tersedia juga Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bln).',
+      'Berbeda dengan paket konvensional yang menurunkan kecepatan secara drastis di minggu ketiga saat ambang kuota terlewati, jaringan Stream menerapkan kebijakan True Unlimited tanpa FUP. Untuk pilihan paket ekonomis all-in pajak (Area Jawa & Non-Jawa), tersedia juga Oxylite 10–75 Mbps mulai Rp 116.550/bln serta Promo Desember Stream 200/300/400 bulan kedua hanya Rp 134.561.',
     ],
     highlights: [
-      { label: 'Harga Mulai', value: 'Rp 185.000 / bln', note: 'Stream 75 Mbps (sebelum PPN 11%)' },
+      { label: 'Harga Mulai', value: 'Rp 185.000 / bln', note: 'Stream 75 Mbps (Bln ke-2 Rp 134.561 u/ 200–400)' },
       { label: 'Kebijakan Kuota', value: 'True Unlimited', note: 'Tanpa FUP & tanpa throttling akhir bulan' },
       { label: 'Jaminan Pasang', value: 'Refund 100%', note: 'Dana kembali penuh bila lokasi belum ter-cover' },
     ],
@@ -93,7 +93,7 @@ const PROMO_EXTRAS: Record<string, PromoExtraContent> = {
       {
         question: 'Paket Stream berapa Mbps yang paling cocok untuk keluarga dengan 8–12 perangkat?',
         answer:
-          'Untuk 8–12 perangkat aktif (smartphone, laptop WFH, Smart TV 4K, dan 2 kamera CCTV cloud), paket Stream 100 Mbps hingga 200 Mbps memberikan kenyamanan stabil. Bila menginginkan tarif flat all-in PPN di Area Pulau Jawa, tersedia juga Oxylite 75 Mbps Promo Nataru 2026 Rp 179.820/bln.',
+          'Untuk 8–12 perangkat aktif (smartphone, laptop WFH, Smart TV 4K, dan 2 kamera CCTV cloud), paket Stream 100 Promo (Rp 199.000/bln) hingga Stream 200 Mbps (Rp 242.000/bln, bulan kedua Rp 134.561 s.d. 31 Des 2026) memberikan kenyamanan stabil. Bila menginginkan tarif all-in pajak di Area Jawa, tersedia juga Oxylite 75 Mbps (Upgrade) Rp 152.070/bln.',
       },
       {
         question: 'Apakah kecepatan paket Stream akan turun di akhir bulan jika pemakaian melewati 1 TB?',

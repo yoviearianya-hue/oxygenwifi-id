@@ -1,92 +1,91 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
-import { WhatsAppLogo } from './BrandLogos';
+import {
+  BadgeCheck,
+  Infinity as InfinityIcon,
+  Receipt,
+  Router,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react';
 
-const VALUE_PROPS = [
+const LUXURY_FEATURES = [
   {
+    icon: InfinityIcon,
     title: '100% Fiber Optic',
-    description: 'Jaringan kabel serat optik penuh hingga ke rumah, apartemen, dan kawasan close area.',
-    type: 'img' as const,
-    iconSrc: '/images/oxygen/ico-fiber.webp',
+    subtitle: 'Jaringan full serat optik stabil dari ODP hingga ke dalam rumah atau apartemen.',
   },
   {
-    title: 'Termasuk Modem ONT WiFi',
-    description: 'Gratis pinjam atau sewa ONT Dual Band WiFi yang stabil untuk banyak perangkat.',
-    type: 'img' as const,
-    iconSrc: '/images/oxygen/ico-wifi.webp',
+    icon: Router,
+    title: 'Modem WiFi Dual Band',
+    subtitle: 'Peminjaman / sewa ONT 2.4 GHz & 5 GHz siap dipakai ramai perangkat bersamaan.',
   },
   {
-    title: 'Unlimited Bebas FUP',
-    description: 'Internet tanpa batasan kuota harian maupun bulanan & harga tetap tidak berubah.',
-    type: 'img' as const,
-    iconSrc: '/images/oxygen/ico-no-fup.webp',
+    icon: BadgeCheck,
+    title: 'Unlimited Tanpa FUP',
+    subtitle: 'Pemakaian bebas kuota harian maupun bulanan tanpa penurunan kecepatan akhir bulan.',
   },
   {
-    title: 'Gratis Instalasi & PPN 11%',
-    description: 'Paket Prabayar Apartemen & Close Area sudah termasuk instalasi (Rp 400rb), ONT & PPN 11%.',
-    type: 'img' as const,
-    iconSrc: '/images/oxygen/ico-apps.webp',
+    icon: Receipt,
+    title: 'Sudah Termasuk Pajak*',
+    subtitle: 'Tarif paket Oxylite Jawa/Non-Jawa & Apartemen Prabayar tampil transparan all-in.',
   },
   {
-    title: 'Jaminan Dana Kembali 100%',
-    description: 'Jika pemasangan tidak dapat dilakukan, dana kembali 100% tanpa potongan maks. 14 hari kerja.',
-    type: 'shield' as const,
+    icon: Wrench,
+    title: 'Gratis Pemasangan*',
+    subtitle: 'Bebas biaya instalasi awal di lokasi tercover sesuai syarat & ketentuan promo.',
   },
   {
-    title: 'WhatsApp Yovi Oxygen',
-    description: 'Konsultasi pasang baru & Promo Oxygen Circle Rp 100rb langsung di 0817 9088 885.',
-    type: 'whatsapp' as const,
+    icon: ShieldCheck,
+    title: 'Garansi Refund 100%',
+    subtitle: 'Pengembalian dana penuh tanpa potongan maks. 14 hari kerja jika batal teknis.',
   },
 ];
 
 export function ValuePropositions() {
   return (
-    <section className="py-16 lg:py-20 bg-[#F5F7FA] border-y border-slate-200/70">
+    <section
+      id="features"
+      aria-labelledby="luxury-features-heading"
+      className="py-16 lg:py-20 bg-[#F3F5F8] border-y border-slate-200/80"
+    >
       <div className="oxy-container">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="inline-block rounded-full bg-orange-100/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#C23B00]">
-            Keunggulan Layanan OxygenWiFi.id
+        <div className="text-center max-w-2xl mx-auto mb-11">
+          <span className="inline-block rounded-full bg-amber-100 border border-amber-300/80 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-900">
+            Keunggulan Standar OxygenWiFi.id
           </span>
-          <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1A1D20]">
-            6 Pilar Koneksi Fiber Cepat &amp; Bergaransi
+          <h2
+            id="luxury-features-heading"
+            className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#1E293B]"
+          >
+            6 Jaminan Koneksi Fiber Premium
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-slate-600">
-            Infrastruktur serat optik berstandar tinggi untuk menghadirkan internet stabil tanpa
-            kuota di perumahan, apartemen, dan area tertutup.
+            Dirancang agar pengalaman internet rumah, apartemen, hingga WFH akhir tahun tetap
+            nyaman tanpa kejutan tagihan.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 lg:gap-5">
-          {VALUE_PROPS.map((item) => (
-            <div
-              key={item.title}
-              className="group rounded-2xl bg-white p-5 border border-slate-200/80 shadow-xs hover:border-[#FF5500] hover:shadow-lg transition-all text-center flex flex-col items-center"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50/80 group-hover:scale-105 transition-transform shadow-xs p-2">
-                {item.type === 'img' && (
-                  <img
-                    src={item.iconSrc}
-                    alt={item.title}
-                    width={78}
-                    height={78}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-11 w-11 object-contain"
-                  />
-                )}
-                {item.type === 'shield' && (
-                  <ShieldCheck className="h-10 w-10 text-[#C23B00]" />
-                )}
-                {item.type === 'whatsapp' && <WhatsAppLogo className="h-10 w-10" />}
-              </div>
-              <h3 className="mt-4 text-sm sm:text-[15px] font-extrabold text-[#1A1D20]">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          ))}
+        {/* 6 Dark Luxury Obsidian-Navy Cards with Radiant Amber-Gold Icons */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {LUXURY_FEATURES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.title}
+                className="group rounded-2xl bg-gradient-to-b from-[#1F2937] to-[#0F172A] border border-slate-700/90 p-5 sm:p-7 text-center shadow-lg hover:border-amber-400 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col items-center justify-center"
+              >
+                <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 group-hover:scale-110 group-hover:bg-amber-400/20 transition-all">
+                  <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-sm sm:text-lg font-extrabold text-white leading-snug">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[11px] sm:text-xs text-slate-300 leading-relaxed max-w-xs">
+                  {item.subtitle}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

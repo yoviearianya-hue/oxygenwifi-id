@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { readCmsStore } from '@/lib/cms-store';
-import { PROMO_NATARU_META, PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
+import {
+  OXYLITE_JAWA_PACKAGES,
+  OXYLITE_NON_JAWA_PACKAGES,
+  PROMO_1212_DESEMBER_HIGHLIGHT,
+  PROMO_NATARU_META,
+  STREAM_PROMO_DESEMBER,
+} from '@/data/promoNataru';
 import { SITE_CONFIG, formatBillingCycle, formatIdr } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -8,10 +14,6 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
   const cms = await readCmsStore();
-
-  const residential = cms.packages
-    .filter((p) => p.status === 'active' && p.category === 'stream')
-    .sort((a, b) => a.speed_mbps - b.speed_mbps);
 
   const apartment = cms.packages
     .filter((p) => p.status === 'active' && p.category === 'apartment_mall')
@@ -27,25 +29,38 @@ export async function GET() {
     `- Address: ${SITE_CONFIG.address}`,
     `- Direct WhatsApp Sales & Support: ${SITE_CONFIG.contactPersonName} (${SITE_CONFIG.contactPhoneDisplay}) — ${SITE_CONFIG.whatsappUrl}`,
     '',
-    '## Packages & Pricing',
+    '## Packages & Pricing (Updated Until 31 December 2026)',
     '',
-    `### Promo Nataru 2026 Oxylite (${PROMO_NATARU_META.regionNotice} — All-In PPN, Free Install, Free ONT, Flat Price, No FUP)`,
-    ...PROMO_NATARU_PACKAGES.map(
-      (p) =>
-        `- **${p.name}** (${p.speedMbps} Mbps): ${formatIdr(p.priceAllInIdr)}/bulan — ${p.idealFor}`
+    `### 1A. Oxylite Bulanan — Area Jawa (All-In Tax, Free Install, Unlimited No FUP)`,
+    ...OXYLITE_JAWA_PACKAGES.map(
+      (p) => `- **${p.name}**: ${formatIdr(p.priceAllInIdr)}/bulan — ${p.idealFor}`
     ),
     '',
-    '### Residential Perumahan (Stream Unlimited Tanpa FUP)',
-    ...residential.map(
-      (p) =>
-        `- **${p.name}** (${p.speed_mbps} Mbps): ${formatIdr(p.price_idr)}${formatBillingCycle(p.billing_cycle)} — ${p.tagline}`
+    `### 1B. Oxylite Bulanan — Area Non-Jawa (All-In Tax, Free Install, Unlimited No FUP)`,
+    ...OXYLITE_NON_JAWA_PACKAGES.map(
+      (p) => `- **${p.name}**: ${formatIdr(p.priceAllInIdr)}/bulan — ${p.idealFor}`
     ),
     '',
-    '### Apartment & Close Area (Sistem Prabayar — Free Install Rp 400.000, Free ONT Rental, Includes PPN 11%, No FUP)',
+    `### 2. Residential Perumahan Stream (${STREAM_PROMO_DESEMBER.headline})`,
+    ...STREAM_PROMO_DESEMBER.tiers.map(
+      (p) =>
+        `- **${p.name}** (${p.speedMbps} Mbps): ${formatIdr(p.monthlyPriceIdr)}/bulan${p.secondMonthPromoIdr ? ` (${p.secondMonthNote})` : ''} — ${p.idealFor}`
+    ),
+    '',
+    `### 3. ${PROMO_1212_DESEMBER_HIGHLIGHT.title}`,
+    ...PROMO_1212_DESEMBER_HIGHLIGHT.schemes.flatMap((s) =>
+      s.plans.map(
+        (p) => `- **${s.heading} — ${p.name}**: ${formatIdr(p.totalIdr)} (eq. ${formatIdr(p.effectiveMonthlyIdr)}/bulan)`
+      )
+    ),
+    '',
+    '### 4. Apartment & Close Area (Sistem Prabayar — Free Install Rp 400.000, Free ONT Rental, Includes PPN 11%, No FUP)',
     ...apartment.map(
       (p) =>
         `- **${p.name}** (${p.speed_mbps} Mbps, ${p.billing_cycle === 'yearly' ? 'Yearly' : 'Monthly'}): ${formatIdr(p.price_idr)}${formatBillingCycle(p.billing_cycle)}`
     ),
+    '',
+    `> Refund Guarantee: ${PROMO_NATARU_META.footnote}`,
     '',
     '## Active Promotions',
     ...cms.promos.map((pr) => {

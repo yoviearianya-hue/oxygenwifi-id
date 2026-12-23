@@ -19,9 +19,9 @@ const ADVANTAGES = [
   },
   {
     icon: Lock,
-    title: 'Harga Flat All-In Pajak (Promo Nataru 2026)',
+    title: 'Harga Termasuk Pajak (Oxylite Jawa & Non-Jawa)',
     description:
-      'Lewat paket Oxylite 10–75 Mbps (khusus Area Pulau Jawa), tarif mulai Rp 116.550/bln sudah termasuk PPN, gratis pasang, & sewa ONT.',
+      'Paket Oxylite 10–75 Mbps mulai Rp 116.550/bln (Jawa) & Rp 127.650/bln (Non-Jawa) sudah all-in pajak & gratis pasang.',
     accent: 'bg-indigo-50 text-[#4C1D95] border-indigo-200/80',
   },
   {

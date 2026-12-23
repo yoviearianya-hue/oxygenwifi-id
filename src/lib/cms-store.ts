@@ -17,7 +17,11 @@ import type {
   TutorialArticle,
 } from '@/types/cms';
 import { DEFAULT_CMS_DATA, DEFAULT_CUSTOMERS } from './default-cms-data';
-import { PROMO_NATARU_CAMPAIGN, PROMO_NATARU_HERO_SLIDE } from '@/data/promoNataru';
+import {
+  PROMO_DESEMBER_HERO_SLIDE,
+  PROMO_NATARU_CAMPAIGN,
+  PROMO_NATARU_HERO_SLIDE,
+} from '@/data/promoNataru';
 import { createPublicPb, withPbRetry } from './pb-client';
 import { hasSuperuserCredentials, isPocketBaseEnabled, withAdminPb } from './pb-admin';
 
@@ -267,37 +271,46 @@ function isExpired1212Promo(p: PromoCampaign): boolean {
 
 function withActiveCampaignOverrides(store: CmsDataStore): CmsDataStore {
   const normalizedSlides = store.hero_slides
-    .filter((s) => !isExpired1212Slide(s))
+    .filter(
+      (s) =>
+        s.id !== PROMO_NATARU_HERO_SLIDE.id &&
+        s.campaign_code !== PROMO_NATARU_HERO_SLIDE.campaign_code &&
+        s.id !== PROMO_DESEMBER_HERO_SLIDE.id &&
+        s.campaign_code !== PROMO_DESEMBER_HERO_SLIDE.campaign_code &&
+        s.id !== 'slide-wifi-super-cepat' &&
+        (!isExpired1212Slide(s) || s.id === PROMO_DESEMBER_HERO_SLIDE.id)
+    )
     .map((s) => ({
       ...s,
       cta_href: normalizePublicCtaHref(s.cta_href),
     }));
-  const hasNataruSlide = normalizedSlides.some(
-    (s) =>
-      s.id === PROMO_NATARU_HERO_SLIDE.id ||
-      s.campaign_code === PROMO_NATARU_HERO_SLIDE.campaign_code
-  );
-  const hero_slides = hasNataruSlide
-    ? normalizedSlides
-    : [PROMO_NATARU_HERO_SLIDE, ...normalizedSlides];
+  const hero_slides = [PROMO_NATARU_HERO_SLIDE, PROMO_DESEMBER_HERO_SLIDE, ...normalizedSlides];
 
   const normalizedPromos = store.promos
-    .filter((p) => !isExpired1212Promo(p))
+    .filter((p) => !isExpired1212Promo(p) && p.slug !== PROMO_NATARU_CAMPAIGN.slug)
     .map((p) => ({
       ...p,
       cta_target_url: normalizePublicCtaHref(p.cta_target_url),
     }));
-  const hasNataruPromo = normalizedPromos.some((p) => p.slug === PROMO_NATARU_CAMPAIGN.slug);
-  const promos = hasNataruPromo ? normalizedPromos : [PROMO_NATARU_CAMPAIGN, ...normalizedPromos];
+  const promos = [PROMO_NATARU_CAMPAIGN, ...normalizedPromos];
 
-  const packages = store.packages.map((pkg) => ({
-    ...pkg,
-    features: pkg.features.map((feat) =>
-      /12\.12|1212|12\s*get\s*12|3\s*get\s*1/i.test(feat)
-        ? 'Gratis Cek Jalur ODP & Dukungan Teknis 24 Jam'
-        : feat
-    ),
-  }));
+  const packages = store.packages.map((pkg) => {
+    if (pkg.id === 'stream-100') {
+      return { ...pkg, name: 'Stream 100 Promo', badge: 'Promo' };
+    }
+    if (pkg.id === 'stream-200' || pkg.id === 'stream-300' || pkg.id === 'stream-400') {
+      return {
+        ...pkg,
+        badge: 'Bln Ke-2 Rp 134.561',
+        features: pkg.features.map((feat) =>
+          /12\.12|1212|12\s*get\s*12|3\s*get\s*1|Gratis Cek Jalur ODP/i.test(feat)
+            ? 'Promo Desember: Bulan ke-2 hanya Rp 134.561 (s.d. 31 Des 2026)'
+            : feat
+        ),
+      };
+    }
+    return pkg;
+  });
 
   return {
     ...store,

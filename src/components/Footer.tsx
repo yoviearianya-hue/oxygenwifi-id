@@ -90,7 +90,7 @@ export function Footer() {
                   href="/promo-nataru-2026"
                   className="text-amber-300 font-semibold hover:text-[#FF6B24] transition-colors"
                 >
-                  Promo Nataru Oxylite (Rp 116rb)
+                  Promo Oxylite &amp; 12:12 (Mulai Rp 116rb)
                 </Link>
               </li>
               <li>

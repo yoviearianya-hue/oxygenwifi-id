@@ -9,7 +9,10 @@ import { PackageCard } from '@/components/PackageCard';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { CoverageAreaSection } from '@/components/CoverageAreaSection';
 import { PromoNataruSection } from '@/components/PromoNataruSection';
-import { PROMO_NATARU_PACKAGES } from '@/data/promoNataru';
+import {
+  OXYLITE_JAWA_PACKAGES,
+  OXYLITE_NON_JAWA_PACKAGES,
+} from '@/data/promoNataru';
 
 export const dynamic = 'force-dynamic';
 
@@ -71,7 +74,7 @@ const PAKET_TRANSACTIONAL_FAQS = [
   {
     question: 'Berapa tarif dan harga paket Oxygen internet rumah terbaru?',
     answer:
-      'Promo Nataru 2026 menghadirkan lini Oxylite 10–75 Mbps khusus Area Pulau Jawa dengan harga flat sudah termasuk pajak/PPN, gratis biaya instalasi, dan gratis sewa perangkat ONT: mulai Oxylite 10 Mbps Rp 116.550/bulan hingga Oxylite 75 Mbps Rp 179.820/bulan (termasuk Oxylite 50 Mbps Paling Laris Rp 138.750/bulan). Untuk kebutuhan kecepatan lebih tinggi, tersedia seri Perumahan Stream 75 Mbps Rp 185.000/bulan, Stream 100 Mbps Rp 199.000/bulan, Stream 200 Mbps Rp 242.000/bulan, Stream 300 Mbps Rp 306.000/bulan, hingga Stream 400 Mbps Rp 356.000/bulan. Untuk apartemen & close area, tersedia paket prabayar mulai Rp 297.000/bulan all-in.',
+      'Promo Desember 2026 menghadirkan Paket Oxylite 10–75 Mbps (unlimited, tanpa FUP, gratis pemasangan & sudah termasuk pajak): Area Jawa mulai Rp 116.550/bln (10 Mbps), Rp 122.100 (20 Mbps Upgrade), Rp 127.650 (25 Mbps), Rp 133.200 (30 Mbps Upgrade), Rp 138.750 (50 Mbps Paling Laris), Rp 166.500 (60 Mbps), & Rp 152.070 (75 Mbps Upgrade); Area Non-Jawa mulai Rp 127.650/bln hingga Rp 179.820/bln. Untuk seri Perumahan Stream tersedia Stream 75 (Rp 185.000/bln), Stream 100 Promo (Rp 199.000/bln), Stream 200 (Rp 242.000/bln), Stream 300 (Rp 306.000/bln), dan Stream 400 (Rp 356.000/bln).',
   },
   {
     question: 'Bagaimana cara daftar WiFi Oxygen dan alur pemasangannya?',
@@ -79,14 +82,14 @@ const PAKET_TRANSACTIONAL_FAQS = [
       'Anda dapat daftar WiFi Oxygen secara online langsung lewat tombol Live Chat di website ini atau menghubungi tim sales resmi Yovi Oxygen (0817 9088 885) dengan menyebutkan alamat lengkap atau nama apartemen. Setelah slot port ODP terkonfirmasi tersedia secara real-time, proses dilanjutkan dengan registrasi data, penerbitan ID pelanggan resmi, pembayaran ke kanal pembayaran resmi perusahaan, dan penjadwalan teknisi hingga layanan WiFi aktif.',
   },
   {
-    question: 'Apa saja promo pasang baru Oxygen internet yang berlaku bulan ini?',
+    question: 'Apa saja promo pasang baru Oxygen internet yang berlaku hingga 31 Desember 2026?',
     answer:
-      'Saat ini berlaku Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550/bulan hingga Rp 179.820/bulan, harga flat sudah termasuk pajak, gratis biaya pemasangan, gratis sewa perangkat, Unlimited Tanpa FUP, khusus Area Pulau Jawa). Selain itu tersedia program ajak tetangga Oxygen Circle (MGM) potongan tagihan Rp 100.000 per referral, opsi Apartemen Prabayar Yearly hemat setara 2 bulan, dan Jaminan Pengembalian Dana 100% tanpa potongan apabila pemasangan tidak dapat dilakukan sesuai syarat dan ketentuan.',
+      'Hingga 31 Desember 2026 berlaku: 1) Paket Oxylite Jawa & Non-Jawa all-in pajak mulai Rp 116.550/bln dengan gratis pemasangan, 2) Promo Desember Stream 200, 300, & 400 Mbps bulan kedua hanya Rp 134.561 (bulan ke-3 kembali normal), 3) Promo Spesial 12:12 (7–31 Desember 2026) Bayar 12 Gratis 12 (300 Mbps Rp 3.672.000; 400 Mbps Rp 4.272.000) & Bayar 3 Gratis 1 (300 Mbps Rp 918.000; 400 Mbps Rp 1.068.000), serta Jaminan Pengembalian Dana 100% tanpa potongan maks. 14 hari kerja bila pemasangan tidak dapat dilakukan.',
   },
   {
     question: 'Apakah layanan Oxygen WiFi tersedia di area Tendean Jakarta Selatan dan Bandung?',
     answer:
-      'Ya, jaringan fiber optik Oxygen WiFi melayani area Jakarta Selatan termasuk koridor Mampang, Tendean, Tebet, Pancoran, Kuningan, serta wilayah DKI Jakarta lainnya, Bandung & Cimahi, dan Bodetabek (Bogor, Depok, Tangerang, Bekasi). Karena ketersediaan port ODP bergantung pada titik tiang atau jalur shaft di lokasi Anda, klik tombol Cek Ketersediaan ODP Alamat Anda agar tim sales memeriksa titik alamat secara real-time.',
+      'Ya, jaringan fiber optik Oxygen WiFi melayani area Jakarta Selatan termasuk koridor Mampang, Tendean, Tebet, Pancoran, Kuningan, serta wilayah DKI Jakarta lainnya, Bandung & Cimahi, dan Bodetabek (Bogor, Depok, Tangerang, Bekasi) serta wilayah Non-Jawa tertentu. Klik tombol Cek Coverage Area agar tim sales memeriksa titik alamat secara real-time.',
   },
 ];
 
@@ -110,6 +113,7 @@ export default async function PaketOverviewPage({
     return true;
   });
 
+  const allOxyliteOffers = [...OXYLITE_JAWA_PACKAGES, ...OXYLITE_NON_JAWA_PACKAGES];
   const paketSchemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -123,19 +127,22 @@ export default async function PaketOverviewPage({
       {
         '@type': 'OfferCatalog',
         '@id': `${PAGE_URL}#offer-catalog`,
-        name: 'Katalog Paket Oxygen WiFi — Promo Nataru 2026 Oxylite, Stream & Apartemen Prabayar',
+        name: 'Katalog Paket Oxygen WiFi — Oxylite Jawa/Non-Jawa, Stream & Apartemen Prabayar',
         url: PAGE_URL,
-        numberOfItems: PROMO_NATARU_PACKAGES.length + activePackages.length,
+        numberOfItems: allOxyliteOffers.length + activePackages.length,
         itemListElement: [
-          ...PROMO_NATARU_PACKAGES.map((pkg) => ({
+          ...allOxyliteOffers.map((pkg) => ({
             '@type': 'Offer',
-            name: `Promo Nataru 2026 ${pkg.name} (${pkg.speedMbps} Mbps)`,
-            description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, harga flat all-in PPN, gratis pemasangan & sewa ONT (Khusus Area Pulau Jawa).`,
+            name: `${pkg.name} (${pkg.region === 'jawa' ? 'Area Jawa' : 'Area Non-Jawa'})`,
+            description: `WiFi Fiber ${pkg.name} ${pkg.speedMbps} Mbps Unlimited Tanpa FUP, gratis pemasangan & sudah termasuk pajak.`,
             url: `${BASE_URL}/promo-nataru-2026`,
             price: pkg.priceAllInIdr,
             priceCurrency: 'IDR',
             availability: 'https://schema.org/InStock',
-            areaServed: { '@type': 'AdministrativeArea', name: 'Pulau Jawa' },
+            areaServed: {
+              '@type': 'AdministrativeArea',
+              name: pkg.region === 'jawa' ? 'Pulau Jawa' : 'Luar Jawa',
+            },
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
               price: pkg.priceAllInIdr,
@@ -211,7 +218,7 @@ export default async function PaketOverviewPage({
             ? 'Paket Internet Perumahan (Stream 75–400 Mbps)'
             : 'Katalog Lengkap Paket Perumahan & Apartemen'
         }
-        subtitle="Promo Nataru 2026 Oxylite (10–75 Mbps mulai Rp 116.550–Rp 179.820/bln all-in PPN, harga flat, khusus Area Pulau Jawa), WiFi Rumah Stream 75–400 Mbps, atau Prabayar Apartemen & Close Area. Semua 100% Fiber Optic Bebas FUP."
+        subtitle="Paket Oxylite Jawa (mulai Rp 116.550/bln) & Non-Jawa (mulai Rp 127.650/bln) all-in pajak, Stream 75–400 Mbps (Bln Ke-2 Rp 134.561), Promo Spesial 12:12 s.d. 31 Des, serta Apartemen Prabayar Tanpa FUP."
         bgImage="/images/banners/banner-stream-400.jpg"
         overlayGradient="from-[#090E1A]/95 via-[#0F172A]/85 to-[#1E293B]/60"
       >
