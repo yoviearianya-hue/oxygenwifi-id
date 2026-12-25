@@ -217,6 +217,8 @@ export function QuickActionStrip() {
               aria-hidden="true"
             />
             <input
+              id="cek-lokasi-input"
+              name="lokasi"
               type="text"
               aria-label="Ketik alamat atau nama gedung apartemen untuk cek area"
               value={quickQuery}
